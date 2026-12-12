@@ -1,4 +1,4 @@
-# social-agent: plan v2 (content strategy v2)
+# agentlore: plan v2 (content strategy v2)
 
 Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1 is done; Stage 2 is next.
 

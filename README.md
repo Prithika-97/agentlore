@@ -1,4 +1,4 @@
-# social-agent
+# agentlore
 
 A multi-agent system that makes one short vertical video a day about **agentic AI and space/Earth-observation data**,
 explained simply, and publishes it to YouTube Shorts and Instagram Reels **after a human approves it**. A weekly
@@ -7,6 +7,9 @@ long-form video, recorded by the channel owner, gets the same research, packagin
 Everything runs on one Windows PC with free, local, open-source tools. The only paid service is the owner's existing
 Claude Pro plan, which runs the agents through Claude Code.
 
+> The project folder on the owner's PC is still `C:\Users\hi\social-agent` (renaming it would break the Python
+> environments); the GitHub repo and the project are called **agentlore**.
+>
 > **Status:** Stage 1 done (engine, local voices, test video). Plan for the rest: [docs/PLAN.md](docs/PLAN.md).
 > Changes per stage: [CHANGELOG.md](CHANGELOG.md).
 

@@ -2,6 +2,13 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Renamed to agentlore (2026-12-12)
+
+- Project and GitHub repo renamed from `social-agent` to **agentlore** (github.com/Prithika-97/agentlore; the old
+  URL redirects). The local folder keeps its old name.
+- `docs/PLAN.md`: the complete Telegram approval flow (publish only on Approve; links or error sent back; same flow
+  for the weekly video; `/approve` and `/reject` stay as backup; no voice or secrets through Telegram).
+
 ## Plan v2 approved (2026-12-12)
 
 - `docs/PLAN.md`: content strategy v2 approved with the owner's changes (phone approval via Telegram, catch-up
