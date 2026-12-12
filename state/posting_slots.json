@@ -1,8 +1,23 @@
 {
  "_about": "Posting times (IST) set by the Timing Strategist. Starts from cited research; retuned weekly from the channel's own analytics, every change explained in 'changes'.",
- "updated": null,
+ "updated": "2026-12-12",
  "timezone": "Asia/Kolkata",
- "slots": {},
- "sources": [],
- "changes": []
+ "slots": {
+  "youtube_shorts": {"weekday": "18:30", "weekend": "17:00"},
+  "instagram_reels": {"weekday": "19:30", "weekend": "18:00"},
+  "weekly_longform": {"day": "Saturday", "time": "17:00"}
+ },
+ "confidence": "low",
+ "reasoning": "Starting guess, to be tested. No channel data exists yet. YouTube says publish time is not known to affect long-term performance, only early viewership, so the exact minute matters less than being consistent. Published studies point to late afternoon/evening local time (YouTube Shorts: Thursday-Saturday 4-7 p.m.; Instagram: evenings 6-11 p.m. on Wed/Thu, though Reels were not analysed separately). These studies are generic and mostly US/global, not India-specific, so they transfer only loosely. An India evening (18:30-19:30 IST) fits learners after work/college, and also reaches Europe in the afternoon. Shorts and Reels are staggered by about an hour so each can be compared on its own. Weekend slots are a bit earlier because weekend viewers are free earlier. Long-form goes on Saturday afternoon when viewers have time for longer videos (no source tested long-form for India; pure judgement). Everything sits inside 12:00-21:00 IST so the PC is on. YouTube can be uploaded private and scheduled; Instagram publishes at the API call.",
+ "sources": [
+  {"title": "YouTube performance FAQ & Troubleshooting (YouTube Help)", "url": "https://support.google.com/youtube/answer/141805?hl=en", "published": "undated (official help page)", "region": "Global", "sample": "Platform guidance, no sample; says publish time is not known to affect long-term performance, may help early viewership", "checked": "2026-12-12"},
+  {"title": "The Best Time to Post on YouTube — Data from 1.8M Shorts and Long-form Videos (Buffer)", "url": "https://buffer.com/resources/best-time-to-post-on-youtube/", "published": "2026", "region": "Not stated (times normalised to local time, method not explained)", "sample": "~1.8M videos from Buffer users; Shorts best Fri 4/6/7 p.m., then Sat, Thu; metric is median engagement, not reach", "checked": "2026-12-12"},
+  {"title": "Best Time to Post on Instagram in 2026: Data from 9.6 Million Posts (Buffer)", "url": "https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram", "published": "2026", "region": "Not stated (local time)", "sample": "9.6M posts Jan 2024-Dec 2025, all formats pooled (Reels not analysed separately); best Wed/Thu, evenings 6-11 p.m.; Fri/Sat weakest", "checked": "2026-12-12"},
+  {"title": "Best time to post on Instagram in 2026 (Later)", "url": "https://later.com/blog/best-time-to-post-on-Instagram/", "published": "2026", "region": "Global, not specified", "sample": "6M+ posts, 975K Reels; Reels best around midnight-6 a.m. Monday (disagrees with other studies; metric undefined; author says take with a grain of salt). Not used for slots", "checked": "2026-12-12"},
+  {"title": "Best Time to Post on YouTube (SocialPilot)", "url": "https://www.socialpilot.co/insights/best-time-to-post-on-youtube", "published": "2026 (date not stated)", "region": "Multi-country incl. India, local time", "sample": "~301K videos, 27K channels from SocialPilot users; internally inconsistent Shorts windows; commercial source", "checked": "2026-12-12"},
+  {"title": "Best Time to Post on Instagram in India (2026) (TimeToPost)", "url": "https://timetopost.co/best-time-to-post/instagram/india/", "published": "2026 (reviewed 2026-11-10)", "region": "India (IST)", "sample": "Re-uses Buffer's 9.6M-post data plus a modelled (not measured) hourly curve; 6:30 p.m., 7:30 p.m., 9:30 p.m. IST; commercial; Reels not separate", "checked": "2026-12-12"}
+ ],
+ "changes": [
+  {"date": "2026-12-12", "what": "Initial slots: Shorts 18:30 weekday / 17:00 weekend; Reels 19:30 weekday / 18:00 weekend; weekly long-form Saturday 17:00 IST", "why": "First run, no own analytics yet; evening IST slots inside 12:00-21:00 chosen from public studies and audience reasoning; starting guess to be tested", "evidence": "Buffer YouTube study (2026), Buffer Instagram study (2026), YouTube Help FAQ, TimeToPost India page; studies are generic/US-leaning and disagree (Later says Reels peak overnight)"}
+ ]
 }
