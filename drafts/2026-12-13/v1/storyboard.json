@@ -1,0 +1,292 @@
+{
+  "title": "Chatbot vs agent: the one loop",
+  "slug": "agent-loop-code-walkthrough",
+  "topic": "What an agent is: the loop",
+  "hook_pattern": "number-promise",
+  "region": "global",
+  "style_hint": "dev-screen",
+  "hook_candidates": {
+    "en": [
+      {
+        "hook": "Fifteen lines turn a chatbot into an agent.",
+        "format": "number-promise",
+        "fit": 93
+      },
+      {
+        "hook": "Here is the loop that turns a chatbot into an agent.",
+        "format": "promise",
+        "fit": 90
+      },
+      {
+        "hook": "Anthropic says agents are typically models using tools in a loop.",
+        "format": "attribution",
+        "fit": 84
+      },
+      {
+        "hook": "Watch a chatbot ask your code for help.",
+        "format": "demonstration",
+        "fit": 80
+      },
+      {
+        "hook": "Can a chatbot check the weather? Not without tools.",
+        "format": "challenge",
+        "fit": 78
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "narration": {
+        "en": "Fifteen lines turn a chatbot into an agent. Typically, an agent is a model using tools in a loop."
+      },
+      "headline": {
+        "en": "15 lines: chatbot to *agent*"
+      },
+      "icon": "message-circle-question",
+      "dev": {
+        "kind": "chat",
+        "step": -1,
+        "chapter": "EPISODE 1",
+        "app": "Chatbot (no tools)",
+        "question": "What's the weather in San Francisco?",
+        "answer": "I can't check live weather, sorry.",
+        "answer_cue": "agent",
+        "bad": true,
+        "bad_note": "Text only. No way to look it up."
+      }
+    },
+    {
+      "id": "problem",
+      "role": "problem",
+      "narration": {
+        "en": "A chatbot without tools only writes text. Ask for today's weather, and it has no way to look. An agent gets tools, which are functions your code can run."
+      },
+      "headline": {
+        "en": "Text in. Text out."
+      },
+      "icon": "type",
+      "dev": {
+        "kind": "diagram",
+        "step": -1,
+        "chapter": "THE PROBLEM",
+        "title": "agent-parts",
+        "nodes": [
+          {
+            "label": "Model",
+            "sub": "writes text only",
+            "icon": "brain",
+            "cue": "writes"
+          },
+          {
+            "label": "Your code",
+            "sub": "runs functions",
+            "icon": "code",
+            "cue": "tools"
+          },
+          {
+            "label": "get_weather()",
+            "sub": "a tool you wrote",
+            "icon": "cloud-sun",
+            "cue": "functions",
+            "mono": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "role": "payoff",
+      "narration": {
+        "en": "Here is the loop itself, in fifteen lines. Your code asks the model. If the reply says tool use, the model is not answering yet. It is asking you to run a function."
+      },
+      "headline": {
+        "en": "The *loop*, 15 lines"
+      },
+      "icon": "repeat",
+      "dev": {
+        "kind": "ide",
+        "step": -1,
+        "chapter": "THE LOOP",
+        "file": "agent.py",
+        "tabs": [
+          "agent.py"
+        ],
+        "code": [
+          "while response.stop_reason == \"tool_use\":",
+          "    tool_use = next(b for b in response.content",
+          "                    if b.type == \"tool_use\")",
+          "    result = run_tool(tool_use.name, tool_use.input)",
+          "    messages.append({\"role\": \"assistant\",",
+          "                     \"content\": response.content})",
+          "    messages.append({\"role\": \"user\", \"content\": [{",
+          "        \"type\": \"tool_result\",",
+          "        \"tool_use_id\": tool_use.id,",
+          "        \"content\": json.dumps(result)}]})",
+          "    response = client.messages.create(",
+          "        model=MODEL, max_tokens=1024, tools=tools,",
+          "        tool_choice={\"type\": \"auto\",",
+          "                     \"disable_parallel_tool_use\": True},",
+          "        messages=messages)"
+        ],
+        "type_until": 0.7,
+        "focus": [
+          1,
+          2,
+          3
+        ],
+        "focus_cue": "reply"
+      }
+    },
+    {
+      "id": "run",
+      "role": "payoff",
+      "narration": {
+        "en": "So your code runs it, and sends the result back as a tool result. Then it asks the model again."
+      },
+      "headline": {
+        "en": "Run it. *Report back.*"
+      },
+      "icon": "play",
+      "dev": {
+        "kind": "ide",
+        "step": -1,
+        "chapter": "THE LOOP",
+        "file": "agent.py",
+        "tabs": [
+          "agent.py"
+        ],
+        "code": [
+          "while response.stop_reason == \"tool_use\":",
+          "    tool_use = next(b for b in response.content",
+          "                    if b.type == \"tool_use\")",
+          "    result = run_tool(tool_use.name, tool_use.input)",
+          "    messages.append({\"role\": \"assistant\",",
+          "                     \"content\": response.content})",
+          "    messages.append({\"role\": \"user\", \"content\": [{",
+          "        \"type\": \"tool_result\",",
+          "        \"tool_use_id\": tool_use.id,",
+          "        \"content\": json.dumps(result)}]})",
+          "    response = client.messages.create(",
+          "        model=MODEL, max_tokens=1024, tools=tools,",
+          "        tool_choice={\"type\": \"auto\",",
+          "                     \"disable_parallel_tool_use\": True},",
+          "        messages=messages)"
+        ],
+        "type_from": 15,
+        "focus": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "focus_cue": "runs"
+      }
+    },
+    {
+      "id": "limit",
+      "role": "payoff",
+      "narration": {
+        "en": "The model never runs anything itself. Your code does. The model only chooses what to ask for next."
+      },
+      "headline": {
+        "en": "Model *asks*. Code *acts*."
+      },
+      "icon": "shield-check",
+      "dev": {
+        "kind": "notes",
+        "step": -1,
+        "chapter": "WHO DOES WHAT",
+        "title": "roles",
+        "items": [
+          {
+            "title": "The model",
+            "body": "chooses what to ask for",
+            "cue": "model",
+            "color": "#61afef"
+          },
+          {
+            "title": "Your code",
+            "body": "runs the tool, returns the result",
+            "cue": "Your",
+            "color": "#98c379"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "role": "payoff",
+      "narration": {
+        "en": "The loop ends when the reply is not tool use. That usually means a final answer. Many agents also cap the number of rounds, so they cannot run forever."
+      },
+      "headline": {
+        "en": "Where the loop *stops*"
+      },
+      "icon": "octagon",
+      "dev": {
+        "kind": "terminal",
+        "step": -1,
+        "chapter": "THE STOP",
+        "cwd": "~/agent",
+        "cmds": [
+          {
+            "cue": "ends",
+            "lines": [
+              "$ python agent.py",
+              "Claude called get_weather with {\"location\": \"San Francisco, CA\"}",
+              "!pause 0.6",
+              "!ok The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "narration": {
+        "en": "So an agent is typically a model in a loop, with tools. Next time: tools, and how an agent acts in the world."
+      },
+      "headline": {
+        "en": "Model + loop + *tools*"
+      },
+      "icon": "repeat",
+      "dev": {
+        "kind": "notes",
+        "step": -1,
+        "chapter": "REMEMBER",
+        "title": "agent",
+        "items": [
+          {
+            "title": "A model",
+            "body": "decides",
+            "cue": "model",
+            "color": "#61afef"
+          },
+          {
+            "title": "A loop",
+            "body": "until a final answer",
+            "cue": "loop",
+            "color": "#e5c07b"
+          },
+          {
+            "title": "Tools",
+            "body": "how it acts",
+            "cue": "tools",
+            "color": "#98c379"
+          }
+        ]
+      }
+    }
+  ]
+}

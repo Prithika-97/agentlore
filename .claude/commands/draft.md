@@ -13,7 +13,9 @@ Make the draft for calendar date $ARGUMENTS (IST) in `drafts/$ARGUMENTS/`. Nothi
    - `replace-item`: stop; propose the next best planned topic to the owner.
 4. **visual-designer** -> storyboard diagram blocks, `diagram.mmd` + `diagram.png`, `visuals.md`.
    If the visuals added any number or text claim, run the fact-checker again on those.
-5. **title-thumbnail** -> `package.json`.
+5. **title-thumbnail** -> `package.json`. Then **fact-checker** checks the titles, description, caption and cover
+   text against `factcheck.json` (same rules: a title or cover may not say more than the script's supported claims);
+   fixes go back to title-thumbnail.
 6. Write `drafts/$ARGUMENTS/README.md` for the owner: the pick, the script (plain text), the fact-check result, the
    diagram, titles, and what to look at. Set the calendar item's status to `drafted` (or `fact_checked` once passed).
 

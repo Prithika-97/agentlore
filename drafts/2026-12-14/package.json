@@ -1,0 +1,56 @@
+{
+ "titles": [
+  {
+   "text": "Duet asks less often, says Anthropic. What still needs you?",
+   "pattern": "question",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 8,
+    "honesty": 10
+   }
+  },
+  {
+   "text": "Claude Duet leaves preview: what still needs your OK",
+   "pattern": "number / plain statement",
+   "scores": {
+    "clarity": 8,
+    "curiosity": 6,
+    "honesty": 9
+   }
+  },
+  {
+   "text": "How an AI agent decides when to ask permission",
+   "pattern": "how",
+   "scores": {
+    "clarity": 8,
+    "curiosity": 7,
+    "honesty": 9
+   }
+  }
+ ],
+ "pick": 0,
+ "pick_reason": "Matches the hook word for word, names the product and the one real question the video answers; promises no more than the video delivers.",
+ "youtube_description": "On 10 December 2026 Anthropic took its Claude Duet agent out of research preview. Here is what still needs your yes.\n\nDuet is an agent that checks your email and calendar and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work (Anthropic's own figure, not independently measured). Fewer questions is fine if the risky steps still wait: standing rules you set, a separate safety check (a classifier) on important actions, and limits on those rules. Anthropic says its safeguards will occasionally miss something, and that paying or sending money and deleting an order are not covered by \"don't ask me again\". Three questions to ask of any agent: what can it do without asking, what checks it, what must still wait for you?\n\nSources (all by Anthropic, checked 12 December 2026):\n- Work has a new rhythm with Claude Duet (10 Dec 2026): https://claude.com/resources/articles/claude-duet-waitlist-lifted\n- Claude Duet Safety, Privacy, and Security (updated 10 Dec 2026): https://claude.com/resources/articles/claude-duet-safety-privacy-and-security\n- Claude Duet is out of research preview, changelog (10 Dec 2026): https://claude.com/changelog/claude-duet-out-of-research-preview\n\nPart 1 of Agents in the news: what it means for you. Previous: none (this is the first). Next: to be announced.\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #AISafety #Anthropic",
+ "instagram_caption": "On 10 December 2026 Anthropic took Claude Duet out of research preview. Anthropic says it now asks about a third less often before email, calendar and document work (its own figure). What still needs your yes?\n\nThree layers: standing rules you set, a separate safety check on important actions, and limits on those rules. Anthropic says the safeguards will occasionally miss something, and paying or sending money and deleting an order still need approval.\n\nSources (Anthropic): https://claude.com/resources/articles/claude-duet-waitlist-lifted , https://claude.com/resources/articles/claude-duet-safety-privacy-and-security , https://claude.com/changelog/claude-duet-out-of-research-preview\n\nPart 1 of Agents in the news: what it means for you. Next: to be announced.\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #AISafety #Anthropic",
+ "hashtags": [
+  "#AIAgents",
+  "#AgenticAI",
+  "#AISafety",
+  "#Anthropic"
+ ],
+ "cover": {
+  "source": "diagram",
+  "scene": "diagram.png (standing rules -> classifier -> limits -> paying/deleting still wait)",
+  "second": 0,
+  "text": "Still needs your yes",
+  "note": "Cropped from our own diagram.png, text only (4 words), no logos, no product screenshots, no faces. Alt for Short: scene 'always' (limits card), about second 40."
+ },
+ "ai_disclosure": {
+  "youtube_containsSyntheticMedia": true,
+  "instagram_ai_label": true
+ },
+ "playlist": "Agents in the news: what it means for you",
+ "edits": [
+  "Orchestrator 2026-12-12: titles 1-2 reworded per package fact-check (attribute 'asks less'; '3 layers' is our framing)."
+ ]
+}

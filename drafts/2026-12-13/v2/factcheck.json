@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-13",
+ "version": "v2",
+ "checked_on": "2026-12-12",
+ "result": "block",
+ "claims": [
+  {
+   "id": 1,
+   "text": "Model asks, app runs the lookup and sends the result back",
+   "where": "scenes ask/run",
+   "source": "S2",
+   "quote": "Your code runs the operation and sends back a tool_result.",
+   "location": "S2 How tool use works",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 2,
+   "text": "Model cannot know today's weather without a tool",
+   "where": "scene ask",
+   "source": "S1",
+   "quote": "Fresh or external data. Current prices, today's weather ... needs a tool to fetch it.",
+   "location": "S1 When to use tools",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 3,
+   "text": "Docs example: fifteen degrees and partly cloudy (San Francisco)",
+   "where": "scene run",
+   "source": "S2",
+   "quote": "weather = \"15 degrees Celsius, partly cloudy\"",
+   "location": "S2 Python example",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 4,
+   "text": "Model reads result then asks again or answers (loop)",
+   "where": "scene loop",
+   "source": "S1",
+   "quote": "while stop_reason == \"tool_use\", run the tools and continue the conversation",
+   "location": "S1 The agentic loop",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 5,
+   "text": "A final answer instead of a tool request ends the loop",
+   "where": "scene stop",
+   "source": "S1",
+   "quote": "exits on any other stop reason ... final answer or stopped for another reason",
+   "location": "S1",
+   "verdict": "needs-change",
+   "fix": "Say 'usually a final answer ... ends the loop' (max_tokens/refusal also exit). Storyboard badge 'end_turn' for a final answer is correct."
+  },
+  {
+   "id": 6,
+   "text": "Developers also cap the rounds",
+   "where": "scene stop",
+   "source": "S4",
+   "quote": "common to include stopping conditions (such as a maximum number of iterations)",
+   "location": "S4",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 7,
+   "text": "Workflow = fixed steps in advance; agent = model chooses own steps",
+   "where": "scene workflow",
+   "source": "S4",
+   "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths. Agents ... LLMs dynamically direct their own processes and tool usage",
+   "location": "S4 intro",
+   "verdict": "supported",
+   "fix": "Matches meaning. Optionally credit: 'Anthropic distinguishes...'."
+  },
+  {
+   "id": 8,
+   "text": "Hook/CTA: an AI agent is a loop / model in a loop with tools",
+   "where": "hook/cta",
+   "source": "S4",
+   "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+   "location": "S4",
+   "verdict": "needs-change",
+   "fix": "Source says 'typically just'; soften hook to 'An AI agent is, typically, a loop' or attribute to Anthropic."
+  }
+ ],
+ "news_still_current": true,
+ "notes": "Only wording caveats; no false claims, no code. Not news; docs pages have no dates. Build tutorial: first 100k of ~139k chars read (loop section covered). Docs models shown claude-opus-5-5; MODEL placeholder is fine."
+}

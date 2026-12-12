@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-13",
+ "version": "v1",
+ "checked_on": "2026-12-12",
+ "result": "block",
+ "claims": [
+  {
+   "id": 1,
+   "text": "Model requests a tool, your code runs it",
+   "where": "scenes ask/run/limit",
+   "source": "S1",
+   "quote": "The model never runs anything on its own. It emits a structured request, your code ... runs the operation",
+   "location": "S1 The tool-use contract",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 2,
+   "text": "Loop continues while reply is tool use",
+   "where": "ask/stop",
+   "source": "S1",
+   "quote": "Repeat from step 2 while stop_reason is \"tool_use\"",
+   "location": "S1 The agentic loop",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 3,
+   "text": "On-screen code matches official loop: stop_reason=='tool_use', next(...type=='tool_use'), run_tool, assistant content appended, tool_result{type,tool_use_id,content:json.dumps}, create(max_tokens=1024,tools,messages)",
+   "where": "scene ask/run",
+   "source": "S3",
+   "quote": "while response.stop_reason == \"tool_use\": tool_use = next(block for block in response.content if block.type == \"tool_use\")",
+   "location": "S3 Ring 2 loop",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 4,
+   "text": "Abridged loop is correct if MODEL is set and tool_choice dropped",
+   "where": "scene ask/run",
+   "source": "S3",
+   "quote": "A single response can contain multiple tool_use blocks. Process all of them and return all results together",
+   "location": "S3 Ring 3",
+   "verdict": "needs-change",
+   "fix": "With tool_choice dropped (it carried disable_parallel_tool_use: True), Claude may return several tool_use blocks; this loop answers only the first and the next request fails. Fix: keep tool_choice={\"type\":\"auto\",\"disable_parallel_tool_use\":True} on screen (split over two lines), or add a short caption 'one tool call per turn' / 'single-tool version'. Also state the earlier create() call and tools/messages are defined above (the code is not copy-paste runnable alone)."
+  },
+  {
+   "id": 5,
+   "text": "Loop ends when the reply is not tool use. That means a final answer.",
+   "where": "scene stop",
+   "source": "S1",
+   "quote": "exits on any other stop reason (end_turn, max_tokens, stop_sequence, or refusal), which means Claude has either produced a final answer or stopped for another reason",
+   "location": "S1 The agentic loop",
+   "verdict": "needs-change",
+   "fix": "Say 'usually a final answer' (other stop reasons such as max_tokens or refusal also exit the loop)."
+  },
+  {
+   "id": 6,
+   "text": "Many agents also cap the number of rounds",
+   "where": "scene stop",
+   "source": "S4",
+   "quote": "it's also common to include stopping conditions (such as a maximum number of iterations) to maintain control",
+   "location": "S4 Agents section",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 7,
+   "text": "A chatbot only writes text; has no way to look up today's weather",
+   "where": "scene problem",
+   "source": "S1",
+   "quote": "Fresh or external data. Current prices, today's weather ... needs a tool to fetch it.",
+   "location": "S1 When to use tools",
+   "verdict": "needs-change",
+   "fix": "Reword to 'A chatbot without tools only writes text'. Unqualified 'chatbot only writes text' is not sourced; many chatbots have tools."
+  },
+  {
+   "id": 8,
+   "text": "Hook: not an agent until it can do this loop; agent = model in a loop with tools",
+   "where": "hook/cta",
+   "source": "S4",
+   "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+   "location": "S4",
+   "verdict": "needs-change",
+   "fix": "Source says 'typically'; keep as framing (e.g. 'An agent is typically a model using tools in a loop') or attribute 'Anthropic describes agents as...'."
+  },
+  {
+   "id": 9,
+   "text": "Terminal output: 'Claude called get_weather with {...}' and 15 degrees answer",
+   "where": "scene stop",
+   "source": "S2",
+   "quote": "Claude called get_weather with {\"location\": \"San Francisco, CA\"} / The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies.",
+   "location": "S2 Output block",
+   "verdict": "supported",
+   "fix": "Lines match docs sample output, but they come from the docs' two-call example, not this loop; keep the 'docs sample' label."
+  }
+ ],
+ "news_still_current": true,
+ "notes": "Code matches docs but dropping tool_choice makes it break on parallel tool calls; fix before approval. Not news; docs pages have no dates. Build tutorial: first 100k of ~139k chars read (loop section covered). Docs models shown claude-opus-5-5; MODEL placeholder is fine."
+}

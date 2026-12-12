@@ -1,0 +1,451 @@
+{
+  "title": "An AI agent is a loop",
+  "slug": "agent-loop-diagram-led",
+  "topic": "What an agent is: the loop",
+  "hook_pattern": "attribution",
+  "region": "global",
+  "style_hint": "agent-floor",
+  "hook_candidates": {
+    "en": [
+      {
+        "hook": "Anthropic defines an AI agent in one sentence.",
+        "format": "attribution",
+        "fit": 92
+      },
+      {
+        "hook": "Three players, one loop: that is typically an AI agent.",
+        "format": "number-pattern",
+        "fit": 78
+      },
+      {
+        "hook": "An agent does not run your tools. You do.",
+        "format": "contrarian-fact",
+        "fit": 84
+      },
+      {
+        "hook": "Where does an AI agent actually stop?",
+        "format": "question",
+        "fit": 80
+      },
+      {
+        "hook": "Chatbot or agent? Typically, one loop decides.",
+        "format": "challenge",
+        "fit": 76
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "narration": {
+        "en": "Anthropic defines an AI agent in one sentence. Agents are typically just models using tools, based on feedback, in a loop."
+      },
+      "headline": {
+        "en": "An agent in *one sentence*"
+      },
+      "icon": "repeat",
+      "af": {
+        "kicker": "episode 1",
+        "c": "lead",
+        "blocks": [
+          {
+            "kind": "stat",
+            "cue": 0,
+            "big": "1 loop",
+            "note": "model, app, tool"
+          }
+        ],
+        "run": "agent-loop",
+        "meter": [
+          {
+            "cue": 0,
+            "agents": 1,
+            "tokens": 0,
+            "cost": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "actors",
+      "role": "problem",
+      "narration": {
+        "en": "Three players. The model. Your app. And a tool, like a weather lookup."
+      },
+      "headline": {
+        "en": "Three *players*"
+      },
+      "icon": "users",
+      "af": {
+        "kicker": "the cast",
+        "c": "teal",
+        "blocks": [
+          {
+            "kind": "topo",
+            "cue": 0,
+            "nodes": [
+              {
+                "id": "model",
+                "label": "Model",
+                "x": 0.5,
+                "y": 0.12
+              },
+              {
+                "id": "app",
+                "label": "Your app",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "tool",
+                "label": "get_weather",
+                "x": 0.5,
+                "y": 0.88
+              }
+            ],
+            "edges": [
+              {
+                "a": "app",
+                "b": "model"
+              },
+              {
+                "a": "app",
+                "b": "tool"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ask",
+      "role": "payoff",
+      "narration": {
+        "en": "You ask for the weather in San Francisco. The model cannot know that. So it sends a request: call get weather, for San Francisco."
+      },
+      "headline": {
+        "en": "Model *asks* for a tool"
+      },
+      "icon": "message-circle-question",
+      "af": {
+        "kicker": "turn 1",
+        "c": "amber",
+        "blocks": [
+          {
+            "kind": "topo",
+            "cue": 0,
+            "nodes": [
+              {
+                "id": "model",
+                "label": "Model",
+                "x": 0.5,
+                "y": 0.12
+              },
+              {
+                "id": "app",
+                "label": "Your app",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "tool",
+                "label": "get_weather",
+                "x": 0.5,
+                "y": 0.88
+              }
+            ],
+            "edges": [
+              {
+                "a": "app",
+                "b": "model"
+              },
+              {
+                "a": "app",
+                "b": "tool"
+              }
+            ],
+            "pulses": [
+              {
+                "edge": 0,
+                "cue": "request",
+                "dir": "up",
+                "label": "tool_use: get_weather"
+              }
+            ]
+          }
+        ],
+        "act": [
+          {
+            "cue": "request",
+            "until": "San#2",
+            "lane": 0,
+            "label": "tool_use",
+            "c": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "id": "run",
+      "role": "payoff",
+      "narration": {
+        "en": "Your app runs the lookup, and sends the result back. In Anthropic's docs example, fifteen degrees and partly cloudy."
+      },
+      "headline": {
+        "en": "App *runs it*"
+      },
+      "icon": "play",
+      "af": {
+        "kicker": "turn 2",
+        "c": "green",
+        "blocks": [
+          {
+            "kind": "topo",
+            "cue": 0,
+            "nodes": [
+              {
+                "id": "model",
+                "label": "Model",
+                "x": 0.5,
+                "y": 0.12
+              },
+              {
+                "id": "app",
+                "label": "Your app",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "tool",
+                "label": "get_weather",
+                "x": 0.5,
+                "y": 0.88
+              }
+            ],
+            "edges": [
+              {
+                "a": "app",
+                "b": "model"
+              },
+              {
+                "a": "app",
+                "b": "tool"
+              }
+            ],
+            "pulses": [
+              {
+                "edge": 1,
+                "cue": "runs",
+                "dir": "down",
+                "label": "get_weather(...)"
+              },
+              {
+                "edge": 0,
+                "cue": "back",
+                "dir": "down",
+                "label": "tool_result"
+              }
+            ]
+          }
+        ],
+        "act": [
+          {
+            "cue": "runs",
+            "until": "cloudy",
+            "lane": 1,
+            "label": "tool_result",
+            "c": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "role": "payoff",
+      "narration": {
+        "en": "The model reads it, then decides. Need another tool? Ask again. Otherwise, answer."
+      },
+      "headline": {
+        "en": "Read. *Decide.* Repeat."
+      },
+      "icon": "repeat",
+      "af": {
+        "kicker": "the loop",
+        "c": "violet",
+        "blocks": [
+          {
+            "kind": "topo",
+            "cue": 0,
+            "nodes": [
+              {
+                "id": "model",
+                "label": "Model",
+                "x": 0.5,
+                "y": 0.12
+              },
+              {
+                "id": "app",
+                "label": "Your app",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "tool",
+                "label": "get_weather",
+                "x": 0.5,
+                "y": 0.88
+              }
+            ],
+            "edges": [
+              {
+                "a": "app",
+                "b": "model"
+              },
+              {
+                "a": "app",
+                "b": "tool"
+              }
+            ],
+            "hot": [
+              {
+                "edge": 0,
+                "cue": "decides"
+              }
+            ]
+          }
+        ],
+        "meter": [
+          {
+            "cue": "reads",
+            "agents": 1,
+            "tokens": 0,
+            "cost": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "role": "payoff",
+      "narration": {
+        "en": "That is the stop. A final answer instead of a tool request usually ends the loop. Developers also cap the rounds, so it cannot run forever."
+      },
+      "headline": {
+        "en": "Where it *stops*"
+      },
+      "icon": "octagon",
+      "af": {
+        "kicker": "the stop",
+        "c": "red",
+        "blocks": [
+          {
+            "kind": "topo",
+            "cue": 0,
+            "nodes": [
+              {
+                "id": "model",
+                "label": "Model",
+                "x": 0.5,
+                "y": 0.12
+              },
+              {
+                "id": "app",
+                "label": "Your app",
+                "x": 0.5,
+                "y": 0.5
+              },
+              {
+                "id": "tool",
+                "label": "get_weather",
+                "x": 0.5,
+                "y": 0.88
+              }
+            ],
+            "edges": [
+              {
+                "a": "app",
+                "b": "model"
+              },
+              {
+                "a": "app",
+                "b": "tool"
+              }
+            ],
+            "badges": [
+              {
+                "node": "model",
+                "cue": "answer",
+                "text": "final answer"
+              }
+            ]
+          }
+        ],
+        "act": [
+          {
+            "cue": "answer",
+            "until": "loop",
+            "lane": 2,
+            "label": "end_turn",
+            "c": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "workflow",
+      "role": "payoff",
+      "narration": {
+        "en": "If you fixed every step in advance, that is a workflow. When the model chooses its own steps, that is an agent."
+      },
+      "headline": {
+        "en": "Workflow vs *agent*"
+      },
+      "icon": "split",
+      "af": {
+        "kicker": "two things",
+        "c": "sky",
+        "blocks": [
+          {
+            "kind": "split",
+            "cue": 0,
+            "left": {
+              "title": "Workflow",
+              "note": "steps fixed in code"
+            },
+            "right": {
+              "title": "Agent",
+              "note": "model picks the steps"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "narration": {
+        "en": "An agent is typically a model in a loop, with tools. Next: tools, and how an agent acts."
+      },
+      "headline": {
+        "en": "Model + loop + *tools*"
+      },
+      "icon": "repeat",
+      "af": {
+        "kicker": "remember",
+        "c": "lead",
+        "blocks": [
+          {
+            "kind": "chips",
+            "cue": 0,
+            "items": [
+              "model",
+              "loop",
+              "tools"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
