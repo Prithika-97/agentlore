@@ -5,7 +5,7 @@ Hook pattern: claim | Style hint: `agent-floor` | Approach: diagram-led loop wit
 Length: 159 words, about 55 s at 2.9 words/s (target 45-75 s)
 
 ## Hook candidates (top one is used)
-- (claim, fit 90) Tools in one loop are what turn a chatbot into an agent.
+- (claim, fit 90) A chatbot becomes an agent when you give it tools and a loop.
 - (number-pattern, fit 78) Three players, one loop: that is an AI agent.
 - (contrarian-fact, fit 84) An agent does not run your tools. You do.
 - (question, fit 80) Where does an AI agent actually stop?
@@ -14,7 +14,7 @@ Length: 159 words, about 55 s at 2.9 words/s (target 45-75 s)
 ## Narration (source markers are for review only, not spoken)
 
 **hook** (hook) [S4]  
-Tools in one loop are what turn a chatbot into an agent. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.  
+A chatbot becomes an agent when you give it tools and a loop. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.  
 _on screen:_ Anthropic: an agent in *one sentence*; caption "Source: Anthropic, Building effective agents"
 
 **actors** (problem) [S1]  

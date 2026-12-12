@@ -1,3 +1,10 @@
+# Fact-check v2 2026-12-13 (round 6)
+
+Result: PASS.
+
+Round 6: owner's hook "A chatbot becomes an agent when you give it tools and a loop." plus "Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop." checked against S4 (Building effective agents): "They are typically just LLMs using tools based on environmental feedback in a loop." Tools and loop are both in the source; attribution present. Same wording in description and caption first lines. Headline "Chatbot -> agent: tools in a loop" unchanged. v2 and date folder identical. Round-5 package fixes (say, not define; 15 lines matches calendar) are applied.
+
+---- History ----
 # Fact-check v2 2026-12-13 (round 5, with package)
 
 Result: BLOCK (two wording fixes in the package; script passes).

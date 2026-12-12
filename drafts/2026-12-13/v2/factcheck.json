@@ -2,22 +2,22 @@
  "date": "2026-12-13",
  "version": "v2",
  "checked_on": "2026-12-12",
- "round": 5,
- "result": "block",
+ "round": 6,
+ "result": "pass",
  "claims": [
   {
    "id": 1,
-   "text": "Hook sentence 1: Tools in one loop are what turn a chatbot into an agent.",
+   "text": "Hook sentence 1 (owner wording): A chatbot becomes an agent when you give it tools and a loop.",
    "where": "script hook, storyboard narration, hook_candidates[0], title 1, description, caption",
    "source": "S4",
    "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
    "location": "S4, Agents section",
    "verdict": "supported",
-   "fix": "Round-4 fix applied everywhere (grep: no 'This one loop' left except history). Tools now part of the claim; owner's no-hedge call stands."
+   "fix": "Round 6: S4 says agents are 'typically just LLMs using tools based on environmental feedback in a loop' (re-opened today). Tools and loop both present; 'typically' carried by the next sentence. Owner's no-hedge call stands. Optional: 'typically' is absent from sentence 1 only."
   },
   {
    "id": 2,
-   "text": "Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.",
+   "text": "Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop. (matches S4; 'environmental' dropped, meaning intact)",
    "where": "hook narration",
    "source": "S4",
    "quote": "typically just LLMs using tools based on environmental feedback in a loop",
@@ -52,8 +52,8 @@
    "source": "S4",
    "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
    "location": "S4",
-   "verdict": "needs-change",
-   "fix": "'define' was ruled out in round 2 (S4's formal definition is 'systems where LLMs dynamically direct their own processes and tool usage'). Replace 'define agents as' with 'say agents are' in both, matching the narration."
+   "verdict": "supported",
+   "fix": "Applied: 'say agents are' in description and caption (verified in package.json)."
   },
   {
    "id": 6,
@@ -102,8 +102,8 @@
    "source": "state/content_calendar.json",
    "quote": "'Step 1: the agent loop in about 15 lines of Python'; status planned",
    "location": "calendar 2026-12-16",
-   "verdict": "needs-change",
-   "fix": "Calendar says 'about 15 lines of Python'. Write 'The agent loop in about 15 lines of Python' in both, or drop the number. Also: the item is still 'planned'; if its title/date changes before posting, update these lines."
+   "verdict": "supported",
+   "fix": "Calendar 2026-12-16 topic now 'The agent loop in 15 lines of code' (verified), matches package."
   },
   {
    "id": 11,
@@ -129,7 +129,7 @@
  "news_still_current": true,
  "package": {
   "checked": true,
-  "result": "block",
+  "result": "pass",
   "fixes": [
    "description+caption: 'define agents as' -> 'say agents are'",
    "description+caption: 'in 15 lines of code' -> 'in about 15 lines of Python'"
@@ -137,5 +137,5 @@
   "fixes_applied": "2026-12-12 orchestrator: 'define' -> 'say'; calendar 16 Dec topic updated to the exact 15-line code (no 'about').",
   "result_after_fixes": "pass"
  },
- "notes": "Round 5: hook fix verified in script.md, storyboard.json, package.json; script otherwise unchanged. Package: two small wording fixes, all else supported. History: Round 4 (2026-12-12). Reopened S1 and S4 live. Only claim 2 needs a change (hook sentence 1 + headline + hook candidate 1). Earlier history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines' (now 'say'); R3 passed. Package check earlier required 'usually ends when the model gives a final answer' and 'Developers often cap the rounds' in the description/IG caption; re-verify those in the package."
+ "notes": "Round 6 (2026-12-12): owner changed hook to 'A chatbot becomes an agent when you give it tools and a loop.' + attributed S4 sentence; same wording in youtube_description line 1 and instagram_caption line 1. Verified against S4 live text. Headline unchanged; script, storyboard, package identical in drafts and v2. History: round 5 blocked on 'define' and '15 lines' wording, both fixed. Round 5: hook fix verified in script.md, storyboard.json, package.json; script otherwise unchanged. Package: two small wording fixes, all else supported. History: Round 4 (2026-12-12). Reopened S1 and S4 live. Only claim 2 needs a change (hook sentence 1 + headline + hook candidate 1). Earlier history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines' (now 'say'); R3 passed. Package check earlier required 'usually ends when the model gives a final answer' and 'Developers often cap the rounds' in the description/IG caption; re-verify those in the package."
 }

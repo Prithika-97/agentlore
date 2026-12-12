@@ -8,7 +8,7 @@
  "hook_candidates": {
   "en": [
    {
-    "hook": "Tools in one loop are what turn a chatbot into an agent.",
+    "hook": "A chatbot becomes an agent when you give it tools and a loop.",
     "format": "claim",
     "fit": 90
    },
@@ -39,7 +39,7 @@
    "id": "hook",
    "role": "hook",
    "narration": {
-    "en": "Tools in one loop are what turn a chatbot into an agent. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop."
+    "en": "A chatbot becomes an agent when you give it tools and a loop. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop."
    },
    "headline": {
     "en": "Chatbot → *agent*: tools in a loop"
