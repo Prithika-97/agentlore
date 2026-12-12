@@ -5,7 +5,7 @@ Hook pattern: attribution | Style hint: `agent-floor` | Approach: diagram-led lo
 Length: 156 words, about 54 s at 2.9 words/s (target 45-75 s)
 
 ## Hook candidates (top one is used)
-- (attribution, fit 92) Anthropic defines an AI agent in one sentence.
+- (attribution, fit 92) Anthropic describes an AI agent in one sentence.
 - (number-pattern, fit 78) Three players, one loop: that is typically an AI agent.
 - (contrarian-fact, fit 84) An agent does not run your tools. You do.
 - (question, fit 80) Where does an AI agent actually stop?
@@ -14,7 +14,7 @@ Length: 156 words, about 54 s at 2.9 words/s (target 45-75 s)
 ## Narration (source markers are for review only, not spoken)
 
 **hook** (hook) [S4]  
-Anthropic defines an AI agent in one sentence. Agents are typically just models using tools, based on feedback, in a loop.  
+Anthropic describes an AI agent in one sentence. Agents are typically just models using tools, based on feedback, in a loop.  
 _on screen:_ An agent in *one sentence*
 
 **actors** (problem) [S1]  

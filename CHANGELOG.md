@@ -2,6 +2,16 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Stage 3: writing layer (2026-12-12)
+
+- Agents: Scriptwriter, Fact-Checker, Visual Designer, Title & Thumbnail; command `/draft <date>`; local Mermaid
+  renderer in `tools/mermaid/` (uses Edge, nothing sent online).
+- Drafts for 13 Dec (2 versions, the channel's first Short), 14 Dec (news) and 15 Dec (paper): every claim checked
+  against its source. The Fact-Checker blocked 7 times before passing, e.g. an overclaiming hook ("made it zero"), a
+  code sample that would fail with parallel tool calls, "defines" vs "describes", an unattributed vendor claim in a
+  title, and a cover that repeated a blocked claim.
+- `/draft` now also fact-checks titles, descriptions and covers.
+
 ## Stage 2: research layer (2026-12-12)
 
 - Agents: Trend Researcher, Competitor & Gap Analyst, Curriculum Architect, Timing Strategist; commands

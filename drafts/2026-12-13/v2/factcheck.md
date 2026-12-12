@@ -1,17 +1,10 @@
-# Fact-check v2 (2026-12-13), checked 2026-12-12
+# Fact-check v2 2026-12-13 (round 3)
 
-Result: **block** (fix needs-change items, then pass).
+Result: PASS. All 9 claims supported.
 
-- [supported] Model asks, app runs the lookup and sends the result back (S2)
-- [supported] Model cannot know today's weather without a tool (S1)
-- [supported] Docs example: fifteen degrees and partly cloudy (San Francisco) (S2)
-- [supported] Model reads result then asks again or answers (loop) (S1)
-- [needs-change] A final answer instead of a tool request ends the loop (S1)
-  Fix: Say 'usually a final answer ... ends the loop' (max_tokens/refusal also exit). Storyboard badge 'end_turn' for a final answer is correct.
-- [supported] Developers also cap the rounds (S4)
-- [supported] Workflow = fixed steps in advance; agent = model chooses own steps (S4)
-  Fix: Matches meaning. Optionally credit: 'Anthropic distinguishes...'.
-- [needs-change] Hook/CTA: an AI agent is a loop / model in a loop with tools (S4)
-  Fix: Source says 'typically just'; soften hook to 'An AI agent is, typically, a loop' or attribute to Anthropic.
+Round 3 (confirming), 2026-12-12. Round history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines'. R3: 'defines' replaced by 'describes' in script.md hook candidate and hook narration, and in storyboard hook_candidates and hook narration; no 'defines' remains. Rest of draft unchanged and still supported (S1, S2, S4). No new claims introduced.
 
-Only wording caveats; no false claims, no code.
+
+## Package check (2026-12-12)
+
+Result: needs-change. URLs all open (HTTP 200); series line, playlist, disclosure flags and hashtags are correct. Fixes needed before approval: Script says 'usually ends'. Use 'usually ends when the model gives a final answer'; IG: 'repeat until, usually, a final answer'.; Source says common, not universal: 'Developers often cap the rounds'.

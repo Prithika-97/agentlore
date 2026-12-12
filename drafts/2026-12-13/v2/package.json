@@ -1,0 +1,54 @@
+{
+ "titles": [
+  {
+   "text": "Anthropic describes an AI agent in one sentence",
+   "pattern": "attribution",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 8,
+    "honesty": 9
+   }
+  },
+  {
+   "text": "What is an AI agent? The model, your app, one loop",
+   "pattern": "question",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 7,
+    "honesty": 9
+   }
+  },
+  {
+   "text": "Who actually runs the tool in an AI agent?",
+   "pattern": "question",
+   "scores": {
+    "clarity": 8,
+    "curiosity": 8,
+    "honesty": 9
+   }
+  }
+ ],
+ "pick": 0,
+ "youtube_description": "Anthropic describes agents as typically just models using tools, based on feedback, in a loop. Here is that loop, step by step.\n\nThree players: the model, your app and a tool such as a weather lookup. The model asks for a tool, your app runs it and sends the result back, and the loop usually ends when the model gives a final answer. Developers often cap the rounds. The 15 degrees in the example is the docs' sample value.\n\nSources:\n- How tool use works (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- Tool use with Claude (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview\n- Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Previous: none, this is the start. Next: Tools: how an agent acts (coming 2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "instagram_caption": "Anthropic describes agents as typically just models using tools, based on feedback, in a loop. Model asks, your app runs the tool, repeat, usually until a final answer.\n\nSources: How tool use works and Tool use with Claude (Anthropic docs): platform.claude.com/docs/en/agents-and-tools/tool-use/ ; Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Next: Tools (2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "hashtags": [
+  "#AIAgents",
+  "#AgenticAI",
+  "#LLM",
+  "#LearnAI"
+ ],
+ "cover": {
+  "source": "diagram",
+  "scene": null,
+  "second": null,
+  "text": "One agent loop"
+ },
+ "ai_disclosure": {
+  "youtube_containsSyntheticMedia": true,
+  "instagram_ai_label": true
+ },
+ "playlist": "Agentic AI from zero (1-10)",
+ "edits": [
+  "Orchestrator 2026-12-12: package fact-check fixes ('usually ends'; 'often cap the rounds'; same in caption)."
+ ]
+}

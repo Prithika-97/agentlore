@@ -1,0 +1,54 @@
+{
+ "titles": [
+  {
+   "text": "The 15-line loop at the heart of an AI agent",
+   "pattern": "number + claim",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 8,
+    "honesty": 8
+   }
+  },
+  {
+   "text": "What is an AI agent? Typically, a model in a loop",
+   "pattern": "question + number",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 7,
+    "honesty": 9
+   }
+  },
+  {
+   "text": "How a chatbot becomes an agent: the loop in code",
+   "pattern": "how-to",
+   "scores": {
+    "clarity": 8,
+    "curiosity": 7,
+    "honesty": 9
+   }
+  }
+ ],
+ "pick": 0,
+ "youtube_description": "An AI agent is typically a model that uses tools in a loop. Here is that loop in code.\n\nA chatbot without tools only writes text. An agent gets tools (functions your code can run): the model asks for one, your code runs it, the result goes back, and the loop repeats until the reply isn't a tool request (usually a final answer). The 15 lines on screen are the loop only, not a whole program.\nThe code is abridged from Anthropic's official tool-use tutorial; the sample weather value comes from the docs example.\n\nSources:\n- How tool use works (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- Tool use with Claude (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview\n- Tutorial: Build a tool-using agent (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent\n- Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Previous: none, this is the start. Next: Tools: how an agent acts (coming 2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "instagram_caption": "An AI agent is typically a model using tools in a loop. This is that loop in 15 lines (the loop only, abridged from Anthropic's docs).\n\nSources: Anthropic docs, How tool use works, Tool use with Claude, Build a tool-using agent: platform.claude.com/docs/en/agents-and-tools/tool-use/ ; Building effective agents: https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Next: Tools (2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "hashtags": [
+  "#AIAgents",
+  "#AgenticAI",
+  "#LLM",
+  "#LearnAI"
+ ],
+ "cover": {
+  "source": "frame",
+  "scene": "ask",
+  "second": 8,
+  "text": "15-line agent loop"
+ },
+ "ai_disclosure": {
+  "youtube_containsSyntheticMedia": true,
+  "instagram_ai_label": true
+ },
+ "playlist": "Agentic AI from zero (1-10)",
+ "edits": [
+  "Orchestrator 2026-12-12: package fact-check fixes (titles 1-2 'typically'/'at the heart of'; 'without tools'; 'usually a final answer')."
+ ]
+}

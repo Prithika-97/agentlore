@@ -8,7 +8,7 @@
   "hook_candidates": {
     "en": [
       {
-        "hook": "Anthropic defines an AI agent in one sentence.",
+        "hook": "Anthropic describes an AI agent in one sentence.",
         "format": "attribution",
         "fit": 92
       },
@@ -39,7 +39,7 @@
       "id": "hook",
       "role": "hook",
       "narration": {
-        "en": "Anthropic defines an AI agent in one sentence. Agents are typically just models using tools, based on feedback, in a loop."
+        "en": "Anthropic describes an AI agent in one sentence. Agents are typically just models using tools, based on feedback, in a loop."
       },
       "headline": {
         "en": "An agent in *one sentence*"
@@ -312,6 +312,27 @@
                 "edge": 0,
                 "cue": "decides"
               }
+            ],
+            "pulses": [
+              {
+                "edge": 0,
+                "cue": "Ask",
+                "dir": "up",
+                "label": "tool_use again?"
+              },
+              {
+                "edge": 0,
+                "cue": "answer",
+                "dir": "down",
+                "label": "final answer"
+              }
+            ],
+            "badges": [
+              {
+                "node": "model",
+                "cue": "decides",
+                "text": "tool or answer?"
+              }
             ]
           }
         ],
@@ -377,6 +398,14 @@
                 "node": "model",
                 "cue": "answer",
                 "text": "final answer"
+              }
+            ],
+            "pulses": [
+              {
+                "edge": 0,
+                "cue": "answer",
+                "dir": "down",
+                "label": "end_turn"
               }
             ]
           }

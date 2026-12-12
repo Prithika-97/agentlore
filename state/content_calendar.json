@@ -7,7 +7,7 @@
   {
    "date": "2026-12-13",
    "slot_ist": "17:00",
-   "status": "planned",
+   "status": "fact_checked",
    "series": "Agentic AI from zero",
    "episode": 1,
    "topic": "What an agent is: the loop",
@@ -39,7 +39,7 @@
   {
    "date": "2026-12-14",
    "slot_ist": "18:30",
-   "status": "planned",
+   "status": "fact_checked",
    "series": "Agents in the news: what it means for you",
    "episode": 1,
    "topic": "Claude Duet leaves preview: what still needs your yes (announced 2026-12-10)",
@@ -66,7 +66,7 @@
   {
    "date": "2026-12-15",
    "slot_ist": "18:30",
-   "status": "planned",
+   "status": "fact_checked",
    "series": "Paper in 60 seconds",
    "episode": 1,
    "topic": "Escrow: judge a tool call against the clean state (preprint 2026-12-09)",

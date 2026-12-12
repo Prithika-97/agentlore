@@ -1,0 +1,17 @@
+flowchart TD
+  A([User asks]) --> B[Your code calls the model]
+  B --> C{Reply is tool_use?}
+  C -- yes --> D[Your code runs the tool]
+  D --> E[Send tool_result back]
+  E --> B
+  C -- no --> F([Final answer: loop stops])
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px
+  classDef green fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+  classDef amber fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:3px
+  classDef purple fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px
+  classDef teal fill:#ccfbf1,stroke:#0d9488,color:#0f172a,stroke-width:2px
+  class A,B blue
+  class C amber
+  class D,E green
+  class F purple
+  linkStyle default stroke:#64748b,stroke-width:2px

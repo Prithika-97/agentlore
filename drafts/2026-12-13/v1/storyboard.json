@@ -8,7 +8,7 @@
   "hook_candidates": {
     "en": [
       {
-        "hook": "Fifteen lines turn a chatbot into an agent.",
+        "hook": "This fifteen-line loop is what turns a chatbot into an agent.",
         "format": "number-promise",
         "fit": 93
       },
@@ -39,10 +39,10 @@
       "id": "hook",
       "role": "hook",
       "narration": {
-        "en": "Fifteen lines turn a chatbot into an agent. Typically, an agent is a model using tools in a loop."
+        "en": "This fifteen-line loop is what turns a chatbot into an agent. Typically, an agent is a model using tools in a loop."
       },
       "headline": {
-        "en": "15 lines: chatbot to *agent*"
+        "en": "15-line *agent loop*"
       },
       "icon": "message-circle-question",
       "dev": {
@@ -182,12 +182,7 @@
           7,
           8,
           9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
+          10
         ],
         "focus_cue": "runs"
       }
@@ -210,13 +205,13 @@
         "items": [
           {
             "title": "The model",
-            "body": "chooses what to ask for",
+            "body": "asks for a tool",
             "cue": "model",
             "color": "#61afef"
           },
           {
             "title": "Your code",
-            "body": "runs the tool, returns the result",
+            "body": "runs it, sends the result back",
             "cue": "Your",
             "color": "#98c379"
           }
@@ -242,10 +237,16 @@
           {
             "cue": "ends",
             "lines": [
-              "$ python agent.py",
-              "Claude called get_weather with {\"location\": \"San Francisco, CA\"}",
-              "!pause 0.6",
-              "!ok The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies."
+              "# sample output",
+              "!pause 0.5",
+              "!ok The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies.",
+              "!hi stop_reason: end_turn"
+            ]
+          },
+          {
+            "cue": "cap",
+            "lines": [
+              "!dim # many agents also cap the rounds"
             ]
           }
         ]

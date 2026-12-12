@@ -2,10 +2,10 @@
 
 Date 2026-12-13 | Series: Agentic AI from zero #1 | Level: beginner | Region: global | Voice: owner's cloned voice (label AI-generated)
 Hook pattern: number-promise | Style hint: `dev-screen` | Approach: dev-screen code walk-through (IDE, terminal, notes)
-Length: 171 words, about 59 s at 2.9 words/s (target 45-75 s)
+Length: 173 words, about 60 s at 2.9 words/s (target 45-75 s)
 
 ## Hook candidates (top one is used)
-- (number-promise, fit 93) Fifteen lines turn a chatbot into an agent.
+- (number-promise, fit 93) This fifteen-line loop is what turns a chatbot into an agent.
 - (promise, fit 90) Here is the loop that turns a chatbot into an agent.
 - (attribution, fit 84) Anthropic says agents are typically models using tools in a loop.
 - (demonstration, fit 80) Watch a chatbot ask your code for help.
@@ -14,8 +14,8 @@ Length: 171 words, about 59 s at 2.9 words/s (target 45-75 s)
 ## Narration (source markers are for review only, not spoken)
 
 **hook** (hook) [S1 S3]  
-Fifteen lines turn a chatbot into an agent. Typically, an agent is a model using tools in a loop.  
-_on screen:_ 15 lines: chatbot to *agent*
+This fifteen-line loop is what turns a chatbot into an agent. Typically, an agent is a model using tools in a loop.  
+_on screen:_ 15-line *agent loop*
 
 **problem** (problem) [S1]  
 A chatbot without tools only writes text. Ask for today's weather, and it has no way to look. An agent gets tools, which are functions your code can run.  
@@ -46,7 +46,7 @@ An agent is typically a model in a loop, with tools. CTA: points to episode 2 (t
 
 ## Notes for fact-check / Visual Designer
 - Code on screen: 15 lines, abridged from the official loop pattern (S3); `MODEL` replaces the model string and `tool_choice={"type": "auto", "disable_parallel_tool_use": True}` is kept (split over two lines) so the loop, which answers only the first tool_use block, is correct. Longest line is 56 characters. The `run_tool` helper and the first `client.messages.create` call before the loop are not shown (the tutorial defines them); the narration says "the loop itself".
-- Terminal output lines are copied from the docs example output (S2). `15 degrees Celsius` is a placeholder lookup value in the docs, so the final line is shown as the docs' sample output.
+- Terminal shows only the final answer, labelled "sample output" (wording from the docs example in S2; 15 degrees Celsius is a placeholder value there).
 - Hook scene shows an illustrative chatbot reply (no claim about any real product). Keep it generic, no logo.
 - "Many agents also cap the number of rounds": S4 says stopping conditions such as a maximum number of iterations are common.
 - Jargon explained in plain words: tool = a function your code can run; tool use = the model asking for a function call; final answer = reply that is not tool use.
