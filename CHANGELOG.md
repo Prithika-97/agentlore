@@ -2,6 +2,17 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Ready to go public (2026-12-12)
+
+- Removed 31 files that showed third-party company branding (Dexity / Interview Kickstart) from the whole git history:
+  `engine/projects/dexity-promo/`, the logo stamp `engine/styles/remotion/public/brand/dexity.png`, and the sample
+  videos/posters harness-engineering, mcp-a2a, multi-agent-systems, rag-fundamentals, dexity-promo and the
+  agent-floor / protocol-map style previews. Found by name, by text and by OCR + visual check of every sample.
+- Fixed every link to those files and the engine rules that put the Dexity logo on every video; `brand.json` has no
+  logo and `--brand` now stops with a clear message instead of failing mid-render.
+- `LICENSE` (MIT, Prithika Kumarasamy) for this project's own work; README explains what is mine and what is from the
+  original engine (whose MIT licence and credit are unchanged).
+
 ## Renamed to agentlore (2026-12-12)
 
 - Project and GitHub repo renamed from `social-agent` to **agentlore** (github.com/Prithika-97/agentlore; the old
@@ -19,8 +30,8 @@ One entry per build stage (and per meaningful fix). Newest first.
 
 **Engine**
 - Imported the video engine from [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) (MIT) at
-  commit `1dacc41` (2026-12-09) into `engine/` as normal files. The first commit of this repo is that exact upstream
-  state; every change after it is ours.
+  commit `1dacc41` (2026-12-09) into `engine/` as normal files. The first commit of this repo is that upstream
+  state (minus the branded files removed before going public); every change after it is ours.
 - Windows setup: Node.js 26 LTS, ffmpeg 9.1, Visual C++ runtime 14.52 (PyTorch needs a recent one), `setup.cmd`.
 - Turned off the upstream company logo (`config/brand.json` `default: off`): this channel uses no third-party logo.
 

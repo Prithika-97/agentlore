@@ -1,8 +1,8 @@
 {
- "_doc": "Company logo for videos (drawn by styles/remotion/src/Main.tsx, above everything, for the whole video). 'default': \"on\" (always add it), \"ask\" (video.py asks before generating) or \"off\" (never; the current setting: this channel uses no third-party logo); --brand / --no-brand override it per video. 'logo' is a transparent PNG under styles/remotion/public/. Place: bottom-right corner, below the captions and every style's bottom UI; a style can move it with \"brand_slot\" in styles/styles.json ({right, bottom, height}). The white plate keeps the navy logo readable on dark and light styles.",
+ "_doc": "Logo overlay. agentlore uses no logo: 'default' is off and no logo file is bundled (the upstream third-party logo was removed). To use your own logo later, put a transparent PNG under styles/remotion/public/brand/ and set 'logo' to its path.",
  "default": "off",
- "name": "dexity",
- "logo": "brand/dexity.png",
+ "name": "none",
+ "logo": "",
  "aspect": 6.176,
  "height": 42,
  "right": 30,

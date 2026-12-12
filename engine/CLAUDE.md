@@ -29,8 +29,8 @@ works through Claude Code (slash commands below) or the terminal (`video.py`).
 - Protocols and architectures: `--style protocol-map` with `pm` blocks (`docs/storyboard.md#protocol-map-a-living-system-map`).
   Give every video its own creative direction; never reuse one video's look for an unrelated topic.
 - AI agents and orchestration: `--style agent-floor` with `af` blocks (`docs/storyboard.md#agent-floor-a-live-multi-agent-run`).
-- Company logo: the Dexity logo goes on every video (`config/brand.json` `default: on`). Pass `--no-brand` only when the
-  user says a video is for their own use. `default` can also be `ask` (prompt before each render) or `off`.
+- Company logo: **off** (`config/brand.json` `default: off`, no logo file bundled). Never add a third-party logo; a
+  logo is only ever the channel owner's own, added by them.
 - Results: `output/<name>/final/<name>.mp4` plus `.report.json`, `.cover.jpg`, `.sheet.jpg`, `.CREDITS.txt`.
   `python3 video.py list` lists them.
 
@@ -54,8 +54,7 @@ works through Claude Code (slash commands below) or the terminal (`video.py`).
   Read and write text files with `encoding="utf-8"`.
 - English scripts are 100% English (proper nouns and lakh/crore excepted); Indian audience by default (see
   `.claude/commands/make-video.md`).
-  Exception: the Dexity series (MCP/A2A, RAG, multi-agent, observability, interview questions) is for a **US audience**:
-  `"region": "us"`, dollars, US cities, month-first dates, American English.
+  For agentlore the audience is India + global (set by the project's agents in `.claude/agents/`).
 
 ## Where things are
 

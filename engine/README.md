@@ -30,23 +30,19 @@ image model. Voices are stock ElevenLabs voices, used exactly as delivered.
 
 | Watch | Video | How to make it |
 |---|---|---|
-| [<img src="samples/posters/harness-engineering.jpg" width="90" alt="Harness engineering in Claude">](samples/harness-engineering.mp4) | **[Harness engineering in Claude](samples/harness-engineering.mp4)**<br>Agent floor style · 75 s | `python3 video.py make examples/storyboards/harness-engineering.json --style agent-floor` |
-| [<img src="samples/posters/multi-agent-systems.jpg" width="90" alt="Multi-agent systems: one lead, five workers">](samples/multi-agent-systems.mp4) | **[Multi-agent systems: one lead, five workers](samples/multi-agent-systems.mp4)**<br>Agent floor style · 5 min 6 s | `python3 video.py make examples/storyboards/multi-agent-systems.json --style agent-floor --mode max --allow-lint-fail` |
-| [<img src="samples/posters/mcp-a2a.jpg" width="90" alt="MCP vs A2A: how agents reach tools and each other">](samples/mcp-a2a.mp4) | **[MCP vs A2A: how agents reach tools and each other](samples/mcp-a2a.mp4)**<br>Protocol map style · 5 min 48 s | `python3 video.py make examples/storyboards/mcp-a2a.json --style protocol-map --mode max --allow-lint-fail` |
-| [<img src="samples/posters/rag-fundamentals.jpg" width="90" alt="RAG fundamentals, built in Python">](samples/rag-fundamentals.mp4) | **[RAG fundamentals, built in Python](samples/rag-fundamentals.mp4)**<br>Dev screen style · 4 min 56 s | `python3 video.py make examples/storyboards/rag-fundamentals.json --style dev-screen --mode max --allow-lint-fail` |
 | [<img src="samples/posters/project-overview.jpg" width="90" alt="How this project works">](samples/project-overview.mp4) | **[How this project works](samples/project-overview.mp4)**<br>EDTech style · 68 s | `python3 video.py make examples/storyboards/project-overview.json --style edtech` |
 | [<img src="samples/posters/mcp-explainer-reel.jpg" width="90" alt="MCP explained">](samples/mcp-explainer-reel.mp4) | **[MCP explained](samples/mcp-explainer-reel.mp4)**<br>EDTech canvas, hand-tuned · 96 s | Built by hand in Remotion; sources in [`examples/reels/mcp/`](examples/reels/mcp/) |
 | [<img src="samples/posters/rag-explainer-reel.jpg" width="90" alt="RAG explained">](samples/rag-explainer-reel.mp4) | **[RAG explained](samples/rag-explainer-reel.mp4)**<br>EDTech canvas, hand-tuned · 83 s | Built by hand in Remotion; sources in [`examples/reels/rag/`](examples/reels/rag/) |
 | [<img src="samples/posters/upi-explainer-reel.jpg" width="90" alt="How a UPI payment works">](samples/upi-explainer-reel.mp4) | **[How a UPI payment works](samples/upi-explainer-reel.mp4)**<br>EDTech canvas, hand-tuned · 87 s | Built by hand in Remotion; sources in [`examples/reels/upi/`](examples/reels/upi/) |
 
-The Dexity series videos (the first four) carry the Dexity logo and use the **David** voice; the older reels use **Liam**.
+Note (agentlore): the upstream showcase also listed four series videos and a SaaS ad; they were removed from this copy
+because they show third-party company branding. The reels above use the upstream **Liam** voice.
 A preview of each of the 30 styles is in [`samples/styles/`](samples/styles/) and in the gallery in [the style gallery](docs/styles.md).
 
 ### SaaS ad and cinematic 3D (16:9, standalone projects)
 
 | Watch | Video | How to make it |
 |---|---|---|
-| [<img src="samples/posters/dexity-promo.jpg" width="160" alt="Dexity promo">](samples/dexity-promo.mp4) | **[Dexity promo](samples/dexity-promo.mp4)**<br>SaaS product ad, 4K master · 59 s | `/saas-animation:saas-animation` skill in Claude Code; project in [`projects/dexity-promo/`](projects/dexity-promo/) |
 | [<img src="samples/posters/monolith-field.jpg" width="160" alt="Monolith Field">](samples/monolith-field.mp4) | **[Monolith Field](samples/monolith-field.mp4)**<br>Cinematic 3D, Blender Cycles · 18 s | Blender scene built from code; project in [`projects/cinematic-3d/`](projects/cinematic-3d/) |
 
 See [SaaS ads and cinematic 3D](#saas-ads-and-cinematic-3d) for how these differ from the main pipeline, and [example prompts](#example-prompts) for
@@ -113,7 +109,8 @@ hand-drawn illustration, and flat motion graphics and data. Each one has a previ
 
 These two projects sit outside `video.py`. Full guide: [docs/saas-animation.md](docs/saas-animation.md).
 
-**SaaS ad ([`projects/dexity-promo/`](projects/dexity-promo/))**: a 59-second 4K product film. Install the
+**SaaS ad** (the upstream example project was removed from this copy because it carries a third-party brand): a
+59-second 4K product film. Install the
 `saas-animation` plugin in Claude Code, then run `/saas-animation:saas-animation` and describe the product. Claude
 researches the brand, shows a numbered storyboard, waits for your approval, then builds, voices (ElevenLabs), scores
 and renders the ad. The plugin is not copied into this repository.
@@ -134,7 +131,7 @@ leave out.
 Make a 90-second Instagram Reel explaining [how API rate limiting works] for [US software engineers preparing for
 interviews]. Use the edtech style and the default David voice. Start with a one-line hook that poses the interview
 question, then cover: what a rate limit is, token bucket vs fixed window, and what to say in the interview. End with
-a one-sentence summary. Keep the Dexity logo on. Use my script exactly if I give one; otherwise show me the script
+a one-sentence summary. Use my script exactly if I give one; otherwise show me the script
 before voicing it. Run QC and show me the contact sheet.
 ```
 

@@ -78,6 +78,9 @@ def brand_choice(a) -> list:
     """The company logo is a per-video choice (config/brand.json "default": ask | on | off). --brand / --no-brand answer it;
     otherwise ask in a terminal. Without a terminal (Claude Code, scripts) and with "ask", stop instead of guessing."""
     if getattr(a, "brand", False):
+        lg = (json.loads((ROOT / "config" / "brand.json").read_text(encoding="utf-8")) or {}).get("logo") if (ROOT / "config" / "brand.json").exists() else ""
+        if not lg or not (ROOT / "styles" / "remotion" / "public" / lg).exists():
+            sys.exit("--brand: no logo file is set up (config/brand.json 'logo'). Add your own logo first, or leave out --brand.")
         return ["--brand"]
     if getattr(a, "no_brand", False):
         return ["--no-brand"]

@@ -109,8 +109,7 @@ Never run two renders at once, and close heavy apps before a render. A 55 s vide
 
 - **Video engine:** [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) by ANI-IN, MIT licence,
   imported at commit `1dacc41` (2026-12-09). Its licence is kept in [engine/LICENSE](engine/LICENSE); its own
-  third-party credits are in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md). The first commit of this repository is
-  the unmodified upstream engine; later commits are this project's changes (voice backends, settings, agents).
+  third-party credits are in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md). Thank you, ANI-IN.
 - **Kokoro-82M** by hexgrad: [huggingface.co/hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0.
   Text-to-phoneme: misaki (Apache-2.0), spaCy (MIT), eSpeak NG (GPL-3.0, used as a local tool).
 - **Chatterbox** by Resemble AI: [github.com/resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox), MIT;
@@ -120,4 +119,15 @@ Never run two renders at once, and close heavy apps before a render. A 55 s vide
   organisations with up to 3 employees; a company licence is needed beyond that.
   **ffmpeg** (LGPL/GPL) for encoding, **explainroo** (MIT) for explainer styles.
 
-This project's own code: see [LICENSE](LICENSE) (to be chosen by the owner; until then, all rights reserved).
+## Licence: what is mine and what is from the original engine
+
+| Part | Author | Licence |
+|---|---|---|
+| Everything outside `engine/` (agents, commands, docs, hooks, state formats) | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
+| New files inside `engine/`: `pipeline/kokoro_tts.py`, `kokoro_voices.py`, `chatterbox_tts.py`, `chatterbox_worker.py`, `tts_bench.py`, `requirements-kokoro.txt`, `requirements-chatterbox.txt` | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
+| Changes to existing engine files (voice backends, `doctor`, `selftest`, settings, docs); see `git log -- engine` | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
+| The rest of `engine/`: the video engine from [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) @ `1dacc41` | ANI-IN | MIT, [engine/LICENSE](engine/LICENSE) (kept unchanged) |
+
+The first commit of this repository is the upstream engine minus 31 files that showed third-party company branding
+(Dexity / Interview Kickstart); `git log -p` from there shows every change made here. Third-party tools and models
+keep their own licences (see Credits).

@@ -12,7 +12,7 @@ short-video-maker/
 ├── .claude/commands/           slash commands: setup, video-from-script, make-video, styles, voices
 ├── config/
 │   ├── voices.json             ElevenLabs voice registry (IDs only; default narrator)
-│   ├── brand.json              company logo overlay (Dexity; on by default)
+│   ├── brand.json              logo overlay (off; no logo bundled)
 │   └── render_profiles.json    render settings per mode (scale, encoder, CRF, QC rounds)
 ├── styles/
 │   ├── styles.json             style registry (30 styles: engine, group, use case, sample, source)
@@ -36,7 +36,6 @@ short-video-maker/
 │   ├── storyboards/            storyboards behind the style previews and the overview video
 │   └── reels/                  scripts, word maps and research of the three explainer reels
 ├── projects/
-│   ├── dexity-promo/           16:9 SaaS ad made with the saas-animation skill (page, voice, music, mix, rights notes)
 │   └── cinematic-3d/           Blender scene, sound and encode scripts for the 3D sample
 ├── samples/                    sample videos (+ styles/: one preview .mp4 and poster .jpg per style)
 ├── docs/                       styles gallery, storyboard format, voices, architecture, troubleshooting, diagrams, SaaS and 3D guide

@@ -24,7 +24,7 @@ Add `--mode fast` for a quick draft, `--lang hi` (Hindi) or `--lang hl` (Hinglis
 
 | [`edtech`](#edtech) | [`dev-screen`](#dev-screen) | [`protocol-map`](#protocol-map) | [`agent-floor`](#agent-floor) |
 |---|---|---|---|
-| [<img src="../samples/styles/edtech.jpg" width="150" alt="EDTech (system-design canvas)">](../samples/styles/edtech.mp4) | [<img src="../samples/styles/dev-screen.jpg" width="150" alt="Dev screen (IDE, terminal, embeddings, diagrams)">](../samples/styles/dev-screen.mp4) | [<img src="../samples/styles/protocol-map.jpg" width="150" alt="Protocol map (living system map, flying camera, wire panels)">](../samples/styles/protocol-map.mp4) | [<img src="../samples/styles/agent-floor.jpg" width="150" alt="Agent floor (live multi-agent run console)">](../samples/styles/agent-floor.mp4) |
+| [<img src="../samples/styles/edtech.jpg" width="150" alt="EDTech (system-design canvas)">](../samples/styles/edtech.mp4) | [<img src="../samples/styles/dev-screen.jpg" width="150" alt="Dev screen (IDE, terminal, embeddings, diagrams)">](../samples/styles/dev-screen.mp4) | *protocol-map: preview removed (it showed a third-party logo)* | *agent-floor: preview removed (it showed a third-party logo)* |
 
 **Documentary**
 
@@ -137,7 +137,7 @@ In Claude Code:
 
 #### protocol-map
 
-<a href="../samples/styles/protocol-map.mp4"><img src="../samples/styles/protocol-map.jpg" width="180" align="right" alt="Protocol map (living system map, flying camera, wire panels) preview"></a>
+
 
 **Protocol map (living system map, flying camera, wire panels)**: A system explained as one living map on warm drafting paper: agents, servers and companies are cards on a table that a virtual camera flies, tilts and drifts across for the whole video. JSON-RPC packets travel the wires, nodes pop in as they are named, agents talk in speech bubbles. Panels swing in over the map: a light code editor with the generated schema, a dark terminal, request/response messages, a task state machine, an Agent Card, comparison tables and timelines. A wire inspector under the captions logs every protocol message.
 
@@ -145,7 +145,7 @@ In Claude Code:
 - **Engine:** remotion · **music bed:** tech · **source:** `styles/remotion/src/styles/ProtocolMap.tsx`
 - **Storyboard fields it reads:** per scene pm: {ch, kicker, cam, show, hide, focus, packets, ambient, bubbles, chat, log, insets}; first scene pm.world = {nodes, wires} (docs/storyboard.md, protocol-map)
 - **Assets:** None: everything is drawn in code (Instrument Serif, Inter and JetBrains Mono, bundled)
-- **Preview video:** [`samples/styles/protocol-map.mp4`](../samples/styles/protocol-map.mp4) · **example storyboard:** [`examples/storyboards/mcp-a2a.json`](../examples/storyboards/mcp-a2a.json)
+- **Preview video:** removed (it showed a third-party logo); re-render it with `py video.py samples protocol-map` · **example storyboard:** [`examples/storyboards/mcp-a2a.json`](../examples/storyboards/mcp-a2a.json)
 
 ```bash
 # your own script
@@ -165,7 +165,7 @@ In Claude Code:
 
 #### agent-floor
 
-<a href="../samples/styles/agent-floor.mp4"><img src="../samples/styles/agent-floor.jpg" width="180" align="right" alt="Agent floor (live multi-agent run console) preview"></a>
+
 
 **Agent floor (live multi-agent run console)**: A multi-agent run shown live on a light operations console: a dark run bar counts agents, tokens and dollars for the whole video; agent panes split open as workers spawn, each with its own context-window gauge, status pill and streaming tool-call log; briefs and compressed summaries fly between lead and workers; pattern diagrams animate messages along their edges; a light code editor types real SDK code over a terminal. A scrolling run timeline under the captions draws every agent's activity as a live trace.
 
@@ -173,7 +173,7 @@ In Claude Code:
 - **Engine:** remotion · **music bed:** tech · **source:** `styles/remotion/src/styles/AgentFloor.tsx`
 - **Storyboard fields it reads:** per scene af: {kicker, c, run, blocks:[floor|topo|code|stat|list|groups|split|chips|table], cam, meter, act} (docs/storyboard.md, agent-floor)
 - **Assets:** None: everything is drawn in code (Inter and JetBrains Mono, bundled)
-- **Preview video:** [`samples/styles/agent-floor.mp4`](../samples/styles/agent-floor.mp4) · **example storyboard:** [`examples/storyboards/multi-agent-systems.json`](../examples/storyboards/multi-agent-systems.json)
+- **Preview video:** removed (it showed a third-party logo); re-render it with `py video.py samples agent-floor` · **example storyboard:** [`examples/storyboards/multi-agent-systems.json`](../examples/storyboards/multi-agent-systems.json)
 
 ```bash
 # your own script

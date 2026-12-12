@@ -67,8 +67,7 @@ If `--style` was given, use it. Otherwise pick one of the four engines and state
 - Run `.venv/bin/python pipeline/humanize.py output/<slug>/storyboard.json --lang <en|hi>` and rewrite until it passes. Fix the warnings too.
 
 ## 4–8. Produce (one command, runs everything plus QC and auto-fix)
-The Dexity logo goes on by default (config/brand.json `default: on`); pass `--no-brand` only if the user says the video
-is for their own use.
+No logo: config/brand.json is `off` and no logo file is bundled; never add a third-party logo.
 ```bash
 python3 video.py make output/<slug>/storyboard.json --style <style> --lang <en|hi|hl> --mode <fast|max|cinematic> --name <slug> [--no-brand]
 ```

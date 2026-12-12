@@ -50,7 +50,7 @@ python3 video.py feedback what-is-an-api-1125-2010 --views 12000 --likes 900 --r
 | `--out` | folder | `output/<name>` | Where to write (`make`: next to the storyboard, except storyboards in `examples/`, which go to `output/<name>`) |
 | `--voice` | a key from `video.py voices list` | the default voice | Narrator for this video (`script` only; storyboards use `"hosts"`) |
 | `--allow-lint-fail` | flag | off | `make` only: don't stop on the hook/wording rules meant for AI-written scripts |
-| `--brand` / `--no-brand` | flag | `on` | Add the company logo (Dexity, bottom-right, whole video) or leave it off. Without either flag `video.py` follows `"default"` in [`config/brand.json`](../config/brand.json): `on`, `off`, or `ask` (asks in the terminal). The logo file, size and position live there too |
+| `--brand` / `--no-brand` | flag | `on` | Add your own logo (bottom-right, whole video) or leave it off; agentlore bundles none. Without either flag `video.py` follows `"default"` in [`config/brand.json`](../config/brand.json): `on`, `off`, or `ask` (asks in the terminal). The logo file, size and position live there too |
 
 ### Script format
 
@@ -75,12 +75,11 @@ Which API do you use most? Tell me in the comments.
 - Length: about 2.5 words per second, so 150 words ≈ 60 s.
 - Save as UTF-8 text (any editor does this; Hindi in Devanagari works).
 
-### Region, branding and the Dexity series
+### Region and branding
 
 - **Region:** any `"region"` other than `"india"` (e.g. `"us"`) in a storyboard turns off India-specific wording rules (rupees, Indian examples) for US
   audiences; leave it out for the default India rules.
-- **Logo:** `config/brand.json` puts the Dexity logo (`styles/remotion/public/brand/dexity.png`) bottom-right on every
-  video. QC ignores the logo area when it reads on-screen text. Use `--no-brand` only for personal tests.
+- **Logo:** off. `config/brand.json` has no logo file (the upstream third-party logo was removed in agentlore).
 - **Long explainers (about 5 min):** write a storyboard (see [docs/storyboard.md](storyboard.md)) and render it with one
   of the storyboard-only styles: `dev-screen` (coding), `protocol-map` (protocols/architecture), `agent-floor` (multi-agent
   systems). The three examples in `examples/storyboards/` (`rag-fundamentals`, `mcp-a2a`, `multi-agent-systems`) are the
