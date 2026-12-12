@@ -2,6 +2,16 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Stage 2: research layer (2026-12-12)
+
+- Agents: Trend Researcher, Competitor & Gap Analyst, Curriculum Architect, Timing Strategist; commands
+  `/research-daily` and `/research-weekly`; project rules in `CLAUDE.md`.
+- State: content calendar, series map, posting slots, posted history, budgets and cost log.
+- vidIQ research turned out to cost 5 credits per call (not free): own budget line, owner set 75 credits/month.
+- First weekly run: 15 ranked topics (all 18 cited links checked, 4 papers verified), 14 creators and 7 gaps,
+  6 series, a 14-day calendar (6 beginner / 6 builder / 2 advanced, no repeats between neighbouring days),
+  starting posting slots (low confidence). vidIQ used: 40 of 75 credits.
+
 ## Ready to go public (2026-12-12)
 
 - Removed 31 files that showed third-party company branding (Dexity / Interview Kickstart) from the whole git history:

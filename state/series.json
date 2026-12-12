@@ -1,5 +1,341 @@
 {
  "_about": "Learning path written by the Curriculum Architect: series, ordered episodes, prerequisites, playlists, and which weekly video each series feeds.",
- "updated": null,
- "series": []
+ "updated": "2026-12-12",
+ "weekly_options": [
+  {
+   "id": "W1",
+   "title": "MCP Goes Stateless: What Changed in the 2026-07-28 Spec and How to Build for It (25-30 min)",
+   "source": "trends.json weekly_longform_options[0]",
+   "fed_by_shorts": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-26"
+   ],
+   "level": "builder"
+  },
+  {
+   "id": "W2",
+   "title": "Who Guards the Agent? Three Ways to Stop Prompt Injection, Tested (25-35 min)",
+   "source": "trends.json weekly_longform_options[1]",
+   "fed_by_shorts": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-19",
+    "2026-12-25"
+   ],
+   "level": "builder"
+  },
+  {
+   "id": "W3",
+   "title": "Build an Earth-Observation Agent: Wildfires from NASA FIRMS and Earthdata, With the Tool Calls Measured (25-35 min)",
+   "source": "trends.json weekly_longform_options[2]",
+   "fed_by_shorts": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "level": "builder",
+   "note": "Only 2 Shorts in this window; add Earthdata MCP and a build-step Short if the owner picks W3 (calendar will be re-planned)."
+  }
+ ],
+ "weekly_pick": null,
+ "weekly_dates": "Saturday 17:00 IST (12-19 and 12-26 fall in this window; first recording likely 12-26 once the owner has picked and the pipeline is live)",
+ "series": [
+  {
+   "name": "Agentic AI from zero",
+   "level": "beginner",
+   "playlist": "Agentic AI from zero (1-10)",
+   "feeds_weekly": "all (foundation)",
+   "reason": "Core path: the base for everything else.",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "What an agent is: the loop",
+     "prerequisites": [],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-13"
+    },
+    {
+     "episode": 2,
+     "title": "Tools: how an agent acts",
+     "prerequisites": [
+      "ep 1"
+     ],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-17"
+    },
+    {
+     "episode": 3,
+     "title": "Memory: the myth that an agent remembers you",
+     "prerequisites": [
+      "ep 1",
+      "ep 2"
+     ],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-18"
+    },
+    {
+     "episode": 4,
+     "title": "Everything is text: how a chat message can forge a user turn (Escrow Fig 3, 12 of 14 frameworks concatenate raw text); run 1+ week after Escrow Short",
+     "prerequisites": [
+      "ep 2",
+      "ep 3"
+     ],
+     "level": "beginner",
+     "status": "backlog"
+    },
+    {
+     "episode": 5,
+     "title": "Planning, workflows versus agents, and the stop condition",
+     "prerequisites": [
+      "ep 1",
+      "ep 2"
+     ],
+     "level": "beginner",
+     "status": "backlog"
+    },
+    {
+     "episode": 6,
+     "title": "Evaluation: accuracy is not the whole score",
+     "prerequisites": [
+      "ep 5",
+      "Paper ep 3"
+     ],
+     "level": "beginner",
+     "status": "backlog"
+    },
+    {
+     "episode": 7,
+     "title": "Reasoning is not a defense: 179 of 583 in one test (myth-vs-fact, later cut)",
+     "prerequisites": [
+      "ep 4"
+     ],
+     "level": "beginner",
+     "status": "backlog"
+    }
+   ]
+  },
+  {
+   "name": "Build an agent, step by step",
+   "level": "builder",
+   "playlist": "Build an agent, step by step",
+   "feeds_weekly": "W2 and W3 (the report agent's send_report tool is what gets guarded and measured)",
+   "project": "A small report agent: reads a notes file and sends a report (email stubbed), same project every episode.",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "The agent loop in about 15 lines",
+     "prerequisites": [
+      "Zero ep 1"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-16"
+    },
+    {
+     "episode": 2,
+     "title": "Second tool and a step limit",
+     "prerequisites": [
+      "Build ep 1",
+      "Zero ep 2"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-22"
+    },
+    {
+     "episode": 3,
+     "title": "Wrap a tool as an MCP server tool",
+     "prerequisites": [
+      "Build ep 2",
+      "MCP ep 1"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    },
+    {
+     "episode": 4,
+     "title": "Count your tool calls (effective versus redundant)",
+     "prerequisites": [
+      "Build ep 3",
+      "Paper ep 3"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    },
+    {
+     "episode": 5,
+     "title": "Guard send_report: ask about the clean state first",
+     "prerequisites": [
+      "Build ep 2",
+      "Paper ep 1"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    }
+   ]
+  },
+  {
+   "name": "Paper in 60 seconds",
+   "level": "builder/advanced",
+   "playlist": "Paper in 60 seconds",
+   "feeds_weekly": "W2 (Escrow, MSA, AaOS), W3 (TAE-Bench)",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "Escrow: authorize tool calls on clean state",
+     "prerequisites": [
+      "Zero ep 2"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-15"
+    },
+    {
+     "episode": 2,
+     "title": "Multi Surface Attack: safe in chat is not safe as an agent",
+     "prerequisites": [
+      "Zero ep 2"
+     ],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-19"
+    },
+    {
+     "episode": 3,
+     "title": "TAE-Bench: tool-call efficiency",
+     "prerequisites": [
+      "Zero ep 2"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-23"
+    },
+    {
+     "episode": 4,
+     "title": "AaOS: the agent as an untrusted program",
+     "prerequisites": [
+      "Paper ep 1"
+     ],
+     "level": "advanced",
+     "status": "planned",
+     "date": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "name": "Agents in the news: what it means for you",
+   "level": "all",
+   "playlist": "Agents in the news: what it means for you",
+   "feeds_weekly": "W2 now; later weeks follow whichever weekly is chosen",
+   "note": "Max 2 news Shorts per week; every item shows its date and is checked against the primary source.",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "Claude Duet leaves preview",
+     "prerequisites": [
+      "Zero ep 1"
+     ],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-14"
+    },
+    {
+     "episode": 2,
+     "title": "Framework changelogs: LangGraph 1.3.3 and OpenAI Agents SDK 0.27.0 (slow-news-day filler, rank 15)",
+     "prerequisites": [
+      "Build ep 2"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    },
+    {
+     "episode": 3,
+     "title": "openai/mcpfs: tools as files (developer demo, README says not production ready)",
+     "prerequisites": [
+      "MCP ep 1"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    }
+   ]
+  },
+  {
+   "name": "AI for Earth",
+   "level": "all",
+   "playlist": "AI for Earth",
+   "feeds_weekly": "W3",
+   "note": "Max 2 per week.",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "Wildfire data for an agent: NASA FIRMS in one tool",
+     "prerequisites": [
+      "Build ep 1"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-24"
+    },
+    {
+     "episode": 2,
+     "title": "Ask for NASA satellite data through the community Earthdata MCP server (test before filming)",
+     "prerequisites": [
+      "MCP ep 1",
+      "Earth ep 1"
+     ],
+     "level": "builder",
+     "status": "backlog"
+    }
+   ]
+  },
+  {
+   "name": "MCP and protocols",
+   "level": "beginner to advanced",
+   "playlist": "MCP and protocols",
+   "feeds_weekly": "W1",
+   "proposed_new_series": true,
+   "reason": "Three of the top trends and the MCP-for-beginners gap are about MCP/A2A; they need an ordered path (beginner map, then spec change, then advanced detail) of their own instead of being spread across other series.",
+   "episodes": [
+    {
+     "episode": 1,
+     "title": "MCP vs A2A: tools versus teammates",
+     "prerequisites": [
+      "Zero ep 2"
+     ],
+     "level": "beginner",
+     "status": "planned",
+     "date": "2026-12-20"
+    },
+    {
+     "episode": 2,
+     "title": "The stateless spec (2026-07-28)",
+     "prerequisites": [
+      "MCP ep 1"
+     ],
+     "level": "builder",
+     "status": "planned",
+     "date": "2026-12-21"
+    },
+    {
+     "episode": 3,
+     "title": "Multi round-trip requests",
+     "prerequisites": [
+      "MCP ep 2"
+     ],
+     "level": "advanced",
+     "status": "planned",
+     "date": "2026-12-26"
+    }
+   ]
+  }
+ ],
+ "changes_proposed": [
+  {
+   "change": "Added sixth series 'MCP and protocols'",
+   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path."
+  }
+ ]
 }
