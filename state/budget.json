@@ -1,0 +1,36 @@
+{
+ "_about": "Monthly budgets the OWNER sets for tools that spend credits or money. An agent may call such a tool only if monthly_limit > 0 AND approved_first_use is true, and must log each call in state/costs.csv. Free/read-only tools need no entry. Currency INR unless 'unit' says credits.",
+ "month": "2026-12",
+ "tools": {
+  "vidiq_ai_generation": {
+   "unit": "vidIQ credits",
+   "monthly_limit": 0,
+   "approved_first_use": false,
+   "note": "title/thumbnail/script generation; reading trends, outliers and competitors is free"
+  },
+  "canva_ai_image": {
+   "unit": "Canva AI uses",
+   "monthly_limit": 0,
+   "approved_first_use": false,
+   "note": "Magic Media / generate-image; designing with the Canva connector is free"
+  },
+  "firecrawl": {
+   "unit": "INR",
+   "monthly_limit": 0,
+   "approved_first_use": false,
+   "note": "not connected"
+  },
+  "higgsfield": {
+   "unit": "INR",
+   "monthly_limit": 0,
+   "approved_first_use": false,
+   "note": "not connected"
+  },
+  "paid_image_or_video_generation": {
+   "unit": "INR",
+   "monthly_limit": 0,
+   "approved_first_use": false,
+   "note": "any other paid generator"
+  }
+ }
+}
