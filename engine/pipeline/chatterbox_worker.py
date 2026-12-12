@@ -65,7 +65,7 @@ def main():
         t = time.time()
         torch.manual_seed(int(j["seed"]))
         with torch.inference_mode():
-            kw = {k: float(j.get(k, job[k])) for k in ("exaggeration", "cfg_weight") if k in j or k in job}   # owner-chosen, else defaults
+            kw = {k: float(j[k] if k in j else job[k]) for k in ("exaggeration", "cfg_weight") if k in j or k in job}   # owner-chosen, else defaults
             wav = model.generate(j["text"], **kw)
         a = wav.detach().cpu().numpy().astype(np.float32).reshape(-1)
         os.makedirs(os.path.dirname(os.path.abspath(j["out"])), exist_ok=True)

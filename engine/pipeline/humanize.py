@@ -88,6 +88,16 @@ def _english_dict() -> set:
                     _DICT |= {k.lower() for k in json.load(open(f))}
         except Exception:
             pass
+        if not _DICT:     # Windows has no /usr/share/dict, and misaki lives in .venv-tts (this check runs in .venv)
+            import glob as _g, os as _o
+            root = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
+            for pat in (".venv-tts/Lib/site-packages/misaki/data/*_*.json", ".venv-tts/lib/python*/site-packages/misaki/data/*_*.json"):
+                for f in _g.glob(_o.path.join(root, pat)):
+                    if _o.path.basename(f)[:3] in ("us_", "gb_"):
+                        try:
+                            _DICT |= {k.lower() for k in json.load(open(f, encoding="utf-8"))}
+                        except Exception:
+                            pass
     return _DICT
 
 
@@ -104,6 +114,8 @@ def _englishish(w: str, d: set) -> bool:
 def purity_en(board: dict) -> list:
     """Issues for non-English words in the English script (narration + on-screen text)."""
     d, out = _english_dict(), []
+    if not d:
+        return []         # no English dictionary on this machine: skip, rather than flag every word
     for sc in board["scenes"]:
         texts = [sc["narration"].get("en", "") if isinstance(sc["narration"], dict) else sc["narration"]]
         hl = sc.get("headline")

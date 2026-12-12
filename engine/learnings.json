@@ -148,6 +148,38 @@
     "weak-hook"
    ],
    "visual_review_issues": []
+  },
+  {
+   "id": "2026-12-13-style-test",
+   "date": "2026-12-12 22:47",
+   "topic": "What an agent is: the loop",
+   "title": "Style test",
+   "niche": "general",
+   "lang": "en",
+   "style": "lore-map",
+   "engine": "remotion",
+   "mode": "fast",
+   "hook": "A chatbot becomes an agent when you give it tools and a loop. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.",
+   "hook_pattern": "claim",
+   "hook_score": "first line ~4.6s, hook score 181.3 (bar 79), 5 candidates, top: 'An agent does not run your tools. You do.' 202.5 | the video does not open with the top-ranked hook; first line ~4.6s (> 3.6 s)",
+   "qc_pass": false,
+   "qc_failed_first": [
+    "balance",
+    "empty-frame"
+   ],
+   "fixes": [],
+   "script_rewrites": 0,
+   "voice_regenerated": 0,
+   "balance": "empty zones: ['top', 'bottom', 'lower']; median dead bands/frame 3.0",
+   "doc_fallbacks": [],
+   "elapsed_s": 320.1,
+   "duration_s": 16.0,
+   "music_mood": "modern",
+   "known_issue_fails": [
+    "frame-fill",
+    "weak-hook"
+   ],
+   "visual_review_issues": []
   }
  ],
  "feedback": []

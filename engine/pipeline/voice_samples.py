@@ -29,7 +29,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as td:
         jf = Path(td) / "job.json"
         jf.write_text(json.dumps({"reference": str(ref), "jobs": jobs}, ensure_ascii=False), encoding="utf-8")
-        p = subprocess.run([str(cb.venv_python()), str(Path(__file__).parent / "chatterbox_worker.py"), str(jf)], text=True, capture_output=True)
+        p = subprocess.run([str(cb.venv_python()), str(Path(__file__).parent / "chatterbox_worker.py"), str(jf)], text=True, encoding="utf-8", errors="replace", capture_output=True)
     for ln in p.stdout.splitlines():
         if ln.startswith("@@C "):
             print(ln[4:])

@@ -17,9 +17,13 @@ import { Icon } from '../lib/util';
 import { cueT } from './ProtocolMap';
 
 const FPS = 30;
-const SAFE = { x0: 65, x1: 885, y0: 290, y1: 1250 };
-const STAGE = { x: 65, y: 450, w: 820, h: 550 };
-const CAP = { y: 1030, h: 210 };
+// v2 (after the style test): the cautious safe zone left the lower third blank; the stage now fills y 420-1280 and the
+// captions sit at y 1300-1480, above where the platforms draw the title/channel line. Storyboard coordinates stay in an
+// 820 x 550 design space and are stretched to the stage.
+const SAFE = { x0: 50, x1: 960, y0: 230, y1: 1480 };
+const STAGE = { x: 50, y: 450, w: 910, h: 830 };
+const CAP = { y: 1300, h: 180 };
+const DW = 820, DH = 550; const sx = (x: number) => x * STAGE.w / DW, sy = (y: number) => y * STAGE.h / DH;
 const DARK = { bg: '#0b1220', bg2: '#111a2e', ink: '#f1f5f9', ink2: '#cbd5e1', muted: '#94a3b8', line: '#334155', card: '#16213a' };
 const PAPER = { bg: '#fbf7ee', bg2: '#f3ecdc', ink: '#1f2937', ink2: '#374151', muted: '#6b7280', line: '#9ca3af', card: '#fffdf7' };
 const ACC: Record<string, string> = { blue: '#60a5fa', green: '#4ade80', amber: '#fbbf24', violet: '#a78bfa', teal: '#2dd4bf', rose: '#fb7185', slate: '#94a3b8' };
@@ -60,7 +64,7 @@ const SketchDefs: React.FC = () => (
 );
 
 // -------------------------------------------------------------- geometry: curved connector between two node centres
-const geo = (a: any, b: any, bend = 0.16, r = 92) => {
+const geo = (a: any, b: any, bend = 0.16, r = 138) => {
   const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
   const p0 = { x: a.x + ux * r, y: a.y + uy * r }, p2 = { x: b.x - ux * r, y: b.y - uy * r };
   const c = { x: (p0.x + p2.x) / 2 - uy * len * bend, y: (p0.y + p2.y) / 2 + ux * len * bend };
@@ -77,7 +81,7 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
   const had = new Set(old.edges.map((e: any) => `${e.from}>${e.to}`));
   const edges = [...old.edges.filter((e) => !ek.has(`${e.from}>${e.to}`)).map((e) => ({ ...e, _old: true })),
     ...(L.edges || []).map((e: any) => (had.has(`${e.from}>${e.to}`) ? { ...e, _had: true } : e))];
-  const byId: Record<string, any> = {}; nodes.forEach((n) => (byId[n.id] = n));
+  const byId: Record<string, any> = {}; nodes.forEach((n) => (byId[n.id] = { ...n, x: sx(n.x), y: sy(n.y) }));
   const rec = L.recap ? T0(sc, L.recap, sc.dur - 2) : 1e9;
 
   // camera: list of {cue, node|'all', zoom}; ease between successive targets, pull back for the recap
@@ -103,9 +107,9 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
             const dp = e._old || e._had ? 1 : ease(ramp(t, c0, 0.7)); const col = acc(e.c, sketch);
             const hi = focusId && (e.from === focusId || e.to === focusId);
             return <g key={i} opacity={focusId && !hi ? 0.45 : 1}>
-              <path d={g.d} pathLength={1} fill="none" stroke={dp > 0 ? col : 'none'} strokeWidth={sketch ? 5 : 6} strokeLinecap="round"
+              <path d={g.d} pathLength={1} fill="none" stroke={dp > 0 ? col : 'none'} strokeWidth={sketch ? 9 : 10} strokeLinecap="round"
                 strokeDasharray={1} strokeDashoffset={1 - dp} />
-              {dp >= 1 ? <polygon points="-16,-11 4,0 -16,11" fill={col}
+              {dp >= 1 ? <polygon points="-22,-15 6,0 -22,15" fill={col}
                 transform={`translate(${g.p2.x},${g.p2.y}) rotate(${Math.atan2(g.p2.y - g.c.y, g.p2.x - g.c.x) * 180 / Math.PI})`} /> : null}
             </g>;
           })}
@@ -118,7 +122,7 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
           const period = e.period || 1.6; const u = ((t - c0) % period) / period;
           const pt = g.at(ease(u)); const col = acc(e.c, sketch);
           if (focusId && e.from !== focusId && e.to !== focusId) return null;
-          return <div key={`p${i}`} style={{ position: 'absolute', left: pt.x - 13, top: pt.y - 13, width: 26, height: 26, borderRadius: 13, background: col,
+          return <div key={`p${i}`} style={{ position: 'absolute', left: pt.x - 17, top: pt.y - 17, width: 34, height: 34, borderRadius: 17, background: col,
             boxShadow: sketch ? 'none' : `0 0 22px ${col}`, opacity: Math.sin(u * Math.PI) * 0.9 + 0.1 }} />;
         })}
         {/* labels on arrows (tool_use, tool_result ...), each on its own cue */}
@@ -128,25 +132,26 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
           const s = e._old ? back(ramp(t, rec, 0.45)) : back(ramp(t, lt, 0.45)); if (s <= 0) return null; const col = acc(e.c, sketch);
           return <div key={`l${i}`} style={{ position: 'absolute', left: m.x + (e.lx || 0), top: m.y + (e.ly || 0), transform: `translate(-50%,-50%) scale(${s})`,
             padding: '6px 16px', borderRadius: 14, background: sketch ? P.card : '#0b1220', border: `3px solid ${col}`,
-            fontFamily: sketch ? F.hand : F.code, fontSize: 40, fontWeight: 700, color: col, whiteSpace: 'nowrap' }}>{e.label}</div>;
+            fontFamily: sketch ? F.hand : F.code, fontSize: 46, fontWeight: 700, color: col, whiteSpace: 'nowrap' }}>{e.label}</div>;
         })}
         {/* nodes: icon disc + label (≥44 px) + optional sub + optional step badge; pop with a small overshoot */}
         {nodes.map((n, i) => {
           const c0 = n._old ? -1 : T0(sc, n.cue, 0.2 + i * 0.4); const s = n._old ? 1 : back(ramp(t, c0, 0.5)); if (s <= 0.001) return null;
           const col = acc(n.c, sketch); const on = focusId === n.id || (!focusId && t >= rec);
-          const dim = focusId && !on ? 0.45 : 1; const R = n.r || 70;
+          const dim = focusId && !on ? 0.45 : 1; const R = n.r || 110; const NW = n.w ? n.w * 1.4 : 380;
           const pulse = on ? 1 + 0.04 * Math.sin(t * 5) : 1;
-          return <div key={n.id} style={{ position: 'absolute', left: n.x, top: n.y, transform: `translate(-50%,-50%) scale(${s * pulse})`, opacity: dim,
-            display: 'flex', flexDirection: 'column', alignItems: 'center', width: n.w || 300 }}>
-            <div style={{ width: R * 2, height: R * 2, borderRadius: sketch ? '46% 54% 50% 50%' : R, background: sketch ? P.card : `${col}22`,
+          const nx = sx(n.x), ny = sy(n.y);
+          return <div key={n.id} style={{ position: 'absolute', left: nx, top: ny, transform: `translate(-50%,-50%) scale(${s * pulse})`, opacity: dim,
+            display: 'flex', flexDirection: 'column', alignItems: 'center', width: NW }}>
+            <div style={{ width: R * 2, height: R * 2, borderRadius: sketch ? '46% 54% 50% 50%' : R, background: sketch ? `${col}2e` : `${col}38`,
               border: `${sketch ? 4 : 5}px solid ${col}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
               boxShadow: sketch ? 'none' : on ? `0 0 46px ${col}aa` : `0 0 18px ${col}44`, filter: sketch ? 'url(#lore-rough)' : undefined }}>
-              <Icon name={n.icon || 'circle'} size={R * 1.05} color={col} stroke={sketch ? 2.2 : 2} />
+              <Icon name={n.icon || 'circle'} size={R * 1.15} color={col} stroke={sketch ? 2.4 : 2.2} />
             </div>
-            {n.step ? <div style={{ position: 'absolute', top: -6, left: (n.w || 300) / 2 + R - 34, width: 58, height: 58, borderRadius: 29, background: col,
-              color: sketch ? '#fff' : '#0b1220', fontFamily: F.ui, fontWeight: 900, fontSize: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{n.step}</div> : null}
-            <div style={{ marginTop: 12, fontFamily: sketch ? F.hand : F.ui, fontWeight: 800, fontSize: n.size || 46, color: P.ink, textAlign: 'center', lineHeight: 1.05 }}>{n.label}</div>
-            {n.sub ? <div style={{ marginTop: 4, fontFamily: n.mono ? F.code : (sketch ? F.hand : F.ui), fontWeight: 600, fontSize: 32, color: P.muted, textAlign: 'center' }}>{n.sub}</div> : null}
+            {n.step ? <div style={{ position: 'absolute', top: -8, left: NW / 2 + R - 40, width: 66, height: 66, borderRadius: 33, background: col,
+              color: sketch ? '#fff' : '#0b1220', fontFamily: F.ui, fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{n.step}</div> : null}
+            <div style={{ marginTop: 14, padding: '6px 22px', borderRadius: 16, background: sketch ? P.card : '#16213a', border: `3px solid ${col}`, fontFamily: sketch ? F.hand : F.ui, fontWeight: 800, fontSize: n.size || 56, color: P.ink, textAlign: 'center', lineHeight: 1.05 }}>{n.label}</div>
+            {n.sub ? <div style={{ marginTop: 4, fontFamily: n.mono ? F.code : (sketch ? F.hand : F.ui), fontWeight: 600, fontSize: 38, color: P.muted, textAlign: 'center' }}>{n.sub}</div> : null}
           </div>;
         })}
       </div>
@@ -216,16 +221,16 @@ const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
         backgroundPosition: `${(t * 8) % 44}px ${(t * 5) % 44}px`, opacity: 0.9 }} />
       {!sketch ? <div style={{ position: 'absolute', left: 120 + 160 * Math.sin(t * 0.25), top: 500 + 120 * Math.cos(t * 0.2), width: 900, height: 900, borderRadius: 450,
         background: 'radial-gradient(circle, rgba(96,165,250,0.13), transparent 65%)' }} /> : null}
-      <div style={{ position: 'absolute', left: SAFE.x0, width: SAFE.x1 - SAFE.x0, top: 300, opacity: hs, transform: `translateY(${(1 - hs) * 18}px)`,
-        fontFamily: sketch ? F.hand : F.ui, fontWeight: 900, fontSize: L.head_size || 72, lineHeight: 1.05, letterSpacing: sketch ? 0 : -1.5, color: P.ink }}>
+      <div style={{ position: 'absolute', left: SAFE.x0, width: SAFE.x1 - SAFE.x0, top: 235, opacity: hs, transform: `translateY(${(1 - hs) * 18}px)`,
+        fontFamily: sketch ? F.hand : F.ui, fontWeight: 900, fontSize: L.head_size || 80, lineHeight: 1.12, letterSpacing: sketch ? 0 : -1.5, color: P.ink }}>
         {parts.map((p, i) => <span key={i} style={{ color: i % 2 ? acc(L.c || 'amber', sketch) : P.ink }}>{p}</span>)}
       </div>
       {kind === 'code' ? <Code sc={sc} L={L} t={t} P={P} sketch={sketch} />
         : kind === 'split' ? <Split sc={sc} L={L} t={t} P={P} sketch={sketch} />
           : <Diagram sc={sc} L={L} t={t} index={index} P={P} sketch={sketch} />}
-      {L.label ? <div style={{ position: 'absolute', right: 1080 - SAFE.x1, top: STAGE.y + STAGE.h + 8, fontFamily: F.ui, fontSize: 28, fontWeight: 700,
+      {L.label ? <div style={{ position: 'absolute', right: 1080 - SAFE.x1, top: STAGE.y - 8, fontFamily: F.ui, fontSize: 30, fontWeight: 700,
         letterSpacing: 2, color: P.muted, textTransform: 'uppercase' }}>{L.label}</div> : null}
-      {L.source ? <div style={{ position: 'absolute', left: SAFE.x0, top: STAGE.y + STAGE.h + 8, fontFamily: F.ui, fontSize: 28, fontWeight: 600, color: P.muted }}>{L.source}</div> : null}
+      {L.source ? <div style={{ position: 'absolute', left: SAFE.x0, top: STAGE.y - 8, fontFamily: F.ui, fontSize: 30, fontWeight: 600, color: P.muted }}>{L.source}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -244,11 +249,11 @@ const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => {
   const keyC = sketch ? '#b45309' : '#fbbf24';
   return <div style={{ position: 'absolute', left: SAFE.x0, width: SAFE.x1 - SAFE.x0, top: CAP.y, height: CAP.h, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
     <div style={{ padding: '14px 26px', borderRadius: 22, background: sketch ? 'rgba(255,253,247,0.92)' : 'rgba(8,13,26,0.78)', textAlign: 'center',
-      fontFamily: F.ui, fontWeight: 800, fontSize: 58, lineHeight: 1.18, maxWidth: SAFE.x1 - SAFE.x0 }}>
+      fontFamily: F.ui, fontWeight: 800, fontSize: 62, lineHeight: 1.18, maxWidth: SAFE.x1 - SAFE.x0 }}>
       {ch.map((x, k) => <span key={k} style={{ color: t >= x.s - 0.03 ? ((x as any).emph ? keyC : (sketch ? '#1f2937' : '#f8fafc')) : (sketch ? '#9ca3af' : '#64748b') }}>
         {x.w}{k < ch.length - 1 ? ' ' : ''}</span>)}
     </div>
   </div>;
 };
 
-export const loreMap: StyleDef = { Scene: SceneC, Overlay, captions: false, transition: 'fade' };
+export const loreMap: StyleDef = { Scene: SceneC, Overlay, captions: false, transition: 'cut' };   // a fade blended paper and dark scenes into grey

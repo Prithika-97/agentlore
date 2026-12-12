@@ -77,8 +77,8 @@
       "id": "chat",
       "label": "Chatbot",
       "icon": "message-circle",
-      "x": 190,
-      "y": 300,
+      "x": 170,
+      "y": 260,
       "cue": 0,
       "c": "slate"
      },
@@ -86,8 +86,8 @@
       "id": "tools",
       "label": "Tools",
       "icon": "wrench",
-      "x": 640,
-      "y": 130,
+      "x": 650,
+      "y": 120,
       "cue": "tools",
       "c": "teal"
      },
@@ -95,8 +95,8 @@
       "id": "agent",
       "label": "= Agent",
       "icon": "repeat",
-      "x": 640,
-      "y": 430,
+      "x": 650,
+      "y": 380,
       "cue": "Anthropic's",
       "c": "amber"
      }
@@ -190,7 +190,7 @@
       "sub": "Claude",
       "icon": "brain",
       "x": 410,
-      "y": 100,
+      "y": 110,
       "c": "violet",
       "cue": "model"
      },
@@ -200,7 +200,7 @@
       "sub": "your code",
       "icon": "app-window",
       "x": 150,
-      "y": 410,
+      "y": 380,
       "c": "blue",
       "cue": "app"
      },
@@ -211,7 +211,7 @@
       "mono": true,
       "icon": "cloud-sun",
       "x": 670,
-      "y": 410,
+      "y": 380,
       "c": "teal",
       "cue": "tool"
      }
@@ -542,7 +542,7 @@
       "label": "Answer",
       "icon": "circle-check",
       "x": 690,
-      "y": 100,
+      "y": 110,
       "cue": "answer",
       "c": "green",
       "w": 240

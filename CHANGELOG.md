@@ -20,7 +20,11 @@ From the owner's review of the Stage 1 test video (docs/next-visuals.md).
 - **Human voice:** `tools/phrase_check.py` bans AI-sounding phrases (Scriptwriter and Fact-Checker must run it);
   Scriptwriter rules for natural speech; Chatterbox expressiveness can be set once by the owner
   (`CHATTERBOX_EXAGGERATION`, `CHATTERBOX_CFG_WEIGHT`) after comparing samples (`pipeline/voice_samples.py`).
-- 13 Dec redesigned in lore-map. Not yet done: style test render, voice samples, sound effects (needs memory).
+- 13 Dec redesigned in lore-map. Style test rendered in the owner's cloned voice (3 rounds: bigger stage, hard cuts
+  instead of a grey dissolve, filled icons, nothing over the captions). Voice samples at 3 expressiveness settings.
+- Fixes found on the way: the English word list was empty on Windows (every word flagged as "not English"); the
+  engine ignored a style's "cut" transition; Chatterbox settings were not read from .env.
+- Not yet done: sound effects; a better empty-frame measure (the current one rates the rejected video as fuller).
 
 ## Stage 3: writing layer (2026-12-12)
 

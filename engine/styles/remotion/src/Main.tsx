@@ -60,7 +60,8 @@ export const Main: React.FC<VideoProps> = (props) => {
         // captions / transitions, so the mix still reads as one video
         const own = (sc as any).style && (sc as any).style !== props.style ? STYLES[(sc as any).style] : undefined;
         if (props.baseVideo && !hasFoot && !reenact && !own) return null;        // explainroo already drew this scene (map / timeline / card / style)
-        const hard = props.style === 'documentary-history';      // film editing: hard cuts (reference: 673 cuts, no dissolves)
+        const hard = props.style === 'documentary-history' || def.transition === 'cut';   // film editing: hard cuts (reference: 673 cuts,
+        // no dissolves); a style that asks for cuts gets them too (lore-map: a dissolve blended paper and dark scenes into grey)
         const lead = i > 0 && !hard ? XF : 0;
         const from = Math.max(0, Math.round((sc.start - lead) * fps));
         const last = i === props.scenes.length - 1;

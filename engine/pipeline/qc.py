@@ -471,10 +471,10 @@ def video(final: str, props_f: str, foot_f: str, out: str) -> None:
                    "detail": f"longest still stretch {longest_s:.1f} s (ending {end_at / 30:.1f} s); limit 4.0 s",
                    "fix": "add a reveal, a camera move or a highlight inside that stretch"})
     # empty frame: share of the picture that is flat background (cells within 6 grey levels of the frame's median)
-    samp = fr_arr[::30] if len(fr_arr) else fr_arr
+    samp = fr_arr[::30, 20:132] if len(fr_arr) else fr_arr   # usable area y 230-1480 only (the platforms draw their UI outside it)
     empt = float(np.mean([(np.abs(f - np.median(f)) < 6).mean() for f in samp])) if len(samp) else 0.0
     checks.append({"name": "empty-frame", "pass": empt <= 0.65,
-                   "detail": f"{empt:.0%} of the frame is flat background on average (limit 65%; the rejected Stage 1 video: 71%)",
+                   "detail": f"{empt:.0%} of the usable area (y 230-1480) is flat background on average (limit 65%)",
                    "fix": "make the diagram larger / fill the 9:16 frame; add real visuals"})
     # text on a phone: OCR mid-scene frames; text above y 250 = a top bar/strip (removed by the owner); line height
     # under 28 px (at 1080x1920) = too small to read on a phone
