@@ -13,7 +13,11 @@ Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1
    - The owner creates the bot with @BotFather and pastes its token into `.env`; the bot answers only the owner's chat ID.
    - After the render, the bot sends the Short with caption, title, sources and fact-check summary, and buttons
      ✅ Approve / ❌ Reject / ✏️ Changes. Reject and Changes ask for a short reason, which goes to the Scriptwriter.
-   - At posting time the system reads the owner's taps. (Rest of this instruction to be confirmed with the owner.)
+   - At posting time the system reads the owner's taps and publishes **only** after ✅ Approve. No reply = no post that day.
+   - After publishing, the bot sends the live YouTube and Instagram links, or the error if publishing failed.
+   - The same flow covers the weekly video and its repurposed Shorts.
+   - `/approve` and `/reject` in Claude Code stay as a backup.
+   - Never sent through Telegram: the owner's voice recording, or any key, token or secret.
 5. **Scheduling:** the owner switches the PC on each morning (no wake-from-sleep). Task Scheduler jobs use "run as soon
    as possible after a scheduled start is missed". If the PC is off at posting time, an approved Short is published at
    the next run; **an unapproved Short is never posted.**
