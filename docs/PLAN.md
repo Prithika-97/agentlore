@@ -107,6 +107,14 @@ diagram, every claim sourced (sources in the description), a one-line takeaway, 
 2. **Stage 2 (research layer):** Trend Researcher, Competitor & Gap Analyst, Curriculum Architect, Timing Strategist
    (starting slots with sources). Connector setup (vidIQ, alphaXiv log-ins by the owner), `state/budget.json` +
    `state/costs.csv`. Deliverable: ranked topic list, series map, 14-day calendar, posting slots.
+   **Then (owner's request, after the research review pack): redesign the architecture diagrams.**
+   - Two diagrams instead of one: (1) a simple overview at the top of the README (research → daily Shorts loop /
+     weekly video loop → owner's approval on Telegram → publish → analytics feeding back), at most ~10 boxes;
+     (2) the detailed agent diagram here in docs/PLAN.md.
+   - Mermaid with subgraphs for Research, Daily loop, Weekly loop, Approval, Publish & learn; left-to-right flow,
+     short labels, one consistent colour per section, the owner's approval step clearly highlighted.
+   - Check both render well on GitHub in light and dark mode before pushing; show the owner a screenshot or a
+     description of how they look.
 3. **Stage 3 (writing layer):** Scriptwriter (format rotation), Fact-Checker, Visual Designer, Title & Thumbnail.
    Deliverable: 3 drafts with diagrams, titles/thumbnails and fact-check reports.
 4. **Stage 4 (production):** Producer turns the 3 drafts into videos (own voice or Kokoro), variety enforcer, review
