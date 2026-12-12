@@ -2,11 +2,19 @@
  "_about": "Monthly budgets the OWNER sets for tools that spend credits or money. An agent may call such a tool only if monthly_limit > 0 AND approved_first_use is true, and must log each call in state/costs.csv. Free/read-only tools need no entry. Currency INR unless 'unit' says credits.",
  "month": "2026-12",
  "tools": {
+  "vidiq_research": {
+   "unit": "vidIQ credits",
+   "monthly_limit": 75,
+   "approved_first_use": true,
+   "note": "outliers, trending, keyword research, channel/YouTube search, similar channels, channel videos, Instagram reels/outliers, title scoring: 5 credits per call. Free (0 credits): balance, credit usage, trend categories, list competitors. Owner's plan: 150 credits/month, renews on the 17th.",
+   "approved_by": "owner",
+   "approved_on": "2026-12-12"
+  },
   "vidiq_ai_generation": {
    "unit": "vidIQ credits",
    "monthly_limit": 0,
    "approved_first_use": false,
-   "note": "title/thumbnail/script generation; reading trends, outliers and competitors is free"
+   "note": "titles, thumbnails, scripts, video, voice, music, images: all cost credits (5 to 400+ per call)"
   },
   "canva_ai_image": {
    "unit": "Canva AI uses",

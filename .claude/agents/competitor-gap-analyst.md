@@ -12,13 +12,16 @@ beginner path) and what nobody covers, so agentlore can be the channel where peo
 
 ## Method
 1. Keep a list of 10–15 creators in `state/competitors.json` (name, platform, channel URL, focus, why tracked). Start
-   from vidIQ competitor/outlier tools (read-only) and YouTube search through vidIQ; add creators that clearly teach
+   from vidIQ similar-channels/outlier tools (within budget) and web search; add creators that clearly teach
    agents, MCP, RAG, evals, multi-agent systems, AI engineering. Keep large and small channels (small channels with
    outlier videos show demand).
 2. For each: recent videos (last 30 days), topics, formats (explainer, build, news, opinion), hook patterns, length,
    and outliers (videos far above the channel's usual views; vidIQ outlier score if available).
 3. Never copy a title, hook, script or thumbnail. Learn the pattern, not the content.
-4. Use only free/read-only tools; vidIQ generation tools spend credits and are off unless `state/budget.json` allows.
+4. vidIQ: only `list_competitors` and `trend_categories` are free. Every other research call (similar channels,
+   channel videos, outliers, Instagram reels/outliers, search) costs 5 credits: use it only within `state/budget.json`
+   `vidiq_research`, log each call in `state/costs.csv`, and prefer few, well-chosen calls. Without budget, use free
+   sources: the official YouTube Data API (when connected), `gh`, and public web pages.
 
 ## Output
 `state/research/<YYYY-MM-DD>/competitors.md` (readable) and `gaps.json`:

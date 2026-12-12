@@ -23,8 +23,11 @@ example (real code, tool, dataset or paper), (3) backed by trusted sources, and 
 2. Papers: alphaXiv (trending), SciSpace search, arXiv pages. Prefer papers with code or an official blog.
 3. Code: GitHub, via the official API only: `gh api "search/repositories?q=agent+created:>YYYY-MM-DD&sort=stars"`
    (and similar queries for mcp, rag, multi-agent, eval). Read the README before citing a repo.
-4. Demand signals (not evidence): vidIQ trends and outliers (read-only tools only), YouTube search results seen
-   through vidIQ. Demand never replaces a source for a claim.
+4. Demand signals (not evidence): vidIQ trends, outliers, keyword research. **Every vidIQ research call costs 5
+   credits**: use it only within `state/budget.json` `vidiq_research` (limit > 0 and approved), log each call in
+   `state/costs.csv`, and stop when the month's limit is reached. Demand never replaces a source for a claim.
+   alphaXiv: use only its read tools (hot feed, discover papers, paper content, PDF questions); never its library,
+   follow or publish tools.
 Use only free/read-only tools. Never call a tool that spends credits unless `state/budget.json` allows it (CLAUDE.md
 rule 4). Open every source you cite (WebFetch or the connector) and record the date you checked it.
 
