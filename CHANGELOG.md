@@ -2,6 +2,12 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Plan v2 approved (2026-12-12)
+
+- `docs/PLAN.md`: content strategy v2 approved with the owner's changes (phone approval via Telegram, catch-up
+  scheduling, Instagram AI label to verify in Stage 5, lean daily run, cloned voice with Kokoro fallback).
+- `docs/BEFORE-GOING-PUBLIC.md`: checklist for the day the repo goes public (remove Dexity branding, choose a licence).
+
 ## Stage 1: engine + local voices (2026-12-12)
 
 **Engine**

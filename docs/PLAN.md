@@ -1,6 +1,24 @@
 # social-agent: plan v2 (content strategy v2)
 
-Status: **proposed, waiting for the owner's OK.** Nothing below Stage 1 is built yet.
+Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1 is done; Stage 2 is next.
+
+## Owner's changes on approval (2026-12-12)
+
+1. **Instagram AI label:** the owner reports that Meta's Content Publishing API has an `is_ai_generated` parameter on
+   media containers (Instagram Platform changelog, Sep 2026). Stage 5 confirms it in the official docs and sets it to
+   `true` for cloned-voice Shorts.
+2. **Lean daily run** for the Claude Pro usage limits; heavy research runs Monday to Wednesday.
+3. **Connector log-ins:** the owner logs into alphaXiv and vidIQ via `/mcp` when a step needs them.
+4. **Approval from the phone (Telegram, free)** replaces approving at the PC:
+   - The owner creates the bot with @BotFather and pastes its token into `.env`; the bot answers only the owner's chat ID.
+   - After the render, the bot sends the Short with caption, title, sources and fact-check summary, and buttons
+     ✅ Approve / ❌ Reject / ✏️ Changes. Reject and Changes ask for a short reason, which goes to the Scriptwriter.
+   - At posting time the system reads the owner's taps. (Rest of this instruction to be confirmed with the owner.)
+5. **Scheduling:** the owner switches the PC on each morning (no wake-from-sleep). Task Scheduler jobs use "run as soon
+   as possible after a scheduled start is missed". If the PC is off at posting time, an approved Short is published at
+   the next run; **an unapproved Short is never posted.**
+6. **Voice:** daily Shorts use the owner's cloned voice (Chatterbox, about 17 min per 60 s on this PC), with Kokoro
+   as the automatic fallback and a 30-minute limit on the voice step.
 
 ## 1. Architecture
 
@@ -91,7 +109,8 @@ diagram, every claim sourced (sources in the description), a one-line takeaway, 
    folders. Deliverable: 3 videos that pass QC.
 5. **Stage 5 (publishing):** walkthrough of the Google Cloud project + Meta app; Publisher with AI-disclosure flags;
    vidIQ-publishing comparison. Deliverable: one private test upload to YouTube.
-6. **Stage 6 (automation):** Orchestrator, `/daily`, `/approve`, `/reject`, Windows Task Scheduler (07:00 + slot).
+6. **Stage 6 (automation):** Orchestrator, `/daily`, `/approve`, `/reject`, Telegram approval bot (phone),
+   Windows Task Scheduler (07:00 + posting slot, catch-up after a missed start).
 7. **Stage 7 (weekly loop):** weekly brief, post-production, Repurposer (16:9 → 9:16), long-form approval + publish.
 8. **Stage 8 (feedback):** Analyst, weekly Timing retune, Community Agent (reply drafts + question harvesting).
 
