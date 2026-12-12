@@ -1,5 +1,13 @@
 # agentlore weekly research: 2026-12-12 (first run)
 
+> **Owner's decisions (2026-12-12)**
+> 1. Weekly long-form order: **W1 MCP goes stateless** (this week), **W3 Earth-observation agent** (next week, built on
+>    the owner's own NASA MODIS/VIIRS wildfire project), then **W2 Who guards the agent**.
+> 2. Calendar approved. News Shorts are re-verified by the Fact-Checker on the day they are produced and replaced if
+>    stale or no longer true. The first Short (Agentic AI from zero #1) gets the strongest hook and visuals, in 2
+>    versions for the owner to choose from.
+> 3. Weekly long-form moves to **Sunday 11:00 IST** (resolves the Saturday 17:00 clash in item 3 below).
+
 Written in plain words for the owner. Nothing here is published; every video still needs your approval.
 
 ## 1. Pick the weekly long-form video (you choose one)

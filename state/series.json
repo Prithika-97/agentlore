@@ -34,11 +34,12 @@
     "2026-12-24"
    ],
    "level": "builder",
-   "note": "Only 2 Shorts in this window; add Earthdata MCP and a build-step Short if the owner picks W3 (calendar will be re-planned)."
+   "note": "Only 2 Shorts in this window; add Earthdata MCP and a build-step Short if the owner picks W3 (calendar will be re-planned).",
+   "owner_experience": "Owner built a wildfire project with NASA MODIS/VIIRS data; the long-form uses it as the worked example."
   }
  ],
- "weekly_pick": null,
- "weekly_dates": "Saturday 17:00 IST (12-19 and 12-26 fall in this window; first recording likely 12-26 once the owner has picked and the pipeline is live)",
+ "weekly_pick": "W1",
+ "weekly_dates": "Sunday 11:00 IST (owner, 2026-12-12)",
  "series": [
   {
    "name": "Agentic AI from zero",
@@ -335,7 +336,25 @@
  "changes_proposed": [
   {
    "change": "Added sixth series 'MCP and protocols'",
-   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path."
+   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path.",
+   "status": "accepted by owner 2026-12-12"
+  }
+ ],
+ "weekly_order": [
+  {
+   "week": 1,
+   "id": "W1",
+   "note": "MCP goes stateless"
+  },
+  {
+   "week": 2,
+   "id": "W3",
+   "note": "Earth-observation agent; draw on the owner's own wildfire project (NASA MODIS/VIIRS): real experience, real lessons. Needs the owner's free NASA FIRMS MAP_KEY."
+  },
+  {
+   "week": 3,
+   "id": "W2",
+   "note": "Who guards the agent (prompt-injection defences)"
   }
  ]
 }

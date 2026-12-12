@@ -32,7 +32,9 @@
    "prev": null,
    "next": "2026-12-17",
    "weekly_link": "foundation",
-   "research_ref": "foundation (official docs, not in trends.json)"
+   "research_ref": "foundation (official docs, not in trends.json)",
+   "versions_for_owner": 2,
+   "priority": "first impression"
   },
   {
    "date": "2026-12-14",
@@ -58,7 +60,8 @@
    "prev": null,
    "next": null,
    "weekly_link": "W2 Who guards the agent",
-   "research_ref": "state/research/2026-12-12/trends.json#6"
+   "research_ref": "state/research/2026-12-12/trends.json#6",
+   "reverify_on_production_day": true
   },
   {
    "date": "2026-12-15",
@@ -264,7 +267,8 @@
    "prev": "2026-12-20",
    "next": "2026-12-26",
    "weekly_link": "W1 MCP goes stateless",
-   "research_ref": "state/research/2026-12-12/trends.json#2"
+   "research_ref": "state/research/2026-12-12/trends.json#2",
+   "reverify_on_production_day": true
   },
   {
    "date": "2026-12-22",
@@ -408,5 +412,10 @@
    "weekly_link": "W1 MCP goes stateless",
    "research_ref": "state/research/2026-12-12/trends.json#10"
   }
- ]
+ ],
+ "owner_rules": [
+  "News items (format news-what-it-means, or series 'Agents in the news'): the Fact-Checker re-verifies them on the day they are produced; if the news is stale or no longer true, replace the item with the next best planned topic and tell the owner.",
+  "The first Short ever (Agentic AI from zero #1) is the channel's first impression: strongest hook and visuals; produce 2 versions (different hook and visual approach) for the owner to choose from."
+ ],
+ "approved_by_owner": "2026-12-12"
 }
