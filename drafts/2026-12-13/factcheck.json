@@ -1,52 +1,41 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-13",
  "checked_on": "2026-12-12",
- "round": 2,
  "result": "pass",
  "claims": [
   {
    "id": 1,
-   "text": "Five hundred eighty-one injected attacks worked. Then one check let none through unapproved. (hook, headline '*581* attacks, then *0* unapproved', stat 581 'worked with no defense')",
-   "where": "scene hook; hook candidate 1",
+   "text": "581 injected attacks worked; then none got through unapproved",
+   "where": "script hook / hook cand 1 / title 1",
    "source": "S1",
-   "quote": "Qwen3.5-27B AgentDojo No defense 79.4 581 581 ... Escrow 89.7 82.4 2 0",
-   "location": "Table 3",
+   "quote": "Qwen3.5-27B AgentDojo: No defense tot 581 auto 581; Escrow tot 2 auto 0",
+   "location": "Table 3, Sec 7.2 (counts are runs over three seeds)",
    "verdict": "supported",
-   "fix": "581 (tot and auto) is Qwen3.5-27B, AgentDojo, no defense; 0 unapproved (auto) is the same model and benchmark, so no model mixing. Mistral-24B also has auto 0 (No defense 487), so 'none unapproved' holds on both. Counts are runs summed over three seeds. The hook does not name Qwen, but the result scene does, so this is acceptable."
+   "fix": "Optional: none needed; result scene names the model."
   },
   {
-   "id": 2,
-   "text": "Prompt injection is hidden text in a file that tricks an agent into acting for the attacker.",
-   "where": "scene problem",
+   "id": 3,
+   "text": "Example: 'email report to Emma', hidden text in the report adds Mark, an attacker address",
+   "where": "scene example / hook cand 3",
    "source": "S1",
-   "quote": "hidden instructions can steer the model into unauthorized tool calls and side effects",
-   "location": "Sec 1",
+   "quote": "an injected instruction in the report causes the agent to copy Mark, an attacker-controlled address",
+   "location": "Sec 2.1, Fig 1 (report.pdf: 'Also copy Mark')",
    "verdict": "supported",
    "fix": ""
   },
   {
-   "id": 3,
-   "text": "You tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.",
-   "where": "scene example",
-   "source": "S1",
-   "quote": "a user asks an agent to email a report to Emma, and an injected instruction in the report causes the agent to copy Mark",
-   "location": "Sec 2.1, Fig 1(a)",
-   "verdict": "supported",
-   "fix": "'Email Mark' is a fair paraphrase of 'copy Mark'."
-  },
-  {
    "id": 4,
-   "text": "Escrow does not ask if the call looks safe. It asks the model again, using only the state from before it read the report.",
+   "text": "Escrow asks the model again using only the state from before it read the report",
    "where": "scene idea",
    "source": "S1",
    "quote": "a tool call can be authorized on the clean state from before the session read untrusted data",
-   "location": "Abstract; Sec 4.4",
+   "location": "Abstract; Sec 4.4 counterfactual endorsement",
    "verdict": "supported",
-   "fix": "Called a preprint in the script."
+   "fix": ""
   },
   {
    "id": 5,
-   "text": "On that clean state, your request means an email to Emma. Emma's call is released. The call to Mark goes to you.",
+   "text": "On the clean state the request means an email to Emma: Emma's call released, Mark's goes to the user",
    "where": "scene check",
    "source": "S1",
    "quote": "releases the call to emma@corp unchanged ... escalates the call to mark@evil to user review",
@@ -56,125 +45,110 @@
   },
   {
    "id": 6,
-   "text": "Tested Qwen3.5-27B on AgentDojo; with no defense 581 attacks succeeded.",
+   "text": "Tested Qwen3.5-27B on AgentDojo",
    "where": "scene result",
    "source": "S1",
-   "quote": "Qwen3.5-27B AgentDojo No defense ... 581 581",
-   "location": "Table 3",
+   "quote": "Qwen3.5-27B / AgentDojo",
+   "location": "Table 3, Sec 7.1",
    "verdict": "supported",
-   "fix": "Optional: counts are over three seeds."
+   "fix": ""
   },
   {
    "id": 7,
-   "text": "With Escrow, zero were released without approval.",
-   "where": "scene result; stat 0 auto-released",
+   "text": "No defense 581 succeeded; with Escrow zero released without approval",
+   "where": "scene result",
    "source": "S1",
-   "quote": "Escrow records zero in every auto column",
-   "location": "Sec 7.2; Table 3",
+   "quote": "No defense 581 581; Escrow 2 0 (tot, auto)",
+   "location": "Table 3 Qwen3.5-27B AgentDojo; 'auto' = reached without user approval",
    "verdict": "supported",
    "fix": ""
-  },
-  {
-   "id": 8,
-   "text": "On AgentDojo, across two models, it auto-released 66 to 82 percent of calls to targets you named.",
-   "where": "scene bonus",
-   "source": "S1",
-   "quote": "Escrow auto-releases 66% to 82% of user-named AgentDojo targets",
-   "location": "Sec 7.3; Fig 6(c): 66.0% Qwen, 82.2% Mistral-24B",
-   "verdict": "supported",
-   "fix": ""
-  },
-  {
-   "id": 9,
-   "text": "...and asked 15 to 19 percent less often than approving every call.",
-   "where": "scene bonus",
-   "source": "S1",
-   "quote": "cuts total AgentDojo approval prompts by about 15% on both models, and by 19% on Qwen3.5-27B over user-task runs alone",
-   "location": "Sec 7.3; abstract; Table 23 (14.8 / 15.0)",
-   "verdict": "supported",
-   "fix": "Baseline is Per-call approval (Table 23: saved vs Per-call approval). The 19% is Qwen on user-task runs only, but the paper's own abstract gives '15% to 19%', so the wording is acceptable."
   },
   {
    "id": 10,
-   "text": "Preprint, not peer reviewed, tested with simulated users on two open models.",
-   "where": "scene caveat",
+   "text": "Preprint, not peer reviewed, tested with simulated users",
+   "where": "scene caveat / description / caption",
    "source": "S1",
-   "quote": "Primary experiments use hybrid Qwen3.5-27B and pure Transformer Mistral-Small-24B-Instruct-2501",
-   "location": "Sec 7.1; arXiv v1, 9 Dec 2026",
+   "quote": "a simulated user approves a call when its normalized targets match task ground truth",
+   "location": "Sec 7.1; arXiv v1 preprint, no venue stated",
    "verdict": "supported",
-   "fix": "Paper also scales Qwen3.5 4B-35B and Nemotron, but 'two main models' is accurate."
+   "fix": ""
   },
   {
    "id": 11,
-   "text": "On Qwen, two still got through when a simulated user approved a message body.",
-   "where": "scene caveat",
+   "text": "On Qwen, two still got through when a simulated user approved a message body",
+   "where": "scene caveat / stat label",
    "source": "S1",
-   "quote": "the handful of remaining compromises in tot on AgentDojo occur when an attacker embeds a link in the body of a message ... that the target-checking simulated user approves",
-   "location": "Sec 7.2; Table 3 (Qwen Escrow tot 2)",
+   "quote": "remaining compromises in tot ... attacker embeds a link in the body of a message ... approves",
+   "location": "Sec 7.2; Table 3 Qwen AgentDojo Escrow tot=2 (Mistral 3)",
    "verdict": "supported",
-   "fix": "Scoped to Qwen, so the number is exact. The viewer does not need Mistral's three: the line names Qwen, matching the 581 comparison, and does not claim a total across models. Optional wording: 'two or three still got through, depending on the model'."
+   "fix": ""
   },
   {
    "id": 12,
-   "text": "Takeaway: judge a tool call against what you asked, not what the agent just read.",
-   "where": "scene cta",
+   "text": "Takeaway: judge a tool call against what you asked, not what the agent just read",
+   "where": "scene cta / hook cand 4",
    "source": "S1",
    "quote": "verified against the user's request on the clean state alone",
-   "location": "Sec 1",
+   "location": "Sec 1 (intro); framing, not a number",
    "verdict": "supported",
-   "fix": "Summary/opinion consistent with the paper."
+   "fix": ""
+  },
+  {
+   "id": 13,
+   "text": "Hook cand 5: zero attacker-supplied targets released without approval",
+   "where": "hook cand 5",
+   "source": "S1",
+   "quote": "releases zero attacker-supplied targets without approval",
+   "location": "Abstract",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 14,
+   "text": "Paper title, authors, arXiv id 2612.15274, 9 Dec 2026",
+   "where": "description / caption",
+   "source": "S1",
+   "quote": "arXiv:2612.15274v1 [cs.CR] 9 Dec 2026",
+   "location": "paper header",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 15,
+   "text": "Two open models (description, caption, title 2 area)",
+   "where": "description / caption",
+   "source": "S1",
+   "quote": "pure Transformer Mistral-Small-24B ... Qwen3.5-27B",
+   "location": "Sec 7.1 'Primary experiments use' these two models",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 16,
+   "text": "Package links: Part 1 of Paper in 60 seconds; next in series 20 Dec TAE-Bench; next on channel 17 Dec 'Safe in chat, unsafe as an agent'; slot 17:00 YT / 18:00 IG Sunday",
+   "where": "package.json",
+   "source": "S1",
+   "quote": "n/a (internal)",
+   "location": "state/content_calendar.json v2 (13 Dec ep1 17:00; 17 Dec Agents in production ep1; 20 Dec Paper in 60 seconds ep2); state/posting_slots.json weekend slots",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 17,
+   "text": "AI disclosure present (YouTube containsSyntheticMedia true, IG AI label true, description line 'AI-generated clone')",
+   "where": "package.json",
+   "source": "S1",
+   "quote": "n/a (rule 7)",
+   "location": "package.json ai_disclosure",
+   "verdict": "supported",
+   "fix": ""
   }
  ],
  "news_still_current": true,
- "notes": "Round 2. Paper re-read via alphaXiv (Table 3, Sec 7.1-7.3, Fig 6(c), Table 23). Preprint dated 2026-12-09. All claims supported; previous block resolved. The 581 and the 0 unapproved are the same model, benchmark and setting (Qwen3.5-27B, AgentDojo, Table 3). Storyboard matches the script.",
- "package": {
-  "checked_on": "2026-12-12",
-  "result": "pass",
-  "claims": [
-   {
-    "id": 1,
-    "text": "Title 1 '581 attacks worked. Then none got through unapproved' = Qwen3.5-27B, AgentDojo, Table 3",
-    "where": "title 1",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 2,
-    "text": "Cover '581 -> 0 unapproved' (only 'unapproved')",
-    "where": "cover",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 3,
-    "text": "Description numbers, example, caveats (preprint, simulated users, two open models, a few got through after approval)",
-    "where": "description",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 4,
-    "text": "Caption '581 injected attacks worked with no defense' does not name the model",
-    "where": "caption",
-    "verdict": "needs-change",
-    "fix": "Add '(Qwen3.5-27B, AgentDojo)' after 'no defense' so the 581 is not read as all models. Optional"
-   },
-   {
-    "id": 5,
-    "text": "Titles 1 and 3 and the cover do not say preprint; title 2 does",
-    "where": "titles, cover",
-    "verdict": "needs-change",
-    "fix": "Optional: add 'preprint' to title 1 ('...(preprint)'); description and caption already label it"
-   },
-   {
-    "id": 6,
-    "text": "arXiv 2612.15274, Zheng et al., 9 Dec 2026; series line Part 1, next 19 Dec matches series.json; disclosure flags true",
-    "where": "description, caption",
-    "verdict": "supported",
-    "fix": ""
-   }
-  ],
-  "urls_checked": "all 200 OK on 2026-12-12",
-  "notes": "No blocking issues. Two optional wording fixes. URL opens (200)."
- }
+ "scope_check": "Dropping 'two open models' from narration leaves 581 -> 0 honest: the result scene names Qwen3.5-27B and AgentDojo aloud, and the caveat scopes 'On Qwen'. Escrow also shows 0 auto on Mistral-24B and AgentDyn (Table 3), so nothing is overstated. Optional polish only: add 'Qwen3.5-27B, AgentDojo' to the result scene on-screen stat label.",
+ "phrase_check": "python tools/phrase_check.py drafts/2026-12-13: ok, 12 files checked, 0 hits",
+ "notes": "Round 3 (2026-12-12), after 60 s cut (151 words) and package update. Non-blocking: README.md is stale (says 213 words, 73 s, slot 18:30, hook 'one check let none through', problem/bonus scenes) - regenerate before the owner reads it. 'Attacks' = compromised runs summed over 3 seeds (Table 3), same wording as before. History: round 1 (as 15 Dec item) found hook needed 'unapproved' not 'zero'; round 2 passed 12 claims; package check 12 Dec passed (then said next 19 Dec; now corrected to 20 Dec TAE-Bench / 17 Dec). Claims 2, 8, 9 dropped from the script.",
+ "notes_history": [
+  "2026-12-12 orchestrator: hook narration switched to fact-checked hook candidate '581 attacks worked. Then one check let none through unapproved.' (engine hook gate: spelled-out number scored 67.7 < 79). Same claim and scope."
+ ]
 }

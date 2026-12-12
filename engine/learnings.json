@@ -180,6 +180,44 @@
     "weak-hook"
    ],
    "visual_review_issues": []
+  },
+  {
+   "id": "2026-12-13-escrow",
+   "date": "2026-12-12 23:59",
+   "topic": "Escrow: judge a tool call against the clean state (preprint 2026-12-09)",
+   "title": "Escrow: judge tool calls on clean state",
+   "niche": "general",
+   "lang": "en",
+   "style": "lore-map",
+   "engine": "remotion",
+   "mode": "fast",
+   "hook": "581 attacks worked. Then one check let none through unapproved.",
+   "hook_pattern": "number-before-after",
+   "hook_score": "first line ~1.1s, hook score 80.6 (bar 79), 5 candidates, top: 'Do not ask if the call looks safe. Ask what you actually req' 88.5 | the video does not open with the top-ranked hook",
+   "qc_pass": false,
+   "qc_failed_first": [
+    "pronounce",
+    "balance",
+    "text-layout"
+   ],
+   "fixes": [],
+   "script_rewrites": 0,
+   "voice_regenerated": 0,
+   "balance": "empty zones: ['top', 'bottom', 'lower']; median dead bands/frame 3.5",
+   "doc_fallbacks": [],
+   "elapsed_s": 2533.9,
+   "duration_s": 61.7,
+   "music_mood": "modern",
+   "known_issue_fails": [
+    "pronounce",
+    "caption-overlap",
+    "frame-fill",
+    "weak-hook",
+    "mixed-style-bleed",
+    "mixed-caption-zone",
+    "prop-text-under-caption"
+   ],
+   "visual_review_issues": []
   }
  ],
  "feedback": []

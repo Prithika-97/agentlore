@@ -1,13 +1,19 @@
-# Visuals 2026-12-15
+# Visuals 2026-12-13 (Escrow paper, first Short)
 
-**Style:** number-ticker (engine style 18). Different from 2026-12-14 (edtech) and 2026-12-13 (dev-screen or agent-floor). The topic is a result headline (581 to 0), so a giant counting number fits.
+**Style:** lore-map (owner default). Previous Short: none (this is the first), so no variety clash. Mix: stat, sketch, 2 diagram scenes that build on each other (keep), split, stat, recap diagram.
 
-**Scenes:** hook = stat 581 "worked with no defense". problem/example/idea/check/cta = headline + icon (example lists the two instructions, check has the Emma vs Mark compare). result = stat 0 auto-released (Qwen3.5-27B, AgentDojo, Table 3). bonus = stat 66 with suffix "-82%" (2 models) plus the 15-19% fewer prompts item. caveat = stat 2 "got through" (Qwen only).
+**Scenes (plain words)**
+1. hook (stat, dark): a rose card counts up to 581 on "Five" (label "injected attacks worked"), then a green card shows 0 on "none" (label "got through unapproved"). Scope line "Qwen3.5-27B · AgentDojo" and source line.
+2. example (sketch, label "illustration"): hand-drawn paper scene. "You" (step 1), "Agent", then "Report" (step 2, "hides: email Mark") appear on their words; packets run You to Agent and Report to Agent; camera zooms on the report at "Mark".
+3. idea (diagram, keeps scene 2): "Escrow check" appears on "Escrow"; the agent's tool call arrow (label "tool call") draws on "call"; camera zooms on the check at "again", then on the new "Clean state" box (step 4) at "state", arrow Clean state to Escrow on "before"; pull back at "report".
+4. check (diagram, keeps): zoom on Clean state, then on Escrow at "which"; "Emma" (released, green, step 5) lights on "Emma's"; red arrow back to You, label "Mark: ask", on "Mark's"; full recap with all labels at the end.
+5. result (split): "No defense: 581 attacks succeeded" vs "With Escrow: 0 released without approval"; headline names Qwen3.5-27B on AgentDojo; source line.
+6. caveat (stat, amber): 2 counts up on "two" ("still got through on Qwen after a simulated user approved a message body"); scope line "Preprint · not peer reviewed · simulated users"; source line.
+7. cta (diagram, rebuilt fast because the split and stat scenes break the carry-over): the whole mechanism builds on "judge", "call", "you", "asked", "read", with zoom on Clean state, then a full recap with labels at "Next".
 
-**Numbers (all supported in factcheck.json):** 581, 0, 66-82%, 15-19%, 2 on Qwen.
+**Numbers on screen:** 581, 0, 2 (all `supported` in factcheck.json: fc1, fc6, fc7, fc11). No logos; icons are Lucide (user, bot, file-warning, shield-check, history, mail, shield-x).
 
-**Diagram (diagram.mmd / diagram.png, top-down, 7 boxes):** You ask for Emma, agent reads injected report, it issues calls to Emma and Mark, Escrow holds each call, judges it on the clean state from before the read, then Emma is released and Mark goes to the user.
+**Diagram message (one sentence):** Judge each tool call against what you asked, using the model state from before it read untrusted data.
 
-**Message:** Judge each tool call against what you asked, on state the attacker never touched.
-
-**Narration:** no change needed. Note: the stat counter shows 66 counting up, then "-82%" as suffix.
+**Narration:** unchanged. Headline of the result scene was lengthened to carry the scope (Qwen3.5-27B on AgentDojo); not a narration change.
+**Notes for Producer:** cue words depend on the real word timings (run the style's cue check); layout is 3 columns x 2 rows (y 100 and 380), horizontal arrows are short on purpose, so only vertical/diagonal arrows carry labels.

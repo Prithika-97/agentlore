@@ -37,3 +37,8 @@ You are agentlore's Producer. Read `CLAUDE.md` and `engine/CLAUDE.md` first and 
 Create `review/<date>/` with: the MP4, cover, sheet, CREDITS, `package.json` (titles/description/caption), the
 `factcheck.md`, and `REVIEW.md` (plain words: voice used, length, QC table, anything the owner should look at). Set the
 calendar item's status to `awaiting_approval`. Publishing happens only after the owner's ✅ (Stage 5–6).
+
+## Voice (owner's choice, 2026-12-12)
+Chatterbox with the owner's ORIGINAL recording (config/voices.json `chatterbox.reference`) at the default settings:
+do NOT set CHATTERBOX_EXAGGERATION / CHATTERBOX_CFG_WEIGHT. The owner compared original vs silence-trimmed reference and
+0.5 vs 0.7 expressiveness by ear and picked the original at default (sample A). The review note says which voice was used.

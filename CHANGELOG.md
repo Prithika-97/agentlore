@@ -2,6 +2,16 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## First Short: Escrow paper, first full render (2026-12-12/13)
+
+- Script cut to 60 s (151 words, 7 scenes), fact-check PASS; package updated (title "581 attacks worked. Then none got
+  through unapproved", weekend slots 17:00 YT / 18:00 IG). Hook switched to the fact-checked candidate "581 attacks
+  worked. Then one check let none through unapproved."
+- Owner picked voice A (original recording, Chatterbox defaults); recorded in the Producer agent.
+- lore-map: new `stat` scene kind (big numbers count up on their word, scope line).
+- Render 61.7 s, QC 15/18. Open fixes: empty stage at start and while split/stat cards wait for cues, camera zoom crops
+  nodes, "Mark: ask" overlaps "tool call", source line touches headline. Not approved, not posted.
+
 ## Calendar v2: no beginner basics (2026-12-12)
 
 - Owner: "people are ahead of time to learn what an agent is". The "Agentic AI from zero" series is dropped; the new

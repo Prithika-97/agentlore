@@ -205,6 +205,27 @@ const Split: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }>
   })}</>;
 };
 
+// -------------------------------------------------------------- stat: big numbers that count on their spoken word
+// lore.stat = { items: [{ value: 581, label: "attacks got through", cue: "Five", c: "rose", prefix?, suffix? }, ...], scope: "Qwen3.5-27B · AgentDojo" }
+const Stat: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }> = ({ sc, L, t, P, sketch }) => {
+  const S = L.stat || {}; const items: any[] = S.items || []; const n = Math.max(1, items.length);
+  const h = (STAGE.h - (S.scope ? 90 : 0)) / n;
+  return <>
+    {items.map((it, i) => {
+      const c0 = T0(sc, it.cue, 0.3 + i * 1.2); const a = back(ramp(t, c0, 0.5)); const p = ease(ramp(t, c0, 1.1));
+      const v = Math.round(lerp(it.from ?? 0, it.value, p)); const col = acc(it.c || (i ? 'green' : 'rose'), sketch);
+      return <div key={i} style={{ position: 'absolute', left: STAGE.x, width: STAGE.w, top: STAGE.y + i * h, height: h - 24, borderRadius: 32,
+        background: sketch ? P.card : `${col}1f`, border: `5px solid ${col}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        transform: `scale(${a})`, opacity: cl(a * 1.5) }}>
+        <div style={{ fontFamily: F.ui, fontWeight: 900, fontSize: it.size || 200, lineHeight: 1, color: col, letterSpacing: -4 }}>{it.prefix || ''}{v}{it.suffix || ''}</div>
+        <div style={{ marginTop: 10, fontFamily: sketch ? F.hand : F.ui, fontWeight: 750, fontSize: 52, color: P.ink, textAlign: 'center', padding: '0 30px' }}>{it.label}</div>
+      </div>;
+    })}
+    {S.scope ? <div style={{ position: 'absolute', left: STAGE.x, width: STAGE.w, top: STAGE.y + STAGE.h - 70, textAlign: 'center', fontFamily: F.code, fontSize: 36,
+      fontWeight: 700, color: P.muted, opacity: ramp(t, 0.6, 0.5) }}>{S.scope}</div> : null}
+  </>;
+};
+
 // -------------------------------------------------------------- the scene: background, headline, stage
 const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
   const t = useCurrentFrame() / FPS; const sc = scene as any as Scene; const L: any = (scene as any).lore || {};
@@ -225,7 +246,8 @@ const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
         fontFamily: sketch ? F.hand : F.ui, fontWeight: 900, fontSize: L.head_size || 80, lineHeight: 1.12, letterSpacing: sketch ? 0 : -1.5, color: P.ink }}>
         {parts.map((p, i) => <span key={i} style={{ color: i % 2 ? acc(L.c || 'amber', sketch) : P.ink }}>{p}</span>)}
       </div>
-      {kind === 'code' ? <Code sc={sc} L={L} t={t} P={P} sketch={sketch} />
+      {kind === 'stat' ? <Stat sc={sc} L={L} t={t} P={P} sketch={sketch} />
+        : kind === 'code' ? <Code sc={sc} L={L} t={t} P={P} sketch={sketch} />
         : kind === 'split' ? <Split sc={sc} L={L} t={t} P={P} sketch={sketch} />
           : <Diagram sc={sc} L={L} t={t} index={index} P={P} sketch={sketch} />}
       {L.label ? <div style={{ position: 'absolute', right: 1080 - SAFE.x1, top: STAGE.y - 8, fontFamily: F.ui, fontSize: 30, fontWeight: 700,

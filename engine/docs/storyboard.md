@@ -183,6 +183,8 @@ in worker panes. Never use the keys `en`, `hi` or `hl` inside `af` (they are rea
   recap. Re-listing an existing arrow with a new label keeps it drawn.
 - `cam` zooms on a node (others dim) and `"all"` pulls back. `recap` pulls back and shows every label.
 - `kind: "code"`: `code: {file, lines (≤ 5, ≤ 30 chars, 44 px), focus: [{cue, line: n | [n, m]}], type_from, line_gap}`.
+- `kind: "stat"`: `stat: {items: [{value, from?, label, cue, c, prefix?, suffix?}], scope}`: big numbers (200 px) count
+  up on their word, one card per item stacked, scope line under them (use it for every benchmark number).
 - `kind: "split"`: `split: {left: {title, icon, c, cue, points: [{text, cue}]}, right: {…}}`.
 - `sketch: true` draws the scene hand-made (paper, wobbly lines, handwriting) for intuition beats; `label:
   "illustration"` marks a non-data picture (required when a scene is not real data).

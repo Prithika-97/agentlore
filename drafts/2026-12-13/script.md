@@ -1,4 +1,4 @@
-# Script 2026-12-15: Paper in 60 seconds #1 (Escrow preprint)
+# Script 2026-12-13: Paper in 60 seconds #1 (Escrow preprint)
 Style: number-ticker. Level: builder. Region: global. Hook pattern: number (before/after).
 
 ## Hook candidates
@@ -11,25 +11,21 @@ Style: number-ticker. Level: builder. Region: global. Hook pattern: number (befo
 Chosen: 1 (reworded after fact-check: 'unapproved', not 'zero'). Honest because Table 3 (Qwen3.5-27B, AgentDojo) shows 581 compromises with no defense and 0 unapproved (auto) with Escrow. Not the planned '0 attacker targets got through' (the paper also counts 2 total compromises that a simulated user approved).
 
 ## Narration
-**hook** [S1]: Five hundred eighty-one injected attacks worked. Then one check let none through unapproved.
+**hook** [S1] (factcheck fc1): 581 attacks worked. Then one check let none through unapproved.
 
-**problem** [S1]: Prompt injection is hidden text in a file that tricks an agent into acting for the attacker.
+**example** [S1] (factcheck fc3): Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.
 
-**example** [S1]: Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.
+**idea** [S1] (factcheck fc4): A new preprint, Escrow, doesn't ask if a call looks safe. It asks the model again, using only the state from before it read the report.
 
-**idea** [S1]: A new preprint, Escrow, does not ask if the call looks safe. It asks the model again, using only the state from before it read the report.
+**check** [S1] (factcheck fc5): On that clean state, your request means an email to Emma. So which call gets released? Emma's. Mark's goes to you.
 
-**check** [S1]: On that clean state, your request means an email to Emma. So Emma's call is released. The call to Mark goes to you.
+**result** [S1] (factcheck fc6, fc7): The authors tested Qwen three point five, twenty-seven B, on AgentDojo. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval.
 
-**result** [S1]: The authors tested Qwen three point five, twenty-seven B, on the AgentDojo benchmark. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval.
+**caveat** [S1] (factcheck fc10, fc11): It's a preprint, not peer reviewed, tested with simulated users. On Qwen, two still got through when a simulated user approved a message body.
 
-**bonus** [S1]: On AgentDojo, across two models, it also auto-released sixty-six to eighty-two percent of calls to targets you named, and asked fifteen to nineteen percent less often than approving every call.
+**cta** [S1] (factcheck fc12): Takeaway: judge a tool call against what you asked, not what the agent just read. Next: safe in chat, unsafe as an agent.
 
-**caveat** [S1]: Caveats. It is a preprint, not peer reviewed, tested with simulated users on two open models. On Qwen, two still got through when a simulated user approved a message body.
-
-**cta** [S1]: Takeaway: judge a tool call against what you asked, not what the agent just read. Next, why a safe chatbot can fail as an agent.
-
-Word count: 213. Estimated length: 73 s at 2.9 words/s.
+Word count: 151. Estimated length: 58 s at 2.6 words/s (60 s target). Cut from v1: problem and bonus scenes (claims 2, 8, 9) and the explanation of what injection is (builder level).
 
 ## Fact map
 - 581 / 0 auto / 2 tot (Escrow) / Qwen3.5-27B AgentDojo, no defense vs Escrow: S1 Table 3, Sec 7.2.

@@ -1,4 +1,4 @@
-# Draft for 2026-12-15: Escrow: judge a tool call against the clean state (preprint 2026-12-09)
+# Draft for 2026-12-13: Escrow: judge a tool call against the clean state (preprint 2026-12-09)
 
 Series: Paper in 60 seconds #1 · format: paper-breakdown · level: builder · posting slot 18:30 IST
 
@@ -8,7 +8,7 @@ Series: Paper in 60 seconds #1 · format: paper-breakdown · level: builder · p
 - **Title (pick):** 581 attacks worked. Then none got through unapproved
 - **Other titles:** How Escrow checks an AI agent's tool calls (preprint) · Why judge a tool call by what you asked, not what it read?
 - **Cover:** 581 → 0 unapproved (diagram)
-- **Diagram:** `drafts/2026-12-15/diagram.png` (source `diagram.mmd`; images are not uploaded to git)
+- **Diagram:** `drafts/2026-12-13/diagram.png` (source `diagram.mmd`; images are not uploaded to git)
 - **Files:** `script.md` (with source markers), `factcheck.md`, `visuals.md`, `package.json`
 
 ### Narration
