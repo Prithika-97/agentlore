@@ -29,55 +29,54 @@ Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1
 Two loops share one research layer, one quality layer and one human approval gate.
 
 ```mermaid
-flowchart TB
-  subgraph R["Research layer (free, read-only)"]
-    TR["Trend Researcher<br/>daily: papers, lab blogs, release notes,<br/>GitHub trending, vidIQ trends/outliers"]
-    CG["Competitor & Gap Analyst<br/>weekly: top AI-education creators,<br/>every idea gets a 'different angle'"]
-    CA["Curriculum Architect<br/>series + learning path + playlists"]
-    TS["Timing Strategist<br/>posting slots (IST), retuned weekly<br/>from own analytics"]
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+flowchart LR
+  subgraph R["Research · Monday + daily"]
+    direction TB
+    TR["Trend Researcher"] --> CA["Curriculum Architect<br/>series · 14-day calendar"]
+    CG["Competitor & Gap Analyst"] --> CA
+    TS["Timing Strategist<br/>posting slots"]
   end
-
-  subgraph D["Daily Shorts loop (automated up to review)"]
-    O["Orchestrator<br/>/daily at 07:00 IST, state in ./state"]
-    SW["Scriptwriter<br/>one idea, concrete example,<br/>rotating format + hook"]
-    FC["Fact-Checker<br/>every claim vs sources;<br/>unsupported = blocked"]
-    VD["Visual Designer<br/>original diagram (Mermaid local,<br/>engine styles)"]
-    TT["Title & Thumbnail<br/>3 options each, scored,<br/>no clickbait"]
-    P["Producer<br/>engine: storyboard, voice (own clone<br/>or Kokoro), render, 13 QC checks"]
+  subgraph D["Daily loop · 07:00"]
+    direction TB
+    O["Orchestrator<br/>variety check"] --> SW["Scriptwriter"] --> FC["Fact-Checker<br/>every claim sourced"] --> VD["Visual Designer"] --> TT["Title & Thumbnail"] --> P["Producer<br/>voice · render · QC"]
   end
-
-  subgraph W["Weekly long-form loop (owner records)"]
-    WB["Weekly brief (ready Thursday)<br/>research, outline, talking points,<br/>sources, diagrams/slides"]
-    REC(["Owner records at the weekend<br/>→ ./weekly/&lt;date&gt;/raw/"])
-    PP["Post-production<br/>captions, chapters, title, description,<br/>thumbnail options"]
-    RP["Repurposer<br/>3–5 Shorts, 9:16, captions"]
+  subgraph W["Weekly loop · Sunday"]
+    direction TB
+    WB["Weekly brief"] --> REC(["You record"]) --> PP["Post-production"]
+    REC --> RP["Repurposer<br/>3–5 Shorts"]
   end
-
-  G{{"HUMAN APPROVAL GATE<br/>./review/&lt;date&gt;/<br/>/approve or /reject"}}
-  PUB["Publisher<br/>YouTube Data API + Instagram Graph API<br/>(AI-disclosure flags set)"]
-  AN["Analyst (weekly)<br/>views, watch time, follows<br/>→ state/analytics.csv"]
-  CM["Community Agent<br/>drafts replies, collects questions<br/>(owner approves every reply)"]
-
-  TR --> CA
-  CG --> CA
-  CA -->|"14-day calendar"| O
-  O --> SW --> FC
-  FC -->|"unsupported claim"| SW
-  FC -->|"all claims sourced"| VD --> TT --> P
-  P -->|"QC fail: retry once"| P
-  P --> G
-  TR -->|"weekly topic"| WB --> REC --> PP --> G
-  REC --> RP --> FC
-  G -->|"/approve"| PUB
-  G -->|"/reject + reason"| SW
-  TS -->|"slot"| PUB
-  PUB --> AN
-  PUB --> CM
-  AN --> TS
-  AN --> CA
-  AN --> CG
-  CM -->|"viewer questions"| TR
-  CM -->|"reply drafts"| G
+  subgraph A["Approval"]
+    G{{"✅ YOUR APPROVAL<br/>Telegram · /approve"}}
+  end
+  subgraph L["Publish & learn"]
+    direction TB
+    PUB["Publisher<br/>official APIs<br/>AI label"] --> AN["Analyst"]
+    PUB --> CM["Community Agent<br/>reply drafts"]
+  end
+  R -->|calendar| D
+  R -->|weekly topic| W
+  D --> A
+  W --> A
+  A -->|approve| L
+  A -.->|reject / changes| D
+  AN -.->|what worked · viewer questions| R
+  classDef research fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#0f172a
+  classDef daily fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a
+  classDef weekly fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a
+  classDef approval fill:#fbbf24,stroke:#b45309,stroke-width:4px,color:#111827,font-weight:bold
+  classDef publish fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#0f172a
+  style R fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+  style D fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
+  style W fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+  style A fill:#fffbeb,stroke:#b45309,stroke-width:4px,color:#78350f
+  style L fill:#f0fdfa,stroke:#0d9488,stroke-width:2px,color:#134e4a
+  linkStyle default stroke:#64748b,stroke-width:2px
+  class TR,CG,TS,CA research
+  class O,SW,FC,VD,TT,P daily
+  class WB,REC,PP,RP weekly
+  class G approval
+  class PUB,AN,CM publish
 ```
 
 **Variety enforcer** (inside the Orchestrator): no two Shorts in a row share a style, format, structure, opening line or
@@ -107,7 +106,7 @@ diagram, every claim sourced (sources in the description), a one-line takeaway, 
 2. **Stage 2 (research layer):** Trend Researcher, Competitor & Gap Analyst, Curriculum Architect, Timing Strategist
    (starting slots with sources). Connector setup (vidIQ, alphaXiv log-ins by the owner), `state/budget.json` +
    `state/costs.csv`. Deliverable: ranked topic list, series map, 14-day calendar, posting slots.
-   **Then (owner's request, after the research review pack): redesign the architecture diagrams.**
+   **Done 2026-12-12 (owner's request): redesigned the architecture diagrams.**
    - Two diagrams instead of one: (1) a simple overview at the top of the README (research → daily Shorts loop /
      weekly video loop → owner's approval on Telegram → publish → analytics feeding back), at most ~10 boxes;
      (2) the detailed agent diagram here in docs/PLAN.md.

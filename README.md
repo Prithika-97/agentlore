@@ -10,22 +10,58 @@ Claude Pro plan, which runs the agents through Claude Code.
 > The project folder on the owner's PC is still `C:\Users\hi\social-agent` (renaming it would break the Python
 > environments); the GitHub repo and the project are called **agentlore**.
 >
-> **Status:** Stage 1 done (engine, local voices, test video). Plan for the rest: [docs/PLAN.md](docs/PLAN.md).
+> **Status:** Stages 1–2 done (engine and local voices; research layer with a 14-day calendar). Plan for the rest: [docs/PLAN.md](docs/PLAN.md).
 > Changes per stage: [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+flowchart LR
+  subgraph R["Research"]
+    RS["Research agents<br/>topics + calendar"]
+  end
+  subgraph D["Daily loop"]
+    DS["Daily Short<br/>write · check · render"]
+  end
+  subgraph W["Weekly loop"]
+    WV["Weekly video<br/>brief · you record · edit"]
+  end
+  subgraph A["Approval"]
+    AP{{"✅ YOUR APPROVAL<br/>on Telegram"}}
+  end
+  subgraph L["Publish & learn"]
+    PU["Publish<br/>YouTube + Instagram"]
+    AN["Analytics"]
+  end
+  RS --> DS
+  RS --> WV
+  DS --> AP
+  WV --> AP
+  AP -->|approve| PU
+  AP -.->|changes| DS
+  PU --> AN
+  AN -.->|feedback| RS
+  classDef research fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#0f172a
+  classDef daily fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a
+  classDef weekly fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a
+  classDef approval fill:#fbbf24,stroke:#b45309,stroke-width:4px,color:#111827,font-weight:bold
+  classDef publish fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#0f172a
+  style R fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+  style D fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
+  style W fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+  style A fill:#fffbeb,stroke:#b45309,stroke-width:4px,color:#78350f
+  style L fill:#f0fdfa,stroke:#0d9488,stroke-width:2px,color:#134e4a
+  linkStyle default stroke:#64748b,stroke-width:2px
+  class RS research
+  class DS daily
+  class WV weekly
+  class AP approval
+  class PU,AN publish
 ```
-Research agents ──► topic + sources ──► Scriptwriter ──► Fact-Checker ──► Visual Designer ──► Producer (engine)
-                                             ▲                │ unsupported claim                    │
-                                             └────────────────┘                                      ▼
-                                                                                   review/<date>/  (STOP)
-                                                                                   /approve  or  /reject
-                                                                                         │
-                                                                     Publisher (official YouTube + Instagram APIs)
-                                                                                         │
-                                                                          Analyst ──► next week's plan
-```
+
+Nothing is published without the owner's ✅ on Telegram; no reply means no post. The detailed agent diagram
+is in [docs/PLAN.md](docs/PLAN.md#1-architecture).
 
 | Part | What it is |
 |---|---|
