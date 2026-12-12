@@ -1,0 +1,6 @@
+{
+  "name": "agentlore-mermaid",
+  "private": true,
+  "description": "Local Mermaid renderer for agentlore diagrams (uses the installed Microsoft Edge; nothing is sent online)",
+  "dependencies": { "@mermaid-js/mermaid-cli": "12.2.0" }
+}
