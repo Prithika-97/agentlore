@@ -42,6 +42,96 @@
  "weekly_dates": "Sunday 11:00 IST (owner, 2026-12-12)",
  "series": [
   {
+   "name": "Agents in production",
+   "level": "builder/advanced",
+   "playlist": "Agents in production: failure modes, safety and evals",
+   "reason": "Replaces 'Agentic AI from zero'; each episode is one failure mode or measurement.",
+   "episodes": [
+    "2026-12-17",
+    "2026-12-21",
+    "2026-12-24"
+   ]
+  },
+  {
+   "name": "MCP and protocols",
+   "level": "builder/advanced",
+   "playlist": "MCP and protocols, 2026-07-28 spec",
+   "feeds_weekly": "W1",
+   "episodes": [
+    "2026-12-15",
+    "2026-12-18",
+    "2026-12-19"
+   ]
+  },
+  {
+   "name": "Paper in 60 seconds",
+   "level": "builder/advanced",
+   "playlist": "Paper in 60 seconds",
+   "episodes": [
+    "2026-12-13",
+    "2026-12-20",
+    "2026-12-23"
+   ]
+  },
+  {
+   "name": "Agents in the news: what it means for you",
+   "level": "builder",
+   "playlist": "Agents in the news",
+   "episodes": [
+    "2026-12-14",
+    "2026-12-25"
+   ]
+  },
+  {
+   "name": "Build an agent, step by step",
+   "level": "builder",
+   "playlist": "Build an agent, step by step",
+   "note": "Starts from the loop's pitfalls, not 'what is a loop'; later steps follow the W3 wildfire agent.",
+   "episodes": [
+    "2026-12-16"
+   ]
+  },
+  {
+   "name": "AI for Earth",
+   "level": "builder",
+   "playlist": "AI for Earth: agents on NASA data",
+   "feeds_weekly": "W3",
+   "episodes": [
+    "2026-12-22",
+    "2026-12-26"
+   ]
+  },
+  {
+   "name": "Agentic AI from zero",
+   "status": "DROPPED (owner 2026-12-12: audience already knows agent, tool call, loop)"
+  }
+ ],
+ "changes_proposed": [
+  {
+   "change": "Added sixth series 'MCP and protocols'",
+   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path.",
+   "status": "accepted by owner 2026-12-12"
+  }
+ ],
+ "weekly_order": [
+  {
+   "week": 1,
+   "id": "W1",
+   "note": "MCP goes stateless"
+  },
+  {
+   "week": 2,
+   "id": "W3",
+   "note": "Earth-observation agent; draw on the owner's own wildfire project (NASA MODIS/VIIRS): real experience, real lessons. Needs the owner's free NASA FIRMS MAP_KEY."
+  },
+  {
+   "week": 3,
+   "id": "W2",
+   "note": "Who guards the agent (prompt-injection defences)"
+  }
+ ],
+ "series_previous": [
+  {
    "name": "Agentic AI from zero",
    "level": "beginner",
    "playlist": "Agentic AI from zero (1-10)",
@@ -333,28 +423,5 @@
    ]
   }
  ],
- "changes_proposed": [
-  {
-   "change": "Added sixth series 'MCP and protocols'",
-   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path.",
-   "status": "accepted by owner 2026-12-12"
-  }
- ],
- "weekly_order": [
-  {
-   "week": 1,
-   "id": "W1",
-   "note": "MCP goes stateless"
-  },
-  {
-   "week": 2,
-   "id": "W3",
-   "note": "Earth-observation agent; draw on the owner's own wildfire project (NASA MODIS/VIIRS): real experience, real lessons. Needs the owner's free NASA FIRMS MAP_KEY."
-  },
-  {
-   "week": 3,
-   "id": "W2",
-   "note": "Who guards the agent (prompt-injection defences)"
-  }
- ]
+ "changed": "2026-12-12: 'Agentic AI from zero' dropped (owner: audience already knows what an agent is)"
 }

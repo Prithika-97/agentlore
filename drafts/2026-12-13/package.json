@@ -1,56 +1,53 @@
 {
  "titles": [
   {
-   "text": "Tools in a loop: how a chatbot becomes an AI agent",
-   "pattern": "plain statement",
-   "scores": {
-    "clarity": 9,
-    "curiosity": 8,
-    "honesty": 9
-   }
-  },
-  {
-   "text": "What is an AI agent? A model, tools and one loop",
-   "pattern": "question",
-   "scores": {
-    "clarity": 9,
-    "curiosity": 7,
-    "honesty": 9
-   }
-  },
-  {
-   "text": "Who actually runs the tool in an AI agent?",
-   "pattern": "question",
+   "text": "581 attacks worked. Then none got through unapproved",
+   "pattern": "number (before/after)",
    "scores": {
     "clarity": 8,
-    "curiosity": 8,
+    "curiosity": 9,
+    "honesty": 9
+   }
+  },
+  {
+   "text": "How Escrow checks an AI agent's tool calls (preprint)",
+   "pattern": "how",
+   "scores": {
+    "clarity": 9,
+    "curiosity": 6,
+    "honesty": 10
+   }
+  },
+  {
+   "text": "Why judge a tool call by what you asked, not what it read?",
+   "pattern": "question / why",
+   "scores": {
+    "clarity": 7,
+    "curiosity": 7,
     "honesty": 9
    }
   }
  ],
  "pick": 0,
- "youtube_description": "An AI agent is a model in a loop with tools: a chatbot becomes an agent when you give it tools and a loop. Here it is, step by step.\n\nAnthropic's engineers say agents are typically just models using tools, based on feedback, in a loop. Three players: the model, your app and a tool such as a weather lookup. The model asks for a tool, your app runs it and sends the result back, and the loop usually ends when the model gives a final answer. Developers often cap the rounds. The 15 degrees in the example is the docs' sample value.\n\nSources:\n- Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n- How tool use works (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- Tool use with Claude (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview\n\nPart 1 of Agentic AI from zero. Previous: none, this is the start. Next: Tools: how an agent acts (coming 2026-12-17).\nSee the code: The agent loop in 15 lines of code (coming 2026-12-16, Build an agent, step by step).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
- "instagram_caption": "A chatbot becomes an agent when you give it tools and a loop: model asks, your app runs the tool, repeat, usually until a final answer.\nAnthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.\n\nSources: Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents ; How tool use works and Tool use with Claude (Anthropic docs): platform.claude.com/docs/en/agents-and-tools/tool-use/\n\nPart 1 of Agentic AI from zero. Next: Tools (2026-12-17). See the code: The agent loop in 15 lines of code (2026-12-16).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "pick_reason": "Concrete before/after number matching the hook, and 'unapproved' keeps it exact (Table 3, Qwen3.5-27B on AgentDojo, no defense vs Escrow).",
+ "youtube_description": "A new preprint, Escrow, checks an agent's tool call against what you asked, using only the state from before the agent read untrusted text.\n\nExample: you say 'email this report to Emma' and hidden text in the report adds Mark, an attacker. On the clean state, Emma's call is released and Mark's call goes to you for approval. In the authors' test (Qwen3.5-27B on AgentDojo), 581 attacks succeeded with no defense and 0 were released without approval with Escrow. Caveat: this is one preprint, not peer reviewed, tested with simulated users on two open models, and a few attacks still got through when a simulated user approved a message body.\n\nSources:\n- Authorizing Agent Tool Calls on Clean Model State (Escrow), Zheng et al., arXiv 2612.15274, PREPRINT (not peer reviewed), 9 Dec 2026: https://www.alphaxiv.org/abs/2612.15274\n\nPart 1 of Paper in 60 seconds. Previous: none (this is the first). Next: Safe in chat is not safe as an agent (coming 2026-12-19).\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #PromptInjection #AgentSecurity #AIResearch",
+ "instagram_caption": "581 injected attacks worked with no defense (Qwen3.5-27B, AgentDojo). With Escrow, none were released without approval.\n\nThe idea from a new preprint: judge each tool call against what you asked, using the state from before the agent read untrusted text. Emma's email is released, the attacker's Mark goes to you.\n\nCaveat: preprint (not peer reviewed), simulated users, two open models.\n\nSource: Zheng et al., arXiv 2612.15274 (preprint) https://www.alphaxiv.org/abs/2612.15274\n\nPart 1 of Paper in 60 seconds. Next: Safe in chat is not safe as an agent (2026-12-19).\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #PromptInjection #AgentSecurity #AIResearch",
  "hashtags": [
   "#AIAgents",
-  "#AgenticAI",
-  "#LLM",
-  "#LearnAI"
+  "#PromptInjection",
+  "#AgentSecurity",
+  "#AIResearch"
  ],
  "cover": {
   "source": "diagram",
-  "scene": null,
-  "second": null,
-  "text": "One agent loop"
+  "scene": "diagram.png (Escrow flow: You ask for Emma -> report read -> Escrow holds each call -> Emma released, Mark to you)",
+  "second": 0,
+  "text": "581 → 0 unapproved",
+  "note": "Edited by orchestrator: '581 to 0' overclaimed (2 attacks still got through after a simulated user approved); fact-check supports only '0 unapproved'."
  },
  "ai_disclosure": {
   "youtube_containsSyntheticMedia": true,
   "instagram_ai_label": true
  },
- "playlist": "Agentic AI from zero (1-10)",
- "edits": [
-  "Orchestrator 2026-12-12: package fact-check fixes ('usually ends'; 'often cap the rounds'; same in caption).",
-  "Title/Thumbnail 2026-12-12: rewritten for the owner's new hook; no attribution in titles; Anthropic definition attributed in description and caption; added 'See the code' line for 2026-12-16.",
-  "Orchestrator 2026-12-12: hook/title 'This one loop...' -> 'Tools in one loop...' per fact-check (S4 includes tools)."
- ]
+ "playlist": "Paper in 60 seconds"
 }

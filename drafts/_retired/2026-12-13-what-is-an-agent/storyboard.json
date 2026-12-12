@@ -1,0 +1,758 @@
+{
+ "title": "An AI agent is a loop",
+ "slug": "agent-loop-diagram-led",
+ "topic": "What an agent is: the loop",
+ "hook_pattern": "claim",
+ "region": "global",
+ "style_hint": "lore-map",
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "A chatbot becomes an agent when you give it tools and a loop.",
+    "format": "claim",
+    "fit": 90
+   },
+   {
+    "hook": "Three players, one loop: that is an AI agent.",
+    "format": "number-pattern",
+    "fit": 78
+   },
+   {
+    "hook": "An agent does not run your tools. You do.",
+    "format": "contrarian-fact",
+    "fit": 84
+   },
+   {
+    "hook": "Where does an AI agent actually stop?",
+    "format": "question",
+    "fit": 80
+   },
+   {
+    "hook": "Chatbot or agent? One loop decides.",
+    "format": "challenge",
+    "fit": 76
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "narration": {
+    "en": "A chatbot becomes an agent when you give it tools and a loop. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop."
+   },
+   "headline": {
+    "en": "Chatbot → *agent*: tools in a loop"
+   },
+   "icon": "repeat",
+   "af": {
+    "kicker": "Source: Anthropic, Building effective agents",
+    "c": "lead",
+    "blocks": [
+     {
+      "kind": "stat",
+      "cue": 0,
+      "big": "1 loop",
+      "note": "model, app, tool"
+     }
+    ],
+    "run": "agent-loop",
+    "meter": [
+     {
+      "cue": 0,
+      "agents": 1,
+      "tokens": 0,
+      "cost": 0.0
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "sketch": true,
+    "label": "illustration",
+    "source": "Source: Anthropic, Building effective agents",
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "chat",
+      "label": "Chatbot",
+      "icon": "message-circle",
+      "x": 170,
+      "y": 260,
+      "cue": 0,
+      "c": "slate"
+     },
+     {
+      "id": "tools",
+      "label": "Tools",
+      "icon": "wrench",
+      "x": 650,
+      "y": 120,
+      "cue": "tools",
+      "c": "teal"
+     },
+     {
+      "id": "agent",
+      "label": "= Agent",
+      "icon": "repeat",
+      "x": 650,
+      "y": 380,
+      "cue": "Anthropic's",
+      "c": "amber"
+     }
+    ],
+    "edges": [
+     {
+      "from": "chat",
+      "to": "tools",
+      "cue": "tools",
+      "c": "teal",
+      "bend": -0.18
+     },
+     {
+      "from": "tools",
+      "to": "chat",
+      "cue": "loop",
+      "c": "amber",
+      "bend": -0.18
+     }
+    ],
+    "cam": [
+     {
+      "cue": "loop",
+      "node": "chat",
+      "zoom": 1.25
+     },
+     {
+      "cue": "Anthropic's",
+      "node": "all"
+     }
+    ]
+   }
+  },
+  {
+   "id": "actors",
+   "role": "problem",
+   "narration": {
+    "en": "Three players. The model. Your app. And a tool, like a weather lookup."
+   },
+   "headline": {
+    "en": "Three *players*"
+   },
+   "icon": "users",
+   "af": {
+    "kicker": "the cast",
+    "c": "teal",
+    "blocks": [
+     {
+      "kind": "topo",
+      "cue": 0,
+      "nodes": [
+       {
+        "id": "model",
+        "label": "Model",
+        "x": 0.5,
+        "y": 0.12
+       },
+       {
+        "id": "app",
+        "label": "Your app",
+        "x": 0.5,
+        "y": 0.5
+       },
+       {
+        "id": "tool",
+        "label": "get_weather",
+        "x": 0.5,
+        "y": 0.88
+       }
+      ],
+      "edges": [
+       {
+        "a": "app",
+        "b": "model"
+       },
+       {
+        "a": "app",
+        "b": "tool"
+       }
+      ]
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "c": "violet",
+    "nodes": [
+     {
+      "id": "model",
+      "label": "Model",
+      "sub": "Claude",
+      "icon": "brain",
+      "x": 410,
+      "y": 110,
+      "c": "violet",
+      "cue": "model"
+     },
+     {
+      "id": "app",
+      "label": "Your app",
+      "sub": "your code",
+      "icon": "app-window",
+      "x": 150,
+      "y": 380,
+      "c": "blue",
+      "cue": "app"
+     },
+     {
+      "id": "tool",
+      "label": "Tool",
+      "sub": "get_weather",
+      "mono": true,
+      "icon": "cloud-sun",
+      "x": 670,
+      "y": 380,
+      "c": "teal",
+      "cue": "tool"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ask",
+   "role": "payoff",
+   "narration": {
+    "en": "You ask for the weather in San Francisco. The model cannot know that. So it sends a request: call get weather, for San Francisco."
+   },
+   "headline": {
+    "en": "Model *asks* for a tool"
+   },
+   "icon": "message-circle-question",
+   "af": {
+    "kicker": "turn 1",
+    "c": "amber",
+    "blocks": [
+     {
+      "kind": "topo",
+      "cue": 0,
+      "nodes": [
+       {
+        "id": "model",
+        "label": "Model",
+        "x": 0.5,
+        "y": 0.12
+       },
+       {
+        "id": "app",
+        "label": "Your app",
+        "x": 0.5,
+        "y": 0.5
+       },
+       {
+        "id": "tool",
+        "label": "get_weather",
+        "x": 0.5,
+        "y": 0.88
+       }
+      ],
+      "edges": [
+       {
+        "a": "app",
+        "b": "model"
+       },
+       {
+        "a": "app",
+        "b": "tool"
+       }
+      ],
+      "pulses": [
+       {
+        "edge": 0,
+        "cue": "request",
+        "dir": "up",
+        "label": "tool_use: get_weather"
+       }
+      ]
+     }
+    ],
+    "act": [
+     {
+      "cue": "request",
+      "until": "San#2",
+      "lane": 0,
+      "label": "tool_use",
+      "c": "amber"
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "violet",
+    "edges": [
+     {
+      "from": "app",
+      "to": "model",
+      "cue": "ask",
+      "c": "blue",
+      "bend": 0.3,
+      "label": "question",
+      "lx": -70,
+      "ly": 10
+     },
+     {
+      "from": "model",
+      "to": "app",
+      "cue": "request",
+      "c": "violet",
+      "bend": 0.3,
+      "label": "1 · tool_use",
+      "label_cue": "call",
+      "lx": 90,
+      "ly": -10
+     }
+    ],
+    "cam": [
+     {
+      "cue": "cannot",
+      "node": "model",
+      "zoom": 1.3
+     },
+     {
+      "cue": "request",
+      "node": "all"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run",
+   "role": "payoff",
+   "narration": {
+    "en": "Your app runs the lookup, and sends the result back. In Anthropic's docs example, fifteen degrees and partly cloudy."
+   },
+   "headline": {
+    "en": "App *runs it*"
+   },
+   "icon": "play",
+   "af": {
+    "kicker": "turn 2",
+    "c": "green",
+    "blocks": [
+     {
+      "kind": "topo",
+      "cue": 0,
+      "nodes": [
+       {
+        "id": "model",
+        "label": "Model",
+        "x": 0.5,
+        "y": 0.12
+       },
+       {
+        "id": "app",
+        "label": "Your app",
+        "x": 0.5,
+        "y": 0.5
+       },
+       {
+        "id": "tool",
+        "label": "get_weather",
+        "x": 0.5,
+        "y": 0.88
+       }
+      ],
+      "edges": [
+       {
+        "a": "app",
+        "b": "model"
+       },
+       {
+        "a": "app",
+        "b": "tool"
+       }
+      ],
+      "pulses": [
+       {
+        "edge": 1,
+        "cue": "runs",
+        "dir": "down",
+        "label": "get_weather(...)"
+       },
+       {
+        "edge": 0,
+        "cue": "back",
+        "dir": "down",
+        "label": "tool_result"
+       }
+      ]
+     }
+    ],
+    "act": [
+     {
+      "cue": "runs",
+      "until": "cloudy",
+      "lane": 1,
+      "label": "tool_result",
+      "c": "green"
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "teal",
+    "source": "Example values: Anthropic tool-use docs",
+    "edges": [
+     {
+      "from": "app",
+      "to": "tool",
+      "cue": "runs",
+      "c": "teal",
+      "bend": -0.25,
+      "label": "2 · run",
+      "ly": -10
+     },
+     {
+      "from": "tool",
+      "to": "app",
+      "cue": "result",
+      "c": "teal",
+      "bend": 0.08,
+      "label": "15°C",
+      "label_cue": "fifteen",
+      "ly": 40
+     },
+     {
+      "from": "app",
+      "to": "model",
+      "cue": "back",
+      "c": "blue",
+      "bend": 0.3,
+      "label": "3 · tool_result",
+      "lx": -80,
+      "ly": 20
+     }
+    ],
+    "cam": [
+     {
+      "cue": "lookup",
+      "node": "tool",
+      "zoom": 1.3
+     },
+     {
+      "cue": "back",
+      "node": "all"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "narration": {
+    "en": "The model reads it, then decides. Need another tool? Ask again. Otherwise, answer."
+   },
+   "headline": {
+    "en": "Read. *Decide.* Repeat."
+   },
+   "icon": "repeat",
+   "af": {
+    "kicker": "the loop",
+    "c": "violet",
+    "blocks": [
+     {
+      "kind": "topo",
+      "cue": 0,
+      "nodes": [
+       {
+        "id": "model",
+        "label": "Model",
+        "x": 0.5,
+        "y": 0.12
+       },
+       {
+        "id": "app",
+        "label": "Your app",
+        "x": 0.5,
+        "y": 0.5
+       },
+       {
+        "id": "tool",
+        "label": "get_weather",
+        "x": 0.5,
+        "y": 0.88
+       }
+      ],
+      "edges": [
+       {
+        "a": "app",
+        "b": "model"
+       },
+       {
+        "a": "app",
+        "b": "tool"
+       }
+      ],
+      "hot": [
+       {
+        "edge": 0,
+        "cue": "decides"
+       }
+      ],
+      "pulses": [
+       {
+        "edge": 0,
+        "cue": "Ask",
+        "dir": "up",
+        "label": "tool_use again?"
+       },
+       {
+        "edge": 0,
+        "cue": "answer",
+        "dir": "down",
+        "label": "final answer"
+       }
+      ],
+      "badges": [
+       {
+        "node": "model",
+        "cue": "decides",
+        "text": "tool or answer?"
+       }
+      ]
+     }
+    ],
+    "meter": [
+     {
+      "cue": "reads",
+      "agents": 1,
+      "tokens": 0,
+      "cost": 0.0
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "answer",
+      "label": "Answer",
+      "icon": "circle-check",
+      "x": 690,
+      "y": 110,
+      "cue": "answer",
+      "c": "green",
+      "w": 240
+     }
+    ],
+    "edges": [
+     {
+      "from": "model",
+      "to": "answer",
+      "cue": "answer",
+      "c": "green",
+      "bend": 0
+     }
+    ],
+    "cam": [
+     {
+      "cue": "reads",
+      "node": "model",
+      "zoom": 1.35
+     },
+     {
+      "cue": "Need",
+      "node": "all"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stop",
+   "role": "payoff",
+   "narration": {
+    "en": "That is the stop. When the model stops asking for tools, the loop ends. Anthropic notes it is common to cap the rounds too."
+   },
+   "headline": {
+    "en": "Where it *stops*"
+   },
+   "icon": "octagon",
+   "af": {
+    "kicker": "the stop",
+    "c": "red",
+    "blocks": [
+     {
+      "kind": "topo",
+      "cue": 0,
+      "nodes": [
+       {
+        "id": "model",
+        "label": "Model",
+        "x": 0.5,
+        "y": 0.12
+       },
+       {
+        "id": "app",
+        "label": "Your app",
+        "x": 0.5,
+        "y": 0.5
+       },
+       {
+        "id": "tool",
+        "label": "get_weather",
+        "x": 0.5,
+        "y": 0.88
+       }
+      ],
+      "edges": [
+       {
+        "a": "app",
+        "b": "model"
+       },
+       {
+        "a": "app",
+        "b": "tool"
+       }
+      ],
+      "badges": [
+       {
+        "node": "model",
+        "cue": "answer",
+        "text": "final answer"
+       }
+      ],
+      "pulses": [
+       {
+        "edge": 0,
+        "cue": "answer",
+        "dir": "down",
+        "label": "end_turn"
+       }
+      ]
+     }
+    ],
+    "act": [
+     {
+      "cue": "answer",
+      "until": "loop",
+      "lane": 2,
+      "label": "end_turn",
+      "c": "red"
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "green",
+    "source": "Source: Anthropic, Building effective agents",
+    "cam": [
+     {
+      "cue": "ends",
+      "node": "answer",
+      "zoom": 1.35
+     },
+     {
+      "cue": "cap",
+      "node": "model",
+      "zoom": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "workflow",
+   "role": "payoff",
+   "narration": {
+    "en": "If you fixed every step in advance, that is a workflow. When the model chooses its own steps, that is an agent."
+   },
+   "headline": {
+    "en": "Workflow vs *agent*"
+   },
+   "icon": "split",
+   "af": {
+    "kicker": "two things",
+    "c": "sky",
+    "blocks": [
+     {
+      "kind": "split",
+      "cue": 0,
+      "left": {
+       "title": "Workflow",
+       "note": "steps fixed in code"
+      },
+      "right": {
+       "title": "Agent",
+       "note": "model picks the steps"
+      }
+     }
+    ]
+   },
+   "lore": {
+    "kind": "split",
+    "c": "amber",
+    "split": {
+     "left": {
+      "title": "Workflow",
+      "icon": "list-ordered",
+      "c": "amber",
+      "cue": "workflow",
+      "points": [
+       {
+        "text": "Steps fixed in advance",
+        "cue": "fixed"
+       }
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "icon": "repeat",
+      "c": "green",
+      "cue": "chooses",
+      "points": [
+       {
+        "text": "Model picks its own steps",
+        "cue": "own"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "role": "cta",
+   "narration": {
+    "en": "An agent is a model in a loop, with tools. Next: tools, and how an agent acts."
+   },
+   "headline": {
+    "en": "Model + loop + *tools*"
+   },
+   "icon": "repeat",
+   "af": {
+    "kicker": "remember",
+    "c": "lead",
+    "blocks": [
+     {
+      "kind": "chips",
+      "cue": 0,
+      "items": [
+       "model",
+       "loop",
+       "tools"
+      ]
+     }
+    ]
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "amber",
+    "recap": 0.2
+   }
+  }
+ ]
+}

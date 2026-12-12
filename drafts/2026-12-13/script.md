@@ -1,58 +1,41 @@
-# Script v2: An AI agent is a loop
+# Script 2026-12-15: Paper in 60 seconds #1 (Escrow preprint)
+Style: number-ticker. Level: builder. Region: global. Hook pattern: number (before/after).
 
-Date 2026-12-13 | Series: Agentic AI from zero #1 | Level: beginner | Region: global | Voice: owner's cloned voice (label AI-generated)
-Hook pattern: claim | Style hint: `agent-floor` | Approach: diagram-led loop with live pulses and run timeline
-Length: 159 words, about 55 s at 2.9 words/s (target 45-75 s)
+## Hook candidates
+1. (number, fit 9) 581 attacks worked. Then one check let none through unapproved.
+2. (question, fit 7) Can an agent be judged on what it never read?
+3. (story, fit 7) Hidden text in a PDF told an agent to email an attacker.
+4. (contrarian, fit 8) Do not ask if the call looks safe. Ask what you actually requested.
+5. (number, fit 7) Zero attacker targets released unapproved: the check behind it.
 
-## Hook candidates (top one is used)
-- (claim, fit 90) A chatbot becomes an agent when you give it tools and a loop.
-- (number-pattern, fit 78) Three players, one loop: that is an AI agent.
-- (contrarian-fact, fit 84) An agent does not run your tools. You do.
-- (question, fit 80) Where does an AI agent actually stop?
-- (challenge, fit 76) Chatbot or agent? One loop decides.
+Chosen: 1 (reworded after fact-check: 'unapproved', not 'zero'). Honest because Table 3 (Qwen3.5-27B, AgentDojo) shows 581 compromises with no defense and 0 unapproved (auto) with Escrow. Not the planned '0 attacker targets got through' (the paper also counts 2 total compromises that a simulated user approved).
 
-## Narration (source markers are for review only, not spoken)
+## Narration
+**hook** [S1]: Five hundred eighty-one injected attacks worked. Then one check let none through unapproved.
 
-**hook** (hook) [S4]  
-A chatbot becomes an agent when you give it tools and a loop. Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.  
-_on screen:_ Anthropic: an agent in *one sentence*; caption "Source: Anthropic, Building effective agents"
+**problem** [S1]: Prompt injection is hidden text in a file that tricks an agent into acting for the attacker.
 
-**actors** (problem) [S1]  
-Three players. The model. Your app. And a tool, like a weather lookup.  
-_on screen:_ Three *players*
+**example** [S1]: Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.
 
-**ask** (payoff) [S2]  
-You ask for the weather in San Francisco. The model cannot know that. So it sends a request: call get weather, for San Francisco.  
-_on screen:_ Model *asks* for a tool
+**idea** [S1]: A new preprint, Escrow, does not ask if the call looks safe. It asks the model again, using only the state from before it read the report.
 
-**run** (payoff) [S2]  
-Your app runs the lookup, and sends the result back. In Anthropic's docs example, fifteen degrees and partly cloudy.  
-_on screen:_ App *runs it*
+**check** [S1]: On that clean state, your request means an email to Emma. So Emma's call is released. The call to Mark goes to you.
 
-**loop** (payoff) [S1]  
-The model reads it, then decides. Need another tool? Ask again. Otherwise, answer.  
-_on screen:_ Read. *Decide.* Repeat.
+**result** [S1]: The authors tested Qwen three point five, twenty-seven B, on the AgentDojo benchmark. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval.
 
-**stop** (payoff) [S1 S4]  
-That is the stop. When the model stops asking for tools, the loop ends. Anthropic notes it is common to cap the rounds too.  
-_on screen:_ Where it *stops*
+**bonus** [S1]: On AgentDojo, across two models, it also auto-released sixty-six to eighty-two percent of calls to targets you named, and asked fifteen to nineteen percent less often than approving every call.
 
-**workflow** (payoff) [S4]  
-If you fixed every step in advance, that is a workflow. When the model chooses its own steps, that is an agent.  
-_on screen:_ Workflow vs *agent*
+**caveat** [S1]: Caveats. It is a preprint, not peer reviewed, tested with simulated users on two open models. On Qwen, two still got through when a simulated user approved a message body.
 
-**cta** (cta) [S1 S4]  
-An agent is a model in a loop, with tools. Next: tools, and how an agent acts.  
-_on screen:_ Model + loop + *tools*
+**cta** [S1]: Takeaway: judge a tool call against what you asked, not what the agent just read. Next, why a safe chatbot can fail as an agent.
 
-## Takeaway
-An agent is a model in a loop, with tools. CTA: points to episode 2 (tools), no bait.
+Word count: 213. Estimated length: 73 s at 2.9 words/s.
 
-## Notes for fact-check / Visual Designer
-- Diagram-led: one loop diagram (Model / Your app / get_weather) is the whole video; pulses show tool_use going out and tool_result coming back; the run bar and timeline count the turns; the `stop` scene lights `end_turn`.
-- The `af` blocks are a first sketch (topo, stat, split, chips). The Visual Designer should replace them with the final topology, coordinates and cues; scene ids are stable.
-- "Fifteen degrees and partly cloudy" is the docs' example value (S2), so it is introduced as "In Anthropic's docs example".
-- "Anthropic notes it is common to cap the rounds": S4 says stopping conditions such as a maximum number of iterations are common. "When the model stops asking for tools, the loop ends": S1 loop continues while stop_reason is tool_use and exits on any other stop reason.
-- Only hedge left: "typically just" in the hook, as S4 words it. Hook claim "turns a chatbot into an agent" is the owner's choice; the fact-checker should re-check it against S4.
-- Workflow vs agent follows the definitions in S4.
-- No code is shown in this version (the code walk-through is v1).
+## Fact map
+- 581 / 0 auto / 2 tot (Escrow) / Qwen3.5-27B AgentDojo, no defense vs Escrow: S1 Table 3, Sec 7.2.
+- 66-82% of AgentDojo user-named targets auto-released; prompts cut 15-19%: S1 abstract, Sec 7.3, Fig 6(c).
+- Fig 1 / Sec 2.1 and 4.4 walk-through (Emma released, Mark escalated): S1.
+- Residual compromises: attacker link in a message body to a user-named Slack recipient, approved by the simulated user: S1 Sec 7.2.
+- Preprint, simulated user, two open models (Qwen3.5-27B, Mistral-24B): S1 Sec 7.
+
+Takeaway: judge a tool call against what you asked, not what the agent just read.

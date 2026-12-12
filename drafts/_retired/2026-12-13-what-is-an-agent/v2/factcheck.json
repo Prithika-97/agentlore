@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-13",
+ "version": "v2",
+ "checked_on": "2026-12-12",
+ "round": 6,
+ "result": "pass",
+ "claims": [
+  {
+   "id": 1,
+   "text": "Hook sentence 1 (owner wording): A chatbot becomes an agent when you give it tools and a loop.",
+   "where": "script hook, storyboard narration, hook_candidates[0], title 1, description, caption",
+   "source": "S4",
+   "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+   "location": "S4, Agents section",
+   "verdict": "supported",
+   "fix": "Round 6: S4 says agents are 'typically just LLMs using tools based on environmental feedback in a loop' (re-opened today). Tools and loop both present; 'typically' carried by the next sentence. Owner's no-hedge call stands. Optional: 'typically' is absent from sentence 1 only."
+  },
+  {
+   "id": 2,
+   "text": "Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop. (matches S4; 'environmental' dropped, meaning intact)",
+   "where": "hook narration",
+   "source": "S4",
+   "quote": "typically just LLMs using tools based on environmental feedback in a loop",
+   "location": "S4",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 3,
+   "text": "Headline 'Chatbot -> *agent*: tools in a loop' (storyboard, UTF-8 arrow OK)",
+   "where": "hook headline",
+   "source": "S4",
+   "quote": "same as claim 1",
+   "location": "S4",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 4,
+   "text": "Stop scene, workflow vs agent, CTA, weather example, actors/ask/run/loop (unchanged from round 4)",
+   "where": "script scenes",
+   "source": "S1,S2,S4",
+   "quote": "loop exits on any other stop reason; common to include stopping conditions (such as a maximum number of iterations)",
+   "location": "S1 agentic loop; S4 Agents",
+   "verdict": "supported",
+   "fix": "Script otherwise unchanged; no new claims found."
+  },
+  {
+   "id": 5,
+   "text": "Description/caption: 'Anthropic's engineers define agents as typically just models using tools, based on feedback, in a loop.'",
+   "where": "youtube_description para 2, instagram_caption line 2",
+   "source": "S4",
+   "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+   "location": "S4",
+   "verdict": "supported",
+   "fix": "Applied: 'say agents are' in description and caption (verified in package.json)."
+  },
+  {
+   "id": 6,
+   "text": "'the loop usually ends when the model gives a final answer'; 'Developers often cap the rounds'",
+   "where": "description, caption",
+   "source": "S1,S4",
+   "quote": "exits on any other stop reason (end_turn, max_tokens); common to include stopping conditions",
+   "location": "S1; S4",
+   "verdict": "supported",
+   "fix": "Hedges 'usually'/'often' match the sources."
+  },
+  {
+   "id": 7,
+   "text": "'The 15 degrees in the example is the docs' sample value.'",
+   "where": "description",
+   "source": "S2",
+   "quote": "weather = \"15 degrees Celsius, partly cloudy\"",
+   "location": "S2 example",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 8,
+   "text": "Source list and 'Building effective agents (Anthropic, 2024-12-19)'; 3 URLs",
+   "where": "description, caption",
+   "source": "S1,S2,S4",
+   "quote": "Published Dec 19, 2024",
+   "location": "S4 page",
+   "verdict": "supported",
+   "fix": "All URLs opened today, HTTP 200 (S4 redirects to anthropic.com/research/building-effective-agents; tool-use/ path resolves to overview). Caption's short form platform.claude.com/docs/en/agents-and-tools/tool-use/ also opens."
+  },
+  {
+   "id": 9,
+   "text": "Series lines: Part 1 of Agentic AI from zero; Next: Tools: how an agent acts (2026-12-17); playlist 'Agentic AI from zero (1-10)'",
+   "where": "description, caption, playlist",
+   "source": "state/content_calendar.json, state/series.json",
+   "quote": "2026-12-17 ep 2 'Tools: how an agent acts in the world', prev 2026-12-13; playlist 'Agentic AI from zero (1-10)'",
+   "location": "calendar; series.json l.47",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 10,
+   "text": "'See the code: The agent loop in 15 lines of code (2026-12-16, Build an agent, step by step)'",
+   "where": "description, caption",
+   "source": "state/content_calendar.json",
+   "quote": "'Step 1: the agent loop in about 15 lines of Python'; status planned",
+   "location": "calendar 2026-12-16",
+   "verdict": "supported",
+   "fix": "Calendar 2026-12-16 topic now 'The agent loop in 15 lines of code' (verified), matches package."
+  },
+  {
+   "id": 11,
+   "text": "AI disclosure: 'Voice: AI-generated clone of the creator's own voice.'; youtube_containsSyntheticMedia true; instagram_ai_label true",
+   "where": "description, caption, flags",
+   "source": "CLAUDE.md rule 7",
+   "quote": "Shorts in the cloned voice are labelled AI-generated on both platforms",
+   "location": "CLAUDE.md",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 12,
+   "text": "Cover text 'One agent loop'; hashtags #AIAgents #AgenticAI #LLM #LearnAI",
+   "where": "cover, hashtags",
+   "source": "-",
+   "quote": "n/a",
+   "location": "package.json",
+   "verdict": "supported",
+   "fix": "No factual claim; 'One agent loop' matches the diagram."
+  }
+ ],
+ "news_still_current": true,
+ "package": {
+  "checked": true,
+  "result": "pass",
+  "fixes": [
+   "description+caption: 'define agents as' -> 'say agents are'",
+   "description+caption: 'in 15 lines of code' -> 'in about 15 lines of Python'"
+  ],
+  "fixes_applied": "2026-12-12 orchestrator: 'define' -> 'say'; calendar 16 Dec topic updated to the exact 15-line code (no 'about').",
+  "result_after_fixes": "pass"
+ },
+ "notes": "Round 6 (2026-12-12): owner changed hook to 'A chatbot becomes an agent when you give it tools and a loop.' + attributed S4 sentence; same wording in youtube_description line 1 and instagram_caption line 1. Verified against S4 live text. Headline unchanged; script, storyboard, package identical in drafts and v2. History: round 5 blocked on 'define' and '15 lines' wording, both fixed. Round 5: hook fix verified in script.md, storyboard.json, package.json; script otherwise unchanged. Package: two small wording fixes, all else supported. History: Round 4 (2026-12-12). Reopened S1 and S4 live. Only claim 2 needs a change (hook sentence 1 + headline + hook candidate 1). Earlier history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines' (now 'say'); R3 passed. Package check earlier required 'usually ends when the model gives a final answer' and 'Developers often cap the rounds' in the description/IG caption; re-verify those in the package."
+}

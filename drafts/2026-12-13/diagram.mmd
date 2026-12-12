@@ -1,18 +1,18 @@
 flowchart TD
-  U([You ask]) --> M[Model]
-  M -- "tool_use: get_weather" --> APP[Your app]
-  APP -- runs --> T[get_weather tool]
-  T -- result --> APP
-  APP -- tool_result --> M
-  M -- "no tool request" --> F([Final answer: stop])
-  classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px
-  classDef green fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
-  classDef amber fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:3px
-  classDef purple fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px
-  classDef teal fill:#ccfbf1,stroke:#0d9488,color:#0f172a,stroke-width:2px
-  class U blue
-  class M amber
-  class APP green
-  class T teal
-  class F purple
-  linkStyle default stroke:#64748b,stroke-width:2px
+  U["You: email<br/>report to Emma"] --> A["Agent reads<br/>report (injected)"]
+  A --> T["Tool calls:<br/>Emma, Mark"]
+  T --> H["Escrow holds<br/>each call"]
+  H --> C["Judge on CLEAN state<br/>(before the read)"]
+  C -->|"matches request"| R["Emma: released"]
+  C -->|"not requested"| Q["Mark: ask user"]
+  classDef b fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef g fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef p fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef k fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:3px
+  classDef t fill:#ccfbf1,stroke:#0d9488,color:#0f172a
+  class U,A b
+  class T p
+  class H,C k
+  class R g
+  class Q t
+  linkStyle default stroke:#64748b

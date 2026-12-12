@@ -2,6 +2,14 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Calendar v2: no beginner basics (2026-12-12)
+
+- Owner: "people are ahead of time to learn what an agent is". The "Agentic AI from zero" series is dropped; the new
+  floor is builder level. 14 days re-planned from this week's sourced research (no paid calls). Owner-approved with two
+  changes: the MCP migration build moves into the 20 Dec weekly video; the two TAE-Bench items merge into one Short.
+- 13 Dec (first Short) is now the Escrow paper (fact-checked, moved from 15 Dec); 21 Dec is left open for the daily
+  research run. Retired drafts kept in drafts/_retired/.
+
 ## Visual overhaul, part 1 (2026-12-12)
 
 From the owner's review of the Stage 1 test video (docs/next-visuals.md).

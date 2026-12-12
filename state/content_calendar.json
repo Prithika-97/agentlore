@@ -3,39 +3,42 @@
  "updated": "2026-12-12",
  "dates_note": "First Short goes out after the pipeline is built, so all dates may shift later by the same number of days; slots follow state/posting_slots.json (weekday 18:30, weekend 17:00 IST). prev/next link episodes within the same series.",
  "weekly_dependency": "Three weekly long-form options are open (series.json weekly_options). The owner picks one. Shorts linked W1, W2 or W3 feed that option; if an option is not chosen, those Shorts still stand alone as normal Shorts.",
+ "owner_rules": [
+  "News items (format news-what-it-means, or series 'Agents in the news'): the Fact-Checker re-verifies them on the day they are produced; if the news is stale or no longer true, replace the item with the next best planned topic and tell the owner.",
+  "The first Short ever (Agentic AI from zero #1) is the channel's first impression: strongest hook and visuals; produce 2 versions (different hook and visual approach) for the owner to choose from."
+ ],
+ "approved_by_owner": {
+  "on": "2026-12-12",
+  "what": "calendar v2: no beginner basics (audience already knows what an agent is); builder floor; with 2 changes: MCP migration build moved into the 20 Dec weekly, TAE-Bench merged into one Short"
+ },
  "items": [
   {
    "date": "2026-12-13",
    "slot_ist": "17:00",
    "status": "fact_checked",
-   "series": "Agentic AI from zero",
+   "series": "Paper in 60 seconds",
    "episode": 1,
-   "topic": "What an agent is: the loop",
-   "one_idea": "An agent is a model in a loop: it asks for a tool, your code runs it, the result goes back, repeat until it answers.",
-   "concrete_example": "A weather question: model returns a tool_use block for get_weather, the app runs it, sends a tool_result, the model answers (the official docs example).",
-   "level": "beginner",
-   "format": "explainer",
-   "hook_pattern": "question",
-   "hook": "Is a chatbot an agent? Not until it can do this one loop.",
-   "style_hint": "lore-map",
-   "different_angle": "Original loop diagram plus 'where the stop happens'; the numbered path starts here (gap: ordered learning path, agent loop with diagram).",
+   "topic": "Escrow: judge a tool call against the clean state (preprint 2026-12-09)",
+   "one_idea": "Do not ask if a tool call looks safe after the agent read poisoned data; ask what it would have called with only trusted input, and compare.",
+   "concrete_example": "Fig 1: 'email report to Emma', injected PDF adds Mark; clean-state check releases Emma, escalates Mark. Qwen3.5-27B on AgentDojo (Table 3): 581 attacks worked with no defense, 0 released unapproved with Escrow; 66-82% of calls to user-named targets auto-released; 15-19% fewer approval prompts. Preprint, simulated users, 2 open models.",
+   "level": "builder",
+   "format": "paper-breakdown",
+   "hook_pattern": "number",
+   "hook": "Five hundred eighty-one injected attacks worked. Then one check let none through unapproved.",
+   "style_hint": "number-ticker",
+   "different_angle": "Shows the paper's own figure and numbers with caveats (gap: paper-number explainers).",
    "sources": [
     {
-     "title": "Tool use with Claude (Anthropic docs)",
-     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
-    },
-    {
-     "title": "Building effective agents (Anthropic, 2024-12-19)",
-     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+     "title": "Authorizing Agent Tool Calls on Clean Model State (Escrow), arXiv 2612.15274",
+     "url": "https://www.alphaxiv.org/abs/2612.15274"
     }
    ],
    "prev": null,
-   "next": "2026-12-17",
-   "weekly_link": "foundation",
-   "research_ref": "foundation (official docs, not in trends.json)",
-   "versions_for_owner": 2,
-   "priority": "first impression",
-   "chosen_version": "v2 (owner, 2026-12-12), hook rewritten by owner; v1's code walk-through moved to 2026-12-16"
+   "next": "2026-12-20",
+   "weekly_link": "W2 Who guards the agent (third long-form)",
+   "research_ref": "state/research/2026-12-12/trends.json#1",
+   "status_reuse": "reuse",
+   "note": "drafts/2026-12-15 (fact-checked round 2 + package pass); move to 13 Dec, slot 17:00, next link -> 2026-12-17/20"
   },
   {
    "date": "2026-12-14",
@@ -44,14 +47,14 @@
    "series": "Agents in the news: what it means for you",
    "episode": 1,
    "topic": "Claude Duet leaves preview: what still needs your yes (announced 2026-12-10)",
-   "one_idea": "A background agent needs an approval design: standing rules, a separate check for important actions, mandatory approval for payments and deletions.",
-   "concrete_example": "Walk through the SiliconANGLE summary: fewer approvals asked, standing rules, payments and deletions still need approval. No connector count until Anthropic's own post is opened.",
-   "level": "beginner",
+   "one_idea": "A background agent needs an approval design with three layers: standing rules, a separate check for important actions, mandatory approval for payments and deletions.",
+   "concrete_example": "SiliconANGLE summary: approvals asked about a third less often, standing rules (e.g. post in a Slack channel), payments/deletions still need approval. No connector count until Anthropic's own post is opened.",
+   "level": "builder",
    "format": "news-what-it-means",
    "hook_pattern": "story",
    "hook": "Last week a new agent started working while its owner was away.",
    "style_hint": "edtech",
-   "different_angle": "Checked against what is reported, dated, and tied to the approval gate the channel itself uses (hype check angle).",
+   "different_angle": "Checked against what is reported, dated, tied to the approval gate the channel uses.",
    "sources": [
     {
      "title": "SiliconANGLE: Claude Duet leaves research preview",
@@ -59,36 +62,44 @@
     }
    ],
    "prev": null,
-   "next": null,
-   "weekly_link": "W2 Who guards the agent",
+   "next": "2026-12-25",
+   "weekly_link": "W2 Who guards the agent (third long-form)",
    "research_ref": "state/research/2026-12-12/trends.json#6",
+   "status_reuse": "reuse",
+   "note": "drafts/2026-12-14 (fact-checked); keep date; MUST be re-verified on 14 Dec; relabel level builder (script text is plain-language; light edit only)",
    "reverify_on_production_day": true
   },
   {
    "date": "2026-12-15",
    "slot_ist": "18:30",
-   "status": "fact_checked",
-   "series": "Paper in 60 seconds",
+   "status": "planned",
+   "series": "MCP and protocols",
    "episode": 1,
-   "topic": "Escrow: judge a tool call against the clean state (preprint 2026-12-09)",
-   "one_idea": "Do not ask if the call looks safe after the agent read poisoned data; ask what it would have called with only trusted input and compare.",
-   "concrete_example": "Fig 1: 'email report to Emma', injected PDF adds Mark; clean check releases emma, escalates mark. Reported: 0 attacker-supplied targets auto-released; 66% to 82% of AgentDojo calls with user-named targets auto-released; approval prompts cut 15% to 19%. Single preprint, not a complete defense.",
+   "topic": "MCP deleted its handshake: what a stateless request carries",
+   "one_idea": "MCP 2026-07-28 has no connection-level session and no initialize handshake: every request carries its own protocol version and client capabilities, so any server instance can answer.",
+   "concrete_example": "Show a 2025-style initialize call next to a 2026-07-28 request with _meta protocolVersion/clientCapabilities, and the new server/discover call.",
    "level": "builder",
-   "format": "paper-breakdown",
-   "hook_pattern": "number",
-   "hook": "0 attacker targets got through. Here is the check behind that number.",
-   "style_hint": "number-ticker",
-   "different_angle": "Shows the paper's own figure and numbers with caveats, not just the headline (gap: paper-number explainers).",
+   "format": "explainer",
+   "hook_pattern": "contrarian",
+   "hook": "Your MCP server no longer remembers you. That is the point.",
+   "style_hint": "protocol-map",
+   "different_angle": "Side-by-side JSON of old versus new request, framed around load balancers and serverless (who is affected).",
    "sources": [
     {
-     "title": "Authorizing Agent Tool Calls on Clean Model State (Escrow), arXiv 2612.15274",
-     "url": "https://www.alphaxiv.org/abs/2612.15274"
+     "title": "MCP spec 2026-07-28 changelog",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    },
+    {
+     "title": "MCP blog: 2026-07-28 specification release",
+     "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
     }
    ],
    "prev": null,
-   "next": "2026-12-19",
-   "weekly_link": "W2 Who guards the agent",
-   "research_ref": "state/research/2026-12-12/trends.json#1"
+   "next": "2026-12-18",
+   "weekly_link": "W1 MCP goes stateless (Sun 2026-12-20)",
+   "research_ref": "state/research/2026-12-12/trends.json#2",
+   "status_reuse": "new",
+   "note": "Spec is July: frame as build/migration, not breaking news; check client support on the day (Anthropic's rollout post said 'soon' on 2026-07-28)"
   },
   {
    "date": "2026-12-16",
@@ -96,161 +107,75 @@
    "status": "planned",
    "series": "Build an agent, step by step",
    "episode": 1,
-   "topic": "The agent loop in 15 lines of code",
-   "one_idea": "One while-loop around one model call and one tool function is a working agent.",
-   "concrete_example": "The report agent (the project for every step): one tool read_note, loop until no tool_use, print the answer; code from the official tool-use round trip; code linked in description.",
+   "topic": "Your agent loop reads only the first tool_use block: the bug hiding in 15 lines",
+   "one_idea": "One model reply can hold several tool_use blocks; a loop that handles only the first drops the rest, which is why the official tutorial loop sets disable_parallel_tool_use: True.",
+   "concrete_example": "The 15-line loop on screen with the tutorial's tool_choice {disable_parallel_tool_use: True}; show a reply with two tool_use blocks and the tool_result blocks (matched by tool_use_id) that must answer both. Runnable code linked.",
    "level": "builder",
    "format": "mini-build",
    "hook_pattern": "demo-first",
-   "hook": "Watch this 15-line loop answer a question it could not know.",
+   "hook": "Watch a loop silently drop a tool call.",
    "style_hint": "dev-screen",
-   "different_angle": "Runnable code on screen and in the description, checked against official docs (gap: agent loop with runnable code).",
+   "different_angle": "Reframed from 'loop in 15 lines' (too basic for this audience) to the one bug: parallel tool calls; keeps the already-opened sources.",
    "sources": [
     {
-     "title": "Tool use with Claude (Anthropic docs)",
-     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     "title": "How tool use works (Anthropic docs)",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
     },
     {
-     "title": "Building effective agents (Anthropic, 2024-12-19)",
-     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+     "title": "Tutorial: Build a tool-using agent (Anthropic docs)",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent"
     }
    ],
    "prev": null,
-   "next": "2026-12-22",
-   "weekly_link": "foundation",
-   "research_ref": "foundation (official docs, not in trends.json)"
+   "next": null,
+   "weekly_link": "foundation (the agent W3 builds on)",
+   "research_ref": "not in trends.json (official docs, S1/S3 opened 2026-12-12)",
+   "status_reuse": "reframe",
+   "note": "drafts/2026-12-16 reuses code + dev-screen storyboard; script must be rewritten; fact-checker must open the parallel-tool-use section (not yet checked: claim that parallel blocks must ALL be answered in one next user turn)"
   },
   {
    "date": "2026-12-17",
    "slot_ist": "18:30",
    "status": "planned",
-   "series": "Agentic AI from zero",
-   "episode": 2,
-   "topic": "Tools: how an agent acts in the world",
-   "one_idea": "A tool is a described function; the model only asks for it, your code decides whether to run it.",
-   "concrete_example": "The get_weather schema (name, description, input_schema): the description is how the model decides when to call it.",
-   "level": "beginner",
-   "format": "explainer",
-   "hook_pattern": "contrarian",
-   "hook": "The model never runs your tool. Your code does.",
-   "style_hint": "flat-icons",
-   "different_angle": "Original diagram of the request/run/result hand-off; builds on episode 1 and the step-1 code.",
+   "series": "Agents in production",
+   "episode": 1,
+   "topic": "Safe in chat, unsafe as an agent: the same attack through different surfaces (preprint 2026-12-02)",
+   "one_idea": "A model that refuses in chat can comply when the same instruction arrives through a tool result, memory or planner; chat red-team results do not transfer to your agent's surfaces.",
+   "concrete_example": "MSA Table 2: GPT-5.6 Sol 0% on JailbreakBench via user message but up to 20% via surface combos; Gemini 3.7 Flash 0% in chat set but 80% on ASB and 70% on DTap in the agentic setup. Authors' own numbers, lower-bound ASR; no vendor ranking, no attack prompts.",
+   "level": "builder",
+   "format": "myth-vs-fact",
+   "hook_pattern": "myth",
+   "hook": "Your model refuses this in chat. Put it in a tool result and watch.",
+   "style_hint": "split-screen",
+   "different_angle": "Table 2 numbers with caveats, not a vendor ranking (gap: paper-number explainers).",
    "sources": [
     {
-     "title": "Tool use with Claude (Anthropic docs)",
-     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface, arXiv 2612.04309",
+     "url": "https://www.alphaxiv.org/abs/2612.04309"
     }
    ],
-   "prev": "2026-12-13",
-   "next": "2026-12-18",
-   "weekly_link": "foundation",
-   "research_ref": "foundation (official docs, not in trends.json)"
+   "prev": null,
+   "next": "2026-12-21",
+   "weekly_link": "W2 Who guards the agent (third long-form)",
+   "research_ref": "state/research/2026-12-12/trends.json#4",
+   "status_reuse": "new",
+   "note": "Open Table 2 again at draft; model names are the authors' labels"
   },
   {
    "date": "2026-12-18",
    "slot_ist": "18:30",
    "status": "planned",
-   "series": "Agentic AI from zero",
-   "episode": 3,
-   "topic": "Memory: the myth that an agent remembers you",
-   "one_idea": "A model has no memory by itself; what looks like memory is text your code puts back in, or notes it stores in files you control.",
-   "concrete_example": "Contrast one conversation's context with a notes file the agent reads next session; Anthropic's memory tool stores information across conversations in files you control.",
-   "level": "beginner",
-   "format": "myth-vs-fact",
-   "hook_pattern": "myth",
-   "hook": "Your agent does not remember yesterday. Unless you gave it a notebook.",
-   "style_hint": "split-screen",
-   "different_angle": "Myth versus fact with a visible notes file; grounded only in the two official pages (no memory claims beyond them).",
-   "sources": [
-    {
-     "title": "Tool use with Claude (Anthropic docs)",
-     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
-    },
-    {
-     "title": "Building effective agents (Anthropic, 2024-12-19)",
-     "url": "https://www.anthropic.com/engineering/building-effective-agents"
-    }
-   ],
-   "prev": "2026-12-17",
-   "next": null,
-   "weekly_link": "foundation",
-   "research_ref": "foundation (official docs, not in trends.json)"
-  },
-  {
-   "date": "2026-12-19",
-   "slot_ist": "17:00",
-   "status": "planned",
-   "series": "Paper in 60 seconds",
-   "episode": 2,
-   "topic": "Safe in chat is not safe as an agent (preprint 2026-12-02)",
-   "one_idea": "Where a malicious instruction appears (tool output, memory, planner, system prompt) changes whether it works.",
-   "concrete_example": "Table 2: GPT-5.6 Sol 0% on JailbreakBench via user message but up to 20% via surface combinations; Gemini 3.7 Flash 0% in chat set but 80% on ASB and 70% on DTap in the agentic setup. Conceptual only, no attack prompt; no vendor ranking.",
-   "level": "beginner",
-   "format": "paper-breakdown",
-   "hook_pattern": "question",
-   "hook": "Same words, different door: why does a safe chatbot fail as an agent?",
-   "style_hint": "notebook-doodle",
-   "different_angle": "Author's own table with its limits (lower-bound ASR, different benchmarks); no attack text shown.",
-   "sources": [
-    {
-     "title": "Multi Surface Attack, arXiv 2612.04309",
-     "url": "https://www.alphaxiv.org/abs/2612.04309"
-    }
-   ],
-   "prev": "2026-12-15",
-   "next": "2026-12-23",
-   "weekly_link": "W2 Who guards the agent",
-   "research_ref": "state/research/2026-12-12/trends.json#4"
-  },
-  {
-   "date": "2026-12-20",
-   "slot_ist": "17:00",
-   "status": "planned",
    "series": "MCP and protocols",
-   "episode": 1,
-   "topic": "MCP vs A2A: tools versus teammates",
-   "one_idea": "MCP connects an agent to tools and data; A2A connects an agent to other agents; they do different jobs.",
-   "concrete_example": "Two-box diagram built from the A2A home page and the MCP blog; A2A v1.0.1 released 2026-05-28. Agent Card and Task concepts are not explained until read.",
-   "level": "beginner",
+   "episode": 2,
+   "topic": "How a stateless MCP server asks you a question: input_required",
+   "one_idea": "A stateless server cannot push a mid-call request; it returns resultType input_required with inputRequests, and the client retries the same request with inputResponses attached.",
+   "concrete_example": "Diagram plus short JSON exchange: input_required reply, then retry with inputResponses (changelog, SEP-2322). Shows how elicitation / human-in-the-loop prompts survive without a held-open stream.",
+   "level": "advanced",
    "format": "explainer",
-   "hook_pattern": "contrarian",
-   "hook": "Is A2A a rival to MCP? No, and here is the picture.",
-   "style_hint": "protocol-map",
-   "different_angle": "Plain-English protocol map before any spec detail (gap: MCP for beginners).",
-   "sources": [
-    {
-     "title": "A2A Protocol home page",
-     "url": "https://a2a-protocol.org/latest/"
-    },
-    {
-     "title": "GitHub release: A2A v1.0.1",
-     "url": "https://github.com/a2aproject/A2A/releases/tag/v1.0.1"
-    },
-    {
-     "title": "MCP blog: 2026-07-28 specification release",
-     "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
-    }
-   ],
-   "prev": null,
-   "next": "2026-12-21",
-   "weekly_link": "W1 MCP goes stateless",
-   "research_ref": "state/research/2026-12-12/trends.json#11"
-  },
-  {
-   "date": "2026-12-21",
-   "slot_ist": "18:30",
-   "status": "planned",
-   "series": "MCP and protocols",
-   "episode": 2,
-   "topic": "MCP quietly deleted its handshake (spec 2026-07-28)",
-   "one_idea": "No connection-level session or initialize handshake; each request carries its own version and capabilities.",
-   "concrete_example": "2025-style initialize call beside a 2026-07-28 request with _meta protocolVersion/clientCapabilities and server/discover. Check current client support before saying any client supports it.",
-   "level": "builder",
-   "format": "news-what-it-means",
-   "hook_pattern": "story",
-   "hook": "MCP deleted the step every connection used to start with.",
-   "style_hint": "timeline-roadmap",
-   "different_angle": "Dated 'what changed' read straight from the changelog, not hype; flagged as a July release (hype check angle).",
+   "hook_pattern": "question",
+   "hook": "How does a stateless server ask you a question? It hands the question back.",
+   "style_hint": "isometric",
+   "different_angle": "One request/response pair per scene, shown as hand-back, not a stream.",
    "sources": [
     {
      "title": "MCP spec 2026-07-28 changelog",
@@ -259,93 +184,102 @@
     {
      "title": "MCP blog: 2026-07-28 specification release",
      "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
-    },
-    {
-     "title": "Anthropic: Bringing MCP 2026-07-28 to Claude",
-     "url": "https://claude.com/blog/bringing-mcp-2026-07-28-to-claude"
     }
    ],
-   "prev": "2026-12-20",
-   "next": "2026-12-26",
-   "weekly_link": "W1 MCP goes stateless",
-   "research_ref": "state/research/2026-12-12/trends.json#2",
-   "reverify_on_production_day": true
+   "prev": "2026-12-15",
+   "next": "2026-12-19",
+   "weekly_link": "W1 MCP goes stateless (Sun 2026-12-20)",
+   "research_ref": "state/research/2026-12-12/trends.json#10",
+   "status_reuse": "new",
+   "note": "Keep wording to what the changelog states; run after 12-15"
+  },
+  {
+   "date": "2026-12-19",
+   "slot_ist": "18:30",
+   "status": "planned",
+   "series": "Agents in production",
+   "episode": 2,
+   "topic": "Tool output is just text: how a delimiter in data forges a user turn",
+   "one_idea": "Chat templates flatten system, user and tool text into one string, so a special token inside tool output can read as a new user turn; the fix is typed ports instead of concatenation.",
+   "concrete_example": "Escrow Fig 3: '<|im_start|> user ...' inside DATA becomes inert text on a typed port. The paper's source audit: 12 of 14 frameworks concatenate tool outputs as raw text. No framework named beyond the paper.",
+   "level": "advanced",
+   "format": "myth-vs-fact",
+   "hook_pattern": "myth",
+   "hook": "The agent cannot tell your message from a webpage that looks like your message.",
+   "style_hint": "lore-map",
+   "different_angle": "Shows the flattened string, not a diagram of 'trust'. Run 8 days after the Escrow Short, different format.",
+   "sources": [
+    {
+     "title": "Authorizing Agent Tool Calls on Clean Model State (Escrow), arXiv 2612.15274",
+     "url": "https://www.alphaxiv.org/abs/2612.15274"
+    }
+   ],
+   "prev": "2026-12-17",
+   "next": "2026-12-24",
+   "weekly_link": "W3 Earth-observation agent (untrusted-data segment)",
+   "research_ref": "state/research/2026-12-12/trends.json#5",
+   "status_reuse": "new",
+   "note": "Do not call frameworks 'vulnerable' beyond the audit statement and versions | Moved from 21 Dec (owner-approved change 2026-12-12); reframed as myth-vs-fact (myth: tool output is just data)."
+  },
+  {
+   "date": "2026-12-20",
+   "slot_ist": "17:00",
+   "status": "planned",
+   "series": "Paper in 60 seconds",
+   "episode": 2,
+   "topic": "TAE-Bench: same answer, 15 tool calls vs 3, and the smaller model makes more calls",
+   "one_idea": "Task success hides wasted work: TAE-Bench scores the share of tool calls that brought new evidence (effective interaction rate). Plus Table 2: a smaller sibling model needs more calls.",
+   "concrete_example": "Figure 1: GPT-6.1 Sol 2 of 3 calls effective (67%) versus DeepSeek-V4.1-Flash 2 of 15 (13%) on the same solved task. Code and data public; fixed harness (opencode), human-built evidence graphs.",
+   "level": "builder",
+   "format": "paper-breakdown",
+   "hook_pattern": "number",
+   "hook": "Two agents got the right answer. One needed five times the calls.",
+   "style_hint": "bar-pie-chart",
+   "different_angle": "Paper's own figure and the caveats (fixed harness, operational judgments).",
+   "sources": [
+    {
+     "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark (TAE-Bench), arXiv 2611.38972",
+     "url": "https://www.alphaxiv.org/abs/2611.38972"
+    },
+    {
+     "title": "SeerRay-Lab/TAE-Bench (code, Apache-2.0)",
+     "url": "https://github.com/SeerRay-Lab/TAE-Bench"
+    }
+   ],
+   "prev": "2026-12-13",
+   "next": "2026-12-23",
+   "weekly_link": "W3 Earth-observation agent (Sun 2026-12-27)",
+   "research_ref": "state/research/2026-12-12/trends.json#3",
+   "status_reuse": "new",
+   "note": "Do not rank vendors | Merged with the 24 Dec TAE-Bench Table 2 item (owner-approved change 2026-12-12)."
+  },
+  {
+   "date": "2026-12-21",
+   "slot_ist": "18:30",
+   "status": "open",
+   "series": null,
+   "topic": "OPEN: fill via /research-daily (fresh, builder/advanced, sourced)",
+   "level": "builder",
+   "format": "news-what-it-means",
+   "hook_pattern": "claim",
+   "style_hint": "edtech",
+   "note": "Left open on purpose (owner-approved change 2026-12-12): no unused sourced candidate that is not MCP-heavy or a repeat source. Format must differ from 20 Dec (paper) and 22 Dec (mini-build)."
   },
   {
    "date": "2026-12-22",
    "slot_ist": "18:30",
    "status": "planned",
-   "series": "Build an agent, step by step",
-   "episode": 2,
-   "topic": "Step 2: add a second tool and a step limit",
-   "one_idea": "An agent needs a step cap so a wrong loop cannot run forever; a second tool shows how the model picks.",
-   "concrete_example": "Report agent gets send_report (stubbed, prints instead of emailing) and max_steps=5; show a run that hits the cap. Building effective agents recommends stopping conditions such as an iteration cap.",
-   "level": "builder",
-   "format": "mini-build",
-   "hook_pattern": "demo-first",
-   "hook": "This agent just looped forever. One line stops it.",
-   "style_hint": "typewriter-terminal",
-   "different_angle": "Code-first and runnable; same project as step 1.",
-   "sources": [
-    {
-     "title": "Tool use with Claude (Anthropic docs)",
-     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
-    },
-    {
-     "title": "Building effective agents (Anthropic, 2024-12-19)",
-     "url": "https://www.anthropic.com/engineering/building-effective-agents"
-    }
-   ],
-   "prev": "2026-12-16",
-   "next": null,
-   "weekly_link": "foundation (feeds W2/W3: send_report is what Escrow guards)",
-   "research_ref": "foundation (official docs, not in trends.json)"
-  },
-  {
-   "date": "2026-12-23",
-   "slot_ist": "18:30",
-   "status": "planned",
-   "series": "Paper in 60 seconds",
-   "episode": 3,
-   "topic": "TAE-Bench: same answer, 15 tool calls versus 3 (paper 2026-11-28)",
-   "one_idea": "Task success hides wasted work; the benchmark scores the share of tool calls that brought new evidence.",
-   "concrete_example": "Fig 1: 2 of 3 calls effective (67%) versus 2 of 15 (13%) on the same solved task. Authors' fixed harness and human-built evidence graphs; model names are the authors' labels; no vendor ranking.",
-   "level": "builder",
-   "format": "paper-breakdown",
-   "hook_pattern": "number",
-   "hook": "Two agents, one answer, 3 calls versus 15.",
-   "style_hint": "bar-pie-chart",
-   "different_angle": "Exact figure with the authors' caveats (gap: paper-number explainers, evals for beginners).",
-   "sources": [
-    {
-     "title": "Beyond Task Success: TAE-Bench, arXiv 2611.38972",
-     "url": "https://www.alphaxiv.org/abs/2611.38972"
-    },
-    {
-     "title": "SeerRay-Lab/TAE-Bench (code)",
-     "url": "https://github.com/SeerRay-Lab/TAE-Bench"
-    }
-   ],
-   "prev": "2026-12-19",
-   "next": "2026-12-25",
-   "weekly_link": "W3 Earth-observation agent",
-   "research_ref": "state/research/2026-12-12/trends.json#3"
-  },
-  {
-   "date": "2026-12-24",
-   "slot_ist": "18:30",
-   "status": "planned",
    "series": "AI for Earth",
    "episode": 1,
-   "topic": "Wildfire data for an agent: NASA FIRMS in one tool",
-   "one_idea": "A free API returns satellite fire detections for a box and 1 to 5 days; wrapped as one tool, an agent can answer 'where did fires burn near X'.",
-   "concrete_example": "Area API call (verify source name such as VIIRS_NOAA20_NRT and the 5,000 transactions per 10 minutes limit in the docs before filming); needs the owner's free MAP_KEY. Detections are thermal anomalies, not confirmed wildfires.",
+   "topic": "Wildfire data for an agent: NASA FIRMS in one tool (and why a detection is not a fire)",
+   "one_idea": "One FIRMS Area API call returns satellite thermal detections for a bounding box and 1-5 days; wrapped as one tool, an agent answers 'where did fires burn near X', and must say these are thermal anomalies.",
+   "concrete_example": "GET /api/area/csv/[MAP_KEY]/VIIRS_NOAA20_NRT/west,south,east,north/1 (verify source name against docs); 5,000 transactions per 10 minutes limit; owner's own MODIS/VIIRS wildfire project as the worked case.",
    "level": "builder",
    "format": "mini-build",
    "hook_pattern": "question",
-   "hook": "Satellites saw these fires hours ago. Can your agent read them?",
+   "hook": "Satellites saw these fires hours ago. Can an agent read them?",
    "style_hint": "map-geo-pins",
-   "different_angle": "Real NASA data as step-by-step tool code, honest about what a detection is.",
+   "different_angle": "Real near-real-time data with the honest limits (thermal anomaly, latency, rate limit) the long-form measures.",
    "sources": [
     {
      "title": "NASA FIRMS Area API documentation",
@@ -353,70 +287,136 @@
     }
    ],
    "prev": null,
+   "next": "2026-12-26",
+   "weekly_link": "W3 Earth-observation agent (Sun 2026-12-27)",
+   "research_ref": "state/research/2026-12-12/trends.json#8",
+   "status_reuse": "new",
+   "note": "Needs the owner's free MAP_KEY; run the call once before filming; verify source names and rate limit on the page"
+  },
+  {
+   "date": "2026-12-23",
+   "slot_ist": "18:30",
+   "status": "planned",
+   "series": "Paper in 60 seconds",
+   "episode": 3,
+   "topic": "An OS kernel for agents: a snapshot cannot un-send an email (preprint 2026-12-09)",
+   "one_idea": "Undo is not enough: a perfect snapshot reverts only effects that stayed local, so irreversible effects (email, payment) must be held until commit under a kernel that treats the agent as untrusted.",
+   "concrete_example": "AaOS Fig 4: a perfect snapshot undoes 6 of 15 executed attacks; 9 survive because the request already left; under AaOS 0 of 25 executed. Costs: AgentDojo utility 19/20 to 11/20, about 1.8x runtime on daily tasks; Claude Code comparison is the authors' configuration (14 of 30).",
+   "level": "advanced",
+   "format": "paper-breakdown",
+   "hook_pattern": "story",
+   "hook": "A snapshot cannot un-send an email. That is the whole problem.",
+   "style_hint": "chalkboard",
+   "different_angle": "Leads with the cost numbers as well as the win (utility 19/20 to 11/20).",
+   "sources": [
+    {
+     "title": "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS), arXiv 2612.14107",
+     "url": "https://www.alphaxiv.org/abs/2612.14107"
+    }
+   ],
+   "prev": "2026-12-20",
    "next": null,
-   "weekly_link": "W3 Earth-observation agent",
-   "research_ref": "state/research/2026-12-12/trends.json#8"
+   "weekly_link": "W2 Who guards the agent (third long-form)",
+   "research_ref": "state/research/2026-12-12/trends.json#9",
+   "status_reuse": "new",
+   "note": "Single preprint, Rust prototype; state the costs on screen"
+  },
+  {
+   "date": "2026-12-24",
+   "slot_ist": "18:30",
+   "status": "planned",
+   "series": "MCP and protocols",
+   "topic": "openai/mcpfs: your MCP servers as files and shell commands (developer demo, not production ready)",
+   "level": "builder",
+   "format": "mini-build",
+   "hook_pattern": "demo-first",
+   "style_hint": "typewriter-terminal",
+   "sources": [
+    {
+     "title": "openai/mcpfs (README: developer demo, not production ready)",
+     "url": "https://github.com/openai/mcpfs",
+     "type": "code",
+     "published": "2026-12-01 (repo created)",
+     "checked": "2026-12-12"
+    }
+   ],
+   "note": "Replaces the merged TAE-Bench Table 2 item (owner-approved change 2026-12-12). Say clearly it is a demo, not production ready (README)."
   },
   {
    "date": "2026-12-25",
    "slot_ist": "18:30",
    "status": "planned",
-   "series": "Paper in 60 seconds",
-   "episode": 4,
-   "topic": "An OS kernel for agents: a snapshot cannot un-send an email (preprint 2026-12-09)",
-   "one_idea": "Treat the agent as an untrusted program and hold irreversible effects until commit.",
-   "concrete_example": "Fig 4: perfect snapshot undoes 6 of 15 executed attacks; 9 survive; under AaOS 0 of 25 executed. Costs: AgentDojo utility 19/20 to 11/20 with held effects, runtime about 1.8x; Rust prototype, single preprint.",
-   "level": "advanced",
-   "format": "paper-breakdown",
-   "hook_pattern": "story",
-   "hook": "An agent sent the email. Rolling back the disk will not unsend it.",
-   "style_hint": "chalkboard",
-   "different_angle": "Includes the paper's own cost numbers, not only the win.",
+   "series": "Agents in the news: what it means for you",
+   "episode": 2,
+   "topic": "Two agent frameworks shipped this week: the changes that touch your code",
+   "one_idea": "Read a changelog for what changes your code: tool-call IDs in realtime and tracing events; MCP connections closed in reverse order after a retry; a streaming API deprecated.",
+   "concrete_example": "LangGraph 1.3.3 (2026-12-12): v3 event streaming deprecated. OpenAI Agents SDK 0.27.0 (2026-12-09): tool call IDs in realtime and tracing events; sequential MCP connections closed in reverse order after a retry. REPLACE with the then-latest releases on production day.",
+   "level": "builder",
+   "format": "news-what-it-means",
+   "hook_pattern": "number",
+   "hook": "Two frameworks, two releases: here is the one line that matters for each.",
+   "style_hint": "timeline-roadmap",
+   "different_angle": "Teaches how to read release notes with real fields; dated. Backup swap: openai/mcpfs (trends.json#13).",
    "sources": [
     {
-     "title": "The Agent Runs in Ring 3 (AaOS), arXiv 2612.14107",
-     "url": "https://www.alphaxiv.org/abs/2612.14107"
+     "title": "GitHub release: LangGraph 1.3.3",
+     "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3"
+    },
+    {
+     "title": "GitHub release: openai-agents-python v0.27.0",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
     }
    ],
-   "prev": "2026-12-23",
+   "prev": "2026-12-14",
    "next": null,
-   "weekly_link": "W2 Who guards the agent",
-   "research_ref": "state/research/2026-12-12/trends.json#9"
+   "weekly_link": "foundation",
+   "research_ref": "state/research/2026-12-12/trends.json#15",
+   "status_reuse": "new",
+   "note": "Weakest item (teachability 4); stale by 25 Dec: re-pick the then-newest releases and re-verify, or swap to a stronger sourced item; version numbers will have moved"
   },
   {
    "date": "2026-12-26",
    "slot_ist": "17:00",
    "status": "planned",
-   "series": "MCP and protocols",
-   "episode": 3,
-   "topic": "How a stateless MCP server asks you a question",
-   "one_idea": "The server returns input_required; the client retries the same request with the answer attached.",
-   "concrete_example": "Short JSON exchange: resultType input_required with inputRequests, then a retry with inputResponses (changelog, SEP-2322). Wording kept to the changelog.",
-   "level": "advanced",
-   "format": "explainer",
-   "hook_pattern": "contrarian",
-   "hook": "A stateless server cannot interrupt you. It asks by returning.",
-   "style_hint": "isometric",
-   "different_angle": "Minimal exchange diagram; follows the stateless episode (prerequisite).",
+   "series": "AI for Earth",
+   "episode": 2,
+   "topic": "NASA data as MCP tools: search granules by dataset, region and dates",
+   "one_idea": "An MCP server exposes dataset search and granule search (time and bounding box) as tools, so a model finds NASA data without you learning the search API; search needs no credentials, download does.",
+   "concrete_example": "pip install earthdata-mcp-server, start over stdio, ask for granules of a dataset over a region and date range; community server by Datalayer (not NASA), BSD-3-Clause; the three tools must be tested before filming.",
+   "level": "builder",
+   "format": "mini-build",
+   "hook_pattern": "demo-first",
+   "hook": "NASA's data catalog, as tools an AI can call.",
+   "style_hint": "dev-screen",
+   "different_angle": "Ties the MCP Shorts of week 1 to real Earth data; honest that it is a community server.",
    "sources": [
+    {
+     "title": "datalayer/earthdata-mcp-server (README, BSD-3-Clause)",
+     "url": "https://github.com/datalayer/earthdata-mcp-server"
+    },
     {
      "title": "MCP spec 2026-07-28 changelog",
      "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
-    },
-    {
-     "title": "MCP blog: 2026-07-28 specification release",
-     "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
     }
    ],
-   "prev": "2026-12-21",
+   "prev": "2026-12-22",
    "next": null,
-   "weekly_link": "W1 MCP goes stateless",
-   "research_ref": "state/research/2026-12-12/trends.json#10"
+   "weekly_link": "W3 Earth-observation agent (Sun 2026-12-27)",
+   "research_ref": "state/research/2026-12-12/trends.json#12",
+   "status_reuse": "new",
+   "note": "Owner or Producer must run it first; if it fails, swap for the Escrow 'reasoning is not a defense' myth (trends.json#7)"
   }
  ],
- "owner_rules": [
-  "News items (format news-what-it-means, or series 'Agents in the news'): the Fact-Checker re-verifies them on the day they are produced; if the news is stale or no longer true, replace the item with the next best planned topic and tell the owner.",
-  "The first Short ever (Agentic AI from zero #1) is the channel's first impression: strongest hook and visuals; produce 2 versions (different hook and visual approach) for the owner to choose from."
+ "version": 2,
+ "dropped": [
+  "2026-12-13 What an agent is (v1/v2)",
+  "2026-12-17 Tools",
+  "2026-12-18 Memory myth",
+  "2026-12-20 MCP vs A2A (basic; only A2A home page opened)"
  ],
- "approved_by_owner": "2026-12-12"
+ "backlog": [
+  "Escrow 'thinking is not a defense' 179/583 (trends#7)",
+  "openai/mcpfs (trends#13)",
+  "MCP vs A2A at builder level only after A2A concept pages are opened (trends#11)"
+ ]
 }
