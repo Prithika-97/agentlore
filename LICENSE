@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Scope: this licence covers agentlore's own work (see "What is mine and what is
-from the original engine" in README.md). The files under engine/ that come from
-ANI-IN/short-video-maker remain under their own MIT licence in engine/LICENSE
-(Copyright (c) 2026 ANI-IN), which must be kept with them.
