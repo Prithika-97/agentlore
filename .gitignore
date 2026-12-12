@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# social-agent: files that must never be uploaded
+# agentlore: files that must never be uploaded
 # (engine/.gitignore adds the engine's own rules on top of these)
 # ---------------------------------------------------------------------------
 
