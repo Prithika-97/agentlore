@@ -1,0 +1,36 @@
+# Changelog
+
+One entry per build stage (and per meaningful fix). Newest first.
+
+## Stage 1: engine + local voices (2026-12-12)
+
+**Engine**
+- Imported the video engine from [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) (MIT) at
+  commit `1dacc41` (2026-12-09) into `engine/` as normal files. The first commit of this repo is that exact upstream
+  state; every change after it is ours.
+- Windows setup: Node.js 26 LTS, ffmpeg 9.1, Visual C++ runtime 14.52 (PyTorch needs a recent one), `setup.cmd`.
+- Turned off the upstream company logo (`config/brand.json` `default: off`): this channel uses no third-party logo.
+
+**Voice backends** (`TTS_BACKEND` in `engine/.env`)
+- `kokoro` (default): Kokoro-82M, Apache-2.0 weights, on the CPU. Narrator `af_heart`, chosen from a 3-voice test.
+  `pipeline/kokoro_tts.py`, `video.py kokoro-voices list|test|use`.
+- `chatterbox`: the owner's own voice, cloned locally with Chatterbox (Resemble AI, MIT) from `my_voice.wav`
+  (git-ignored). Runs in its own environment (`.venv-chatterbox`) as a short-lived process; falls back to Kokoro if it
+  fails, and the voice report says so. `pipeline/chatterbox_tts.py`, `pipeline/chatterbox_worker.py`.
+- `elevenlabs`: the upstream backend, unchanged; its key is now only required when it is selected.
+- The Whisper re-listen check and all 13 QC checks run unchanged on every backend (only ElevenLabs-specific wording
+  in messages was made backend-neutral). `doctor` and `selftest` pass with no ElevenLabs key.
+- Every video now gets a `CREDITS.txt` with a Voice section (footage credits stay first and are the only part that goes
+  into the caption).
+- `video.py tts-bench`: times each local voice on the same line (load, speech, peak RAM). Result on this PC
+  (19 s line): Kokoro 36 s total, 1.46 GB peak; Chatterbox 5 min 51 s total (15.6× real time), 3.46 GB peak;
+  both 0 Whisper errors.
+- Fix: Chatterbox's PerTh watermarker needs `pkg_resources`, removed in setuptools 81+, so it is pinned to
+  `setuptools<81` (the watermark stays on).
+- Low-memory settings for a 7 GB PC: `WHISPER_MODEL=small`, `REMOTION_CONCURRENCY=1`; the TTS model is unloaded
+  before Whisper and the render.
+
+**Test video**: 55 s wildfire explainer, `fast` mode, all 13 QC checks passed (not published).
+
+**Repo**: private GitHub repo, noreply commit email, `.gitignore` for secrets/voice/media/models, and a pre-commit
+hook (`.githooks/pre-commit`) that blocks files over 50 MB, audio recordings and anything that looks like a key.

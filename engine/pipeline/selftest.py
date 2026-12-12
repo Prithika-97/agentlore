@@ -7,6 +7,7 @@ usage: video.py selftest      (CI runs it on Windows, macOS and Linux; set WHISP
   4 explainroo   the explainroo engine runs (node)
   5 remotion     Remotion + headless Chromium render a still frame of a style (npx)
   6 ffmpeg       encode a short H.264 clip
+  7 voice        local Kokoro-82M speaks a line at 24 kHz and Whisper hears it (TTS_BACKEND=kokoro)
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import plat; plat.ensure_utf8()  # noqa: E401,E702
 import json
@@ -84,8 +85,31 @@ def ffmpeg():
     return f"{(T / 't.mp4').stat().st_size // 1024} KB"
 
 
+def voice():
+    be = os.environ.get("TTS_BACKEND") or "kokoro"
+    if be == "chatterbox":
+        line = "Satellites can spot a new wildfire from space."
+        o = sh([plat.venv_python(".venv-tts"), "-c", "import sys, json; sys.path.insert(0, 'pipeline'); import soundfile as sf, chatterbox_tts, voice_worker as vw; "
+                f"a = vw.trim_edges(chatterbox_tts.ChatterboxTTS().say({line!r}, 'en', 7)); "
+                f"sf.write(r'{T / 'c.wav'}', a, vw.SR); s = vw.score(r'{T / 'c.wav'}', {line!r}, 'en'); "
+                "print(json.dumps({'dur': round(len(a) / vw.SR, 2), **s}))"], timeout=3600)
+        d = json.loads(o.strip().splitlines()[-1])
+        assert d["dur"] > 1 and d["ok"], d
+        return f"chatterbox (own voice) {d['dur']} s, Whisper CER {d['cer']}"
+    if be != "kokoro":
+        return "skipped (TTS_BACKEND is elevenlabs)"
+    line = "Satellites can spot a new wildfire from space."
+    o = sh([plat.venv_python(".venv-tts"), "-c", "import sys, json; sys.path.insert(0, 'pipeline'); import soundfile as sf, kokoro_tts, voice_worker as vw; "
+            f"t = kokoro_tts.KokoroTTS(); a = vw.trim_edges(t.say({line!r}, 'en', 7, None)); t.unload(); "
+            f"sf.write(r'{T / 'k.wav'}', a, vw.SR); s = vw.score(r'{T / 'k.wav'}', {line!r}, 'en'); "
+            "print(json.dumps({'sr': sf.info(r'" + str(T / "k.wav") + "').samplerate, 'dur': round(len(a) / vw.SR, 2), **s}))"], timeout=1800)
+    d = json.loads(o.strip().splitlines()[-1])
+    assert d["sr"] == 24000 and d["dur"] > 1 and d["ok"], d
+    return f"kokoro {d['dur']} s at {d['sr']} Hz, Whisper CER {d['cer']}: \"{d['heard'][:50]}\""
+
+
 print(f"Self-test on {sys.platform} (Python {sys.version.split()[0]}), temp {T}\n", flush=True)
-for n, f in (("storyboard", storyboard), ("whisper", whisper), ("ocr", ocr), ("explainroo", explainroo), ("remotion", remotion), ("ffmpeg", ffmpeg)):
+for n, f in (("storyboard", storyboard), ("whisper", whisper), ("ocr", ocr), ("explainroo", explainroo), ("remotion", remotion), ("ffmpeg", ffmpeg), ("voice", voice)):
     step(n, f)
 bad = [r for r in results if not r[1]]
 print(f"\n{len(results) - len(bad)}/{len(results)} passed" + (f"; failed: {', '.join(r[0] for r in bad)}" if bad else ""))

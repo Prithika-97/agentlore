@@ -38,10 +38,14 @@ works through Claude Code (slash commands below) or the terminal (`video.py`).
 
 - **ElevenLabs key:** never ask the user to paste it into chat, never print or log it. The user puts
   `ELEVENLABS_API_KEY=...` in `.env` or runs `python3 video.py voices key` in their own terminal.
-- **Voices are used exactly as ElevenLabs delivers them.** Never add voice settings (speed, stability), never
+- **Voices are used exactly as the backend delivers them** (ElevenLabs, Kokoro or Chatterbox defaults). Never add voice settings (speed, stability), never
   speed up, slow down, re-pace, cut pauses or re-EQ the narration. QC may only request a new take.
 - **Official ElevenLabs voices** are in `config/voices.json`; users may add their own by voice ID. Never clone a real
-  person's voice; never depict real people.
+  person's voice, with one exception: `TTS_BACKEND=chatterbox` clones the **channel owner's own voice** from their own
+  consented recording (`config/voices.json` `chatterbox.reference`, git-ignored personal data; never copy it into
+  output/, logs or commits). Never depict real people.
+- **Voice backends:** `TTS_BACKEND` in `.env`: `kokoro` (default, local), `chatterbox` (owner's voice, local, falls back
+  to Kokoro) or `elevenlabs`. The voice rule above applies to every backend.
 - **Own scripts are used as written.** Do not rewrite a user's script unless they ask.
 - **Quality:** a video whose QC failed is not finished; say which check failed and why. Look at `final/*.sheet.jpg`.
 - **Cross-platform:** the project must keep working on macOS, Windows and Linux. System-specific code lives only in

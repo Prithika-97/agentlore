@@ -310,5 +310,70 @@
    "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/2b58981ef1814995abdbd5471bafa0a4/voices/TN1kP6pZcw9FN1fZzGwC/5d8a04ca-109a-4c98-8bfa-34f08dfa87bf.mp3",
    "custom": true
   }
+ },
+ "kokoro": {
+  "_about": "Local Kokoro-82M voices (Apache-2.0 weights, hexgrad/Kokoro-82M), used when TTS_BACKEND=kokoro (the default). 'final' is the narrator; set it with: video.py kokoro-voices use ID. Voices are used as Kokoro delivers them: speed 1.0, nothing re-paced. Grades: grade from huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md",
+  "model": "hexgrad/Kokoro-82M",
+  "license": "Apache-2.0",
+  "final": "af_heart",
+  "languages": {
+   "en": "af_heart"
+  },
+  "voices": {
+   "af_heart": {
+    "name": "Heart",
+    "gender": "female",
+    "accent": "american",
+    "grade": "A"
+   },
+   "af_bella": {
+    "name": "Bella",
+    "gender": "female",
+    "accent": "american",
+    "grade": "A-"
+   },
+   "af_nicole": {
+    "name": "Nicole",
+    "gender": "female",
+    "accent": "american",
+    "grade": "B-"
+   },
+   "am_michael": {
+    "name": "Michael",
+    "gender": "male",
+    "accent": "american",
+    "grade": "C+"
+   },
+   "am_fenrir": {
+    "name": "Fenrir",
+    "gender": "male",
+    "accent": "american",
+    "grade": "C+"
+   },
+   "am_puck": {
+    "name": "Puck",
+    "gender": "male",
+    "accent": "american",
+    "grade": "C+"
+   },
+   "bf_emma": {
+    "name": "Emma",
+    "gender": "female",
+    "accent": "british",
+    "grade": "B-"
+   },
+   "bm_george": {
+    "name": "George",
+    "gender": "male",
+    "accent": "british",
+    "grade": "C"
+   }
+  }
+ },
+ "chatterbox": {
+  "_about": "The channel owner's own voice, cloned locally with Chatterbox (ResembleAI/chatterbox, MIT) when TTS_BACKEND=chatterbox. 'reference' is a clean recording of the owner's voice (path relative to the engine folder). Personal data: git-ignored, never copied into output/. Only the owner's own voice, with their consent. If Chatterbox fails, the Kokoro narrator is used and voice_qc.json says so.",
+  "model": "ResembleAI/chatterbox",
+  "license": "MIT",
+  "reference": "../my_voice.wav"
  }
 }

@@ -5,7 +5,7 @@
 
 Steps (each prints a machine-readable progress line "@@P {json}"):
   lint      script humaniser rules (pipeline/humanize.py) — stock AI phrasing fails the run
-  voice     ElevenLabs narration (config/voices.json), pauses from punctuation, one steady pace per line and scene,
+  voice     narration: Kokoro-82M local (default) or ElevenLabs, TTS_BACKEND (config/voices.json), pauses from punctuation, one steady pace per line and scene,
             every line Whisper-checked and regenerated if weak (pipeline/voice_worker.py, runs in .venv-tts)
   footage   licensed photos (Openverse) / clips (Wikimedia Commons) for footage scenes, CLIP-ranked to the line
   timing    explainroo: audio master (voice + ducked music) + Whisper word timings
@@ -156,7 +156,7 @@ def main() -> None:
     lang = a.lang
     mode = a.mode
     prof = engines.profiles()["modes"][mode]
-    # preview shares fast mode's voice (same cache key, same single take): a preview never spends extra ElevenLabs credits
+    # preview shares fast mode's voice (same cache key, same single take): a preview never generates a second voice
     vmode = "fast" if mode == "preview" else mode
     if mode == "preview":
         a.skip_qc = True
@@ -197,9 +197,19 @@ def main() -> None:
         sys.exit("script gate failed: rewrite the flagged lines (humaniser fails and/or virality checks) before voice/render")
 
     vdir = root / "voice" / lang
+
+    def _ref_sig():
+        """Size + mtime of the Chatterbox reference recording (never its content), so a new recording re-voices."""
+        if (os.environ.get("TTS_BACKEND") or "kokoro") != "chatterbox":
+            return ""
+        rp = (ROOT / ((json.loads((ROOT / "config" / "voices.json").read_text(encoding="utf-8")).get("chatterbox") or {}).get("reference") or "../my_voice.wav")).resolve()
+        return f"{rp.stat().st_size}-{int(rp.stat().st_mtime)}" if rp.exists() else "missing"
     vkey = __import__("hashlib").sha1(json.dumps([[s["id"], s["narration"][lang], s["narration"].get("hl_voice") if lang == "hl" else "", (s.get("stage") or {}).get("speaker")] for s in board["scenes"]]
                                                  + [board.get("characters"), (ROOT / "pipeline" / "voice_config.json").read_text(), (ROOT / "config" / "voices.json").read_text(), vmode, doc, st.get("voices"),
-                                                    __import__("hashlib").md5((ROOT / "pipeline" / "voice_worker.py").read_bytes()).hexdigest()],
+                                                    __import__("hashlib").md5((ROOT / "pipeline" / "voice_worker.py").read_bytes()).hexdigest(),
+                                                    os.environ.get("TTS_BACKEND") or "kokoro", __import__("hashlib").md5((ROOT / "pipeline" / "kokoro_tts.py").read_bytes()).hexdigest(),
+                                                    __import__("hashlib").md5((ROOT / "pipeline" / "chatterbox_tts.py").read_bytes() + (ROOT / "pipeline" / "chatterbox_worker.py").read_bytes()).hexdigest(),
+                                                    _ref_sig()],
                                                  ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
     def voice(only=None):
         qf = vdir / "voice_qc.json"
@@ -207,7 +217,7 @@ def main() -> None:
             q = json.loads(qf.read_text())
             report["voice"] = {k: q[k] for k in ("model", "voice", "lines", "regenerated", "weak_left", "emphasis_shaped") if k in q}
             P("voice", "done", f"reused QC-checked voice ({q['model']}, {q['lines']} lines)"); return
-        t = time.time(); P("voice", "start", "ElevenLabs voice (as delivered), Whisper-checking every scene" + (f" (redo {only})" if only else ""))
+        t = time.time(); P("voice", "start", {"kokoro": "Kokoro-82M local voice", "chatterbox": "Chatterbox own-voice clone (local)"}.get(os.environ.get("TTS_BACKEND") or "kokoro", "ElevenLabs voice") + " (as delivered), Whisper-checking every scene" + (f" (redo {only})" if only else ""))
         cmd = [PY_TTS, ROOT / "pipeline" / "voice_worker.py", "--board", sb, "--lang", lang, "--out", vdir, "--mode", vmode,
                "--delivery", "documentary" if doc else "default", "--style", a.style]
         if only:
@@ -479,9 +489,14 @@ def main() -> None:
     report["qc"] = checks
     report["qc_pass"] = all(c["pass"] for c in checks)
     report["output"] = {"file": str(final), "duration_s": props["duration"]}
-    if (fdir / "CREDITS.txt").exists():
-        shutil.copy(fdir / "CREDITS.txt", root / "final" / f"{base_name}.CREDITS.txt")
-        report["credits"] = str(root / "final" / f"{base_name}.CREDITS.txt")
+    cred = (fdir / "CREDITS.txt").read_text(encoding="utf-8").rstrip() + "\n" if (fdir / "CREDITS.txt").exists() else "Footage credits (put these in the post description)\n"
+    vq = json.loads((vdir / "voice_qc.json").read_text(encoding="utf-8")) if (vdir / "voice_qc.json").exists() else {}
+    vb = "kokoro" if vq.get("fallback") else vq.get("backend", "elevenlabs")
+    vnote = {"chatterbox": "Narration: the channel owner's own voice, generated with Chatterbox (Resemble AI, MIT licence); AI audio, PerTh-watermarked",
+             "kokoro": "Narration: AI voice, Kokoro-82M (hexgrad/Kokoro-82M, Apache License 2.0)",
+             "elevenlabs": "Narration: AI voice, ElevenLabs"}.get(vb, "")
+    (root / "final" / f"{base_name}.CREDITS.txt").write_text(cred + "\nVoice\n" + vnote + (f" ({vq['model']})" if vq.get("model") else "") + "\n", encoding="utf-8")
+    report["credits"] = str(root / "final" / f"{base_name}.CREDITS.txt")
     # post kit: cover frame + Instagram caption/hashtags, then learnings memory
     try:
         import cover, post_kit, learnings

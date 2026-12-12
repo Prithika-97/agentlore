@@ -101,6 +101,11 @@ def main():
 
     make_env(".venv", "requirements.txt")
     make_env(".venv-tts", "requirements-voice.txt")
+    say("Local voice: Kokoro-82M (Apache-2.0)")
+    run([venv_py(".venv-tts"), "-m", "pip", "install", "--quiet", "-r", ROOT / "requirements-kokoro.txt"])
+    envf = ROOT / ".env"
+    if "--chatterbox" in sys.argv or (envf.exists() and "TTS_BACKEND=chatterbox" in envf.read_text(encoding="utf-8").replace(" ", "")):
+        make_env(".venv-chatterbox", "requirements-chatterbox.txt")     # own-voice cloning (optional, about 2.5 GB)
 
     say("explainroo engine (third-party, MIT) at the tested commit")
     ex = ROOT / "explainroo"
@@ -122,10 +127,10 @@ def main():
     (ROOT / "output").mkdir(exist_ok=True)
     if not (ROOT / ".env").exists():
         shutil.copy(ROOT / ".env.example", ROOT / ".env")
-        print("Created .env: add your ELEVENLABS_API_KEY to it (or run: video.py voices key).")
+        print("Created .env (voice: TTS_BACKEND=kokoro, local; an ElevenLabs key is only needed for TTS_BACKEND=elevenlabs).")
 
     py = "py" if WINDOWS else "python3"
-    say(f"Done.  Next:  add ELEVENLABS_API_KEY to .env, then run:  {py} video.py doctor")
+    say(f"Done.  Next:  {py} video.py doctor")
 
 
 if __name__ == "__main__":

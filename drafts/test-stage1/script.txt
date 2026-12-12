@@ -1,0 +1,23 @@
+# You can see *every fire* today
+You can see the fires burning on Earth in the last day, and it is free.
+
+# NASA's *fire map*
+NASA runs a public map called FIRMS. It shows hot spots that satellites picked up around the world.
+
+# Heat, not *smoke*
+The sensors don't hunt for smoke. They look for heat. A fire glows bright in infrared light, far hotter than the ground around it.
+
+# Eyes in *orbit*
+Two instruments do most of the work, MODIS and VIIRS. They fly on satellites that pass over most places a few times a day.
+
+# Every *pixel* is tested
+Each pixel in the image gets a test. If it is much hotter than its neighbors, it gets flagged as a likely fire.
+
+# Within *hours*
+Most of these detections show up on the map within about three hours of the satellite passing overhead.
+
+# Who *uses* it
+Firefighters, scientists and forest teams use it to spot new fires early, even deep in remote forests.
+
+# Your *turn*
+Which forest or city would you check on the fire map first? Tell me in the comments.

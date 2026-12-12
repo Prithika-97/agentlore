@@ -1,0 +1,8 @@
+# Local text-to-speech (.venv-tts): Kokoro-82M, Apache-2.0 weights (huggingface.co/hexgrad/Kokoro-82M), runs on CPU.
+# Installed next to requirements-voice.txt; versions of torch/numpy match the rest of the project.
+# Licences: kokoro, misaki = Apache-2.0 · spacy, en_core_web_sm = MIT · num2words = LGPL ·
+# phonemizer-fork, espeakng-loader (eSpeak NG) = GPL-3.0, used locally as a tool only (its audio output is not covered by the GPL).
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.15.0
+numpy==2.3.5

@@ -21,7 +21,7 @@
   },
   {
    "id": "pace-scene",
-   "issue": "pace changes between scenes (reported only: ElevenLabs' delivery is kept as is)",
+   "issue": "pace changes between scenes (reported only: the TTS delivery is kept as is)",
    "checks": [
     "pace"
    ],

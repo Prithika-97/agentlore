@@ -36,14 +36,33 @@ for env, mods in ((".venv", "torch, transformers, librosa, PIL"), (".venv-tts", 
     rows.append((f"Python environment {env}", r.returncode == 0, (r.stdout.strip() or "ok") if r.returncode == 0 else f"broken: re-run {FIX['setup']} ({r.stderr.strip().splitlines()[-1][:80] if r.stderr.strip() else ''})", True))
 rows.append(("explainroo engine", (R / "explainroo" / "bin" / "explainroo.js").exists() and (R / "explainroo" / "node_modules").exists(), f"run {FIX['setup']}" if not (R / "explainroo" / "node_modules").exists() else "ok", True))
 rows.append(("Remotion styles", (R / "styles" / "remotion" / "node_modules").exists(), "ok" if (R / "styles" / "remotion" / "node_modules").exists() else f"run {FIX['setup']}", True))
+backend = (os.environ.get("TTS_BACKEND") or "kokoro").strip().lower()
+rows.append(("Voice backend (TTS_BACKEND)", backend in ("kokoro", "elevenlabs", "chatterbox"), backend if backend in ("kokoro", "elevenlabs", "chatterbox") else f"unknown {backend!r}: use kokoro, chatterbox or elevenlabs", True))
+if backend == "chatterbox":
+    sys.path.insert(0, str(R / "pipeline")); import chatterbox_tts  # noqa: E401,E702
+    cpy, ref = plat.venv_python(".venv-chatterbox"), chatterbox_tts.reference()
+    r = subprocess.run([str(cpy), "-c", "import chatterbox, torch; print('chatterbox ok · torch', torch.__version__)"], cwd=R, capture_output=True, text=True) if cpy.exists() else None
+    rows.append(("Chatterbox own voice (local)", bool(r) and r.returncode == 0, (r.stdout.strip() + " · MIT") if r and r.returncode == 0 else
+                 f"not installed: py install.py --chatterbox" + (f" ({r.stderr.strip().splitlines()[-1][:80]})" if r and r.stderr.strip() else ""), True))
+    rows.append(("Voice reference recording", ref.exists(), f"{ref.name} · {ref.stat().st_size // 1024} KB" if ref.exists() else f"missing: {ref}", True))
+if backend in ("kokoro", "chatterbox"):     # Kokoro is also Chatterbox's fallback
+    py = plat.venv_python(".venv-tts")
+    r = subprocess.run([str(py), "-c", "import sys; sys.path.insert(0, 'pipeline'); import kokoro, misaki, kokoro_tts; "
+                        "print('kokoro', kokoro.__version__ if hasattr(kokoro, '__version__') else '', '· default voice', kokoro_tts.default_voice('en'))"],
+                       cwd=R, capture_output=True, text=True) if py.exists() else None
+    ok = bool(r) and r.returncode == 0
+    rows.append(("Kokoro-82M voice (local)", ok, (r.stdout.strip() + " · Apache-2.0 weights") if ok else
+                 f"not installed: {py} -m pip install -r requirements-kokoro.txt" + (f" ({r.stderr.strip().splitlines()[-1][:80]})" if r and r.stderr.strip() else ""), True))
+need_key = backend == "elevenlabs"
 acc = {"key_set": True, "valid": True, "note": "skipped (--no-key)"} if "--no-key" in sys.argv else eleven.account()
 if not acc["key_set"]:
-    rows.append(("ElevenLabs API key", False, "missing: put ELEVENLABS_API_KEY=... in .env (or run: video.py voices key)", True))
+    rows.append(("ElevenLabs API key", not need_key, "missing: put ELEVENLABS_API_KEY=... in .env (or run: video.py voices key)" if need_key
+                 else f"not needed (TTS_BACKEND={backend})", need_key))
 elif not acc["valid"]:
-    rows.append(("ElevenLabs API key", False, f"not accepted: {acc.get('error')}", True))
+    rows.append(("ElevenLabs API key", False, f"not accepted: {acc.get('error')}", need_key))
 else:
     det = f"{acc.get('plan')} plan · {acc['limit'] - (acc.get('used') or 0):,} of {acc['limit']:,} credits left" if acc.get("limit") else (acc.get("note") or "ok")
-    rows.append(("ElevenLabs API key", True, det, True))
+    rows.append(("ElevenLabs API key", True, det, need_key))
 cl = shutil.which("claude") or os.environ.get("CLAUDE_BIN")
 rows.append(("Claude Code", bool(cl), out([cl, "--version"]) if cl else "not found: see docs/setup.md, Claude Code", False))
 free = shutil.disk_usage(R).free / 1e9

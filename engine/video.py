@@ -5,7 +5,9 @@ Run it with the Python you installed (it switches to the project's own environme
   Windows       : py video.py <command> ...
 
 Commands
-  doctor                         check the setup (tools, environments, engines, ElevenLabs key and credits)
+  doctor                         check the setup (tools, environments, engines, voice backend)
+  kokoro-voices <list|test|use>  local Kokoro voices: listen to a test line, choose the narrator
+  tts-bench [--backends B,B]     time local voices on the test line: seconds and peak RAM
   selftest                       offline end-to-end check of this machine (no API key, no credits)
   styles [--group NAME]          list every style with the command that uses it
   voices <list|use|add|test|account|key>   manage ElevenLabs voices (see: video.py voices -h)
@@ -174,6 +176,10 @@ def main():
         return run(["pipeline/selftest.py", *argv])
     if cmd == "styles":
         return styles_cmd(argv)
+    if cmd == "tts-bench":
+        return run(["pipeline/tts_bench.py", *argv], ".venv-tts")
+    if cmd == "kokoro-voices":
+        return run(["pipeline/kokoro_voices.py", *argv], ".venv-tts")
     if cmd == "voices":
         return run(["pipeline/voices.py", *argv])
     if cmd == "script":

@@ -19,7 +19,7 @@ def _static(name: str, report: dict) -> tuple[str, str]:
         bad = re.findall(r"aecho|reverb|afir|freeverb", chains)
         return ("FAIL" if bad else "pass"), ("reverb/echo filter in the chain: " + ", ".join(set(bad)) if bad else "no echo/reverb filter anywhere in the voice or mix chain")
     if name == "varied-pauses":
-        return "pass", "pauses inside a scene are ElevenLabs' own (one request per scene, nothing inserted or trimmed)"
+        return "pass", "pauses inside a scene are the TTS voice's own (one request per scene, nothing inserted or trimmed)"
     if name == "no-film-effects":
         code = lambda f: "\n".join(l for l in f.read_text(errors="ignore").splitlines() if not l.strip().startswith(("//", "*", "/*")))
         hits = [f.name for f in list((ROOT / "styles").rglob("*.tsx")) + list((ROOT / "styles").rglob("style.js"))

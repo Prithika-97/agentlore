@@ -146,7 +146,7 @@ def audio(final: str, props_f: str, lang: str, out: str, exdir: str | None = Non
     checks = [{"name": "timing", "pass": med <= 0.12 and len(outl) <= max(2, 0.05 * len(cap)) and matched >= 0.6,
                "detail": f"median |caption-speech| offset {med*1000:.0f} ms over {len(offs)}/{len(cap)} matched words; {len(outl)} words off by >350 ms (measured on {timing_src}{f'; {verified} Whisper-flagged words confirmed on time by the speech onset' if verified else ''})",
                "outliers": outl[:10], "fix": "re-align captions from the explainroo word timings / re-voice drifting scene"}]
-    # pace (scene to scene): measured and reported only. The narration is ElevenLabs' own delivery, never sped up or
+    # pace (scene to scene): measured and reported only. The narration is the TTS backend's own delivery, never sped up or
     # slowed down, so its natural pace differences between scenes are kept on purpose.
     try:
         tl = {x["id"]: x for x in json.load(open(Path(exdir) / "build" / "timeline.json"))["scenes"]} if exdir else {}
@@ -158,7 +158,7 @@ def audio(final: str, props_f: str, lang: str, out: str, exdir: str | None = Non
                 rates.append((sc["id"], round(n / max(0.5, v["dur"] - 0.16) * 60, 1)))
         if len(rates) >= 2:
             r = np.array([x[1] for x in rates]); cv = float(r.std() / r.mean())
-            checks.append({"name": "pace", "pass": True, "detail": f"scene-to-scene pace variation {cv * 100:.1f}% (reported only: ElevenLabs pacing is kept as delivered), mean {r.mean():.0f} wpm; "
+            checks.append({"name": "pace", "pass": True, "detail": f"scene-to-scene pace variation {cv * 100:.1f}% (reported only: the TTS pacing is kept as delivered), mean {r.mean():.0f} wpm; "
                            + ", ".join(f"{i} {w:.0f}" for i, w in rates), "rates": rates})
     except Exception as e:
         checks.append({"name": "pace", "pass": True, "detail": f"not measured: {str(e)[:80]}"})

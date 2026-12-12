@@ -24,3 +24,8 @@ __pycache__/
 # Claude Code agent skills (installed locally from skills-lock.json)
 .agents/
 .claude/skills/
+
+# personal voice recording for Chatterbox (never commit)
+my_voice.wav
+*.voice-ref.wav
+.venv-chatterbox/

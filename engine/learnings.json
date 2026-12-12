@@ -120,6 +120,34 @@
     "english-purity"
    ],
    "visual_review_issues": []
+  },
+  {
+   "id": "stage1-test",
+   "date": "2026-12-12 11:55",
+   "topic": "How satellites spot wildfires",
+   "title": "How satellites spot wildfires",
+   "niche": "general",
+   "lang": "en",
+   "style": "edtech",
+   "engine": "remotion",
+   "mode": "fast",
+   "hook": "You can see the fires burning on Earth in the last day, and it is free.",
+   "hook_pattern": null,
+   "hook_score": "first line ~5.7s, hook score 56.6 (bar 79), 0 candidates | only 0 distinct hook candidates (need 4+); the video does not open with the top-ranked hook; hook score 56.6 < 79; first line ~5.7s (> 3.6 s)",
+   "qc_pass": true,
+   "qc_failed_first": [],
+   "fixes": [],
+   "script_rewrites": 0,
+   "voice_regenerated": 0,
+   "balance": "empty zones: ['bottom', 'lower-mid', 'upper-mid']; median dead bands/frame 3.0 (not applied to this style: a dark, minimal canvas with a few glowing cards is the design; the band-detail measure reads its deliberate negative space as empty)",
+   "doc_fallbacks": [],
+   "elapsed_s": 968.5,
+   "duration_s": 55.0,
+   "music_mood": "modern",
+   "known_issue_fails": [
+    "weak-hook"
+   ],
+   "visual_review_issues": []
   }
  ],
  "feedback": []

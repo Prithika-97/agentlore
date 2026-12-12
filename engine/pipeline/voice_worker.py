@@ -1,8 +1,9 @@
-"""Narration (runs in .venv-tts, which also holds Whisper). Voices are ElevenLabs only: config/voices.json.
+"""Narration (runs in .venv-tts, which also holds Whisper). Backend: TTS_BACKEND=kokoro (default, local Kokoro-82M,
+pipeline/kokoro_tts.py) or elevenlabs. Voices: config/voices.json ("kokoro" section, or the ElevenLabs registry).
 
   voice_worker.py --board storyboard.json --lang en --out output/<slug>/voice/en [--only sceneA,sceneB]
 
-The voice is used exactly as ElevenLabs delivers it: one request per scene (the whole scene narration, with the
+The voice is used exactly as the TTS backend delivers it: one request per scene (the whole scene narration, with the
 neighbouring scenes sent as context so the read flows), the voice's own default settings, and no change to speed,
 pauses, pitch, emphasis or EQ. The only edit is cutting what lies before the first word and after the last one
 (silence, and a stray click there).
@@ -42,8 +43,13 @@ def P(msg, **kw):
 # ------------------------------------------------------------------ voices: ElevenLabs only
 # The registry (config/voices.json) holds voice IDs and settings, never audio. "final" is the default narrator;
 # "languages" can pin a different registry voice per language.
-VOICES = json.loads((ROOT / "config" / "voices.json").read_text())
-BACKENDS = ("elevenlabs",)
+VOICES = json.loads((ROOT / "config" / "voices.json").read_text(encoding="utf-8"))
+BACKENDS = ("kokoro", "elevenlabs", "chatterbox")
+# TTS_BACKEND (in .env or the environment): kokoro (default; local, free, pipeline/kokoro_tts.py), chatterbox (the owner's
+# own cloned voice, local, pipeline/chatterbox_tts.py; falls back to Kokoro if it fails) or elevenlabs
+BACKEND = (os.environ.get("TTS_BACKEND") or "kokoro").strip().lower()
+if BACKEND not in BACKENDS:
+    raise SystemExit(f"TTS_BACKEND={BACKEND!r} is not one of {BACKENDS}")
 
 
 def default_voice(lang):
@@ -67,6 +73,11 @@ def resolve_voice(voice, conf):
     'elevenlabs:<id>', a registry key, a voice name or a 20-character voice ID is used as given. Anything else (a free
     description such as "old king, deep voice") maps to a registry voice of the matching gender, the same one every
     time for the same text, so characters keep distinct, stable voices."""
+    if BACKEND == "chatterbox":
+        return "chatterbox", "own-voice"      # one cloned voice: the owner's reference recording
+    if BACKEND == "kokoro":
+        import kokoro_tts
+        return "kokoro", kokoro_tts.resolve(voice, conf.get("_lang", "en"))
     reg = VOICES["voices"]; dv = conf.get("voice") or default_voice(conf.get("_lang", "en"))
     if not voice:
         return "elevenlabs", dv
@@ -224,20 +235,53 @@ def main():
                 else:
                     l.update(chosen=keep[l["scene"]].get("chosen"), takes=keep[l["scene"]].get("takes", []))
     todo = [l for l in lines if l["redo"]]
-    tts = TTS(); regenerated = 0
+    fallback = None
+
+    def to_kokoro(why):
+        """Chatterbox failed: voice the remaining takes with the default Kokoro narrator and say so in voice_qc.json."""
+        nonlocal fallback
+        import kokoro_tts
+        fallback = f"chatterbox failed, used Kokoro {kokoro_tts.default_voice(lang)} instead: {str(why)[:300]}"
+        P("WARNING " + fallback)
+        for l in lines:
+            l["_v"] = kokoro_tts.default_voice(lang)
+        return kokoro_tts.KokoroTTS(), "Kokoro-82M (local, fallback)"
+
+    if BACKEND == "chatterbox":
+        try:
+            import chatterbox_tts
+            tts, engine_name = chatterbox_tts.ChatterboxTTS(), chatterbox_tts.ChatterboxTTS.name
+        except Exception as e:
+            tts, engine_name = to_kokoro(e)
+    elif BACKEND == "kokoro":
+        import kokoro_tts
+        tts, engine_name = kokoro_tts.KokoroTTS(), "Kokoro-82M (local)"
+    else:
+        tts, engine_name = TTS(), "ElevenLabs"
+    regenerated = 0
     for attempt in range(max_tries):
         need = [l for l in todo if not any(t["ok"] for t in l["takes"])]
         if not need:
             break
-        P(f"pass {attempt + 1}: generating {len(need)} scene{'s' * (len(need) != 1)} with ElevenLabs")
+        P(f"pass {attempt + 1}: generating {len(need)} scene{'s' * (len(need) != 1)} with {engine_name}")
+        seeds = [(l.get("_base", 0) + attempt) * 101 + 7 for l in need]
+        batch = None
+        if hasattr(tts, "say_many"):      # Chatterbox: one worker process (one model load) for the whole pass
+            try:
+                batch = tts.say_many([(l["spoken"], s) for l, s in zip(need, seeds)],
+                                     progress=lambda d: P(d["msg"], **{k: v for k, v in d.items() if k != "msg"}))
+            except Exception as e:
+                tts, engine_name = to_kokoro(e)
         for n, l in enumerate(need):
-            seed = (l.get("_base", 0) + attempt) * 101 + 7
-            audio = trim_edges(tts.say(l["spoken"], lang, seed, l["_v"], l["prev"], l["next"]))
+            seed = seeds[n]
+            audio = trim_edges(batch[n] if batch is not None else tts.say(l["spoken"], lang, seed, l["_v"], l["prev"], l["next"]))
             f = takes / f"{l['scene']}-s{seed}.wav"
             sf.write(f, audio, SR)
             l["takes"].append({"file": str(f), "seed": seed, "attempt": attempt})
             regenerated += attempt > 0
             P(f"generated {n + 1}/{len(need)}", pct=round(100 * (n + 1) / len(need)))
+        if hasattr(tts, "unload"):
+            tts.unload()      # free the TTS model before Whisper loads (8 GB machines)
         P(f"pass {attempt + 1}: Whisper-checking {len(need)} take{'s' * (len(need) != 1)}")
         for l in need:
             t = l["takes"][-1]
@@ -257,10 +301,15 @@ def main():
             continue          # --only run: this scene wasn't voiced here, keep its existing wav
         aud = sf.read(l["chosen"], dtype="float32")[0]
         sf.write(out / f"{l['scene']}.wav", np.concatenate([np.zeros(int(0.04 * SR), np.float32), aud, np.zeros(int(0.12 * SR), np.float32)]), SR)
-    used = sorted({voice_entry(l["_v"])["name"] for l in lines})
-    qc = {"mode": a.mode, "model": "ElevenLabs " + VOICES.get("model", "") + " · " + ", ".join(used), "voice": used[0] if len(used) == 1 else used,
+    if BACKEND == "chatterbox" and not fallback:
+        used = ["own voice"]; model_name = "Chatterbox (Resemble AI, MIT) · own cloned voice"
+    elif BACKEND in ("kokoro", "chatterbox"):
+        used = sorted({l["_v"] for l in lines}); model_name = "Kokoro-82M · " + ", ".join(used)
+    else:
+        used = sorted({voice_entry(l["_v"])["name"] for l in lines}); model_name = "ElevenLabs " + VOICES.get("model", "") + " · " + ", ".join(used)
+    qc = {"mode": a.mode, "backend": BACKEND, "model": model_name, "voice": used[0] if len(used) == 1 else used,
           "lang": lang, "lines": len(lines), "regenerated": regenerated + (prev or {}).get("regenerated", 0), "weak_left": weak_left,
-          "untouched": True, "detail": [{k: v for k, v in l.items() if k not in ("redo", "prev", "next")} for l in lines]}
+          "untouched": True, "fallback": fallback, "detail": [{k: v for k, v in l.items() if k not in ("redo", "prev", "next")} for l in lines]}
     (out / "voice_qc.json").write_text(json.dumps(qc, ensure_ascii=False, indent=1), encoding="utf-8")
     P(f"voice done: {len(lines)} scenes, {qc['regenerated']} regenerated, weak left: {len(weak_left)}")
 

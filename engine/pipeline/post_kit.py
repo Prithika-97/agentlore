@@ -104,7 +104,7 @@ def write(board: dict, lang: str, out_base: Path) -> dict:
     kit = build(board, lang)
     # footage licences (CC BY / BY-SA need attribution) go in the caption, never into the frame
     cr = out_base.parent / (out_base.name + ".CREDITS.txt")
-    lines = [l.split(": ", 1)[-1] for l in (cr.read_text().splitlines()[1:] if cr.exists() else []) if l.strip()]
+    lines = [l.split(": ", 1)[-1] for l in (cr.read_text(encoding="utf-8").split("\n\n")[0].splitlines()[1:] if cr.exists() else []) if l.strip()]   # footage section only
     kit["credits"] = lines
     credit_block = ("\n\n" + {"en": "Visuals: ", "hl": "Visuals: "}.get(lang, "चित्र: ") + " | ".join(lines)) if lines else ""
     (out_base.parent / (out_base.name + ".caption.txt")).write_text(kit["caption"] + credit_block + "\n\n" + " ".join(kit["hashtags"]) + "\n")

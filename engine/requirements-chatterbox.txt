@@ -1,0 +1,8 @@
+# Own-voice cloning (.venv-chatterbox): Chatterbox by Resemble AI. Code and weights MIT (huggingface.co/ResembleAI/chatterbox).
+# Separate environment: chatterbox-tts pins torch 2.6 and numpy<2, which cannot share .venv-tts. Runs on the CPU.
+# Licences: chatterbox-tts, resemble-perth, conformer = MIT · s3tokenizer, diffusers, gradio = Apache-2.0.
+chatterbox-tts==0.1.7
+soundfile==0.14.0
+# resemble-perth (the PerTh watermarker) imports pkg_resources, which setuptools 81+ no longer ships; without it
+# Chatterbox fails to start ("'NoneType' object is not callable"). Keep the watermark: pin setuptools.
+setuptools<81

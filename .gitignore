@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# social-agent: files that must never be uploaded
+# (engine/.gitignore adds the engine's own rules on top of these)
+# ---------------------------------------------------------------------------
+
+# Secrets: API keys, OAuth client secrets and tokens live only here
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+client_secret*.json
+token*.json
+credentials*.json
+
+# Personal data: voice recordings (the owner's voice is personal data)
+my_voice.wav
+*.voice-ref.*
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.ogg
+*.aac
+# ...except the engine's own bundled demo assets (upstream, MIT)
+!engine/styles/remotion/public/**/*.mp3
+!engine/styles/explainroo/_audio/**
+
+# Python / Node environments and caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.cache/
+.huggingface/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.bin
+
+# Generated media and working folders
+output/
+voice/
+footage/
+work/
+review/
+drafts/**/*.mp4
+drafts/**/*.mov
+drafts/**/*.jpg
+drafts/**/*.png
+*.mp4
+!engine/samples/**/*.mp4
+
+# Logs (may contain request details); the state JSON files are kept
+state/logs/
+*.log
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Files over 50 MB are blocked by .githooks/pre-commit (git cannot ignore by size)

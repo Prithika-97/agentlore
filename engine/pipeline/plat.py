@@ -21,7 +21,7 @@ def _load_optional_env() -> None:
     for ln in env.read_text(encoding="utf-8", errors="replace").splitlines():
         k, _, v = ln.partition("=")
         v = v.split("#")[0].strip().strip('"').strip("'")
-        if k.strip() in ("REMOTION_CONCURRENCY", "REMOTION_CHUNK", "ASR_BACKEND", "WHISPER_MODEL") and v:
+        if k.strip() in ("REMOTION_CONCURRENCY", "REMOTION_CHUNK", "ASR_BACKEND", "WHISPER_MODEL", "TTS_BACKEND") and v:
             os.environ.setdefault(k.strip(), v)
 
 
