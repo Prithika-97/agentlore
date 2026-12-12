@@ -9,8 +9,9 @@ The repo is **private**. Do all of these before switching it to public (owner's 
       README line that says "all rights reserved".
 - [x] **Keep the engine's licence and credit exactly as they are**: `engine/LICENSE` (MIT, ANI-IN) and the README
       credit naming github.com/ANI-IN/short-video-maker and commit `1dacc41`.
-- [ ] Run the secret scans again (`gitleaks git .` and the checks in the pre-commit hook) over the full history.
-- [ ] Confirm no voice recording, raw weekly recording, `.env`, `secrets/` or token file was ever committed.
+- [x] Run the secret scans again (`gitleaks git .` and the checks in the pre-commit hook) over the full history.
+- [x] Confirm no voice recording, raw weekly recording, `.env`, `secrets/` or token file was ever committed.
 
 Status 2026-12-12: branding removed from all history (31 files), MIT licence added, engine licence and credit kept.
-Scans re-run on the rewritten history before the force-push.
+Scans re-run on all 7 rewritten commits: gitleaks no leaks; personal email 0; audio/.env/secrets/tokens 0; files over 50 MB 0;
+branded objects left in git storage 0.
