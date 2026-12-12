@@ -1,0 +1,18 @@
+flowchart TD
+  U([You ask]) --> M[Model]
+  M -- "tool_use: get_weather" --> APP[Your app]
+  APP -- runs --> T[get_weather tool]
+  T -- result --> APP
+  APP -- tool_result --> M
+  M -- "no tool request" --> F([Final answer: stop])
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px
+  classDef green fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+  classDef amber fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:3px
+  classDef purple fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px
+  classDef teal fill:#ccfbf1,stroke:#0d9488,color:#0f172a,stroke-width:2px
+  class U blue
+  class M amber
+  class APP green
+  class T teal
+  class F purple
+  linkStyle default stroke:#64748b,stroke-width:2px

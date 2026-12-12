@@ -1,8 +1,8 @@
 {
  "titles": [
   {
-   "text": "Anthropic describes an AI agent in one sentence",
-   "pattern": "attribution",
+   "text": "Tools in a loop: how a chatbot becomes an AI agent",
+   "pattern": "plain statement",
    "scores": {
     "clarity": 9,
     "curiosity": 8,
@@ -10,7 +10,7 @@
    }
   },
   {
-   "text": "What is an AI agent? The model, your app, one loop",
+   "text": "What is an AI agent? A model, tools and one loop",
    "pattern": "question",
    "scores": {
     "clarity": 9,
@@ -29,8 +29,8 @@
   }
  ],
  "pick": 0,
- "youtube_description": "Anthropic describes agents as typically just models using tools, based on feedback, in a loop. Here is that loop, step by step.\n\nThree players: the model, your app and a tool such as a weather lookup. The model asks for a tool, your app runs it and sends the result back, and the loop usually ends when the model gives a final answer. Developers often cap the rounds. The 15 degrees in the example is the docs' sample value.\n\nSources:\n- How tool use works (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- Tool use with Claude (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview\n- Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Previous: none, this is the start. Next: Tools: how an agent acts (coming 2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
- "instagram_caption": "Anthropic describes agents as typically just models using tools, based on feedback, in a loop. Model asks, your app runs the tool, repeat, usually until a final answer.\n\nSources: How tool use works and Tool use with Claude (Anthropic docs): platform.claude.com/docs/en/agents-and-tools/tool-use/ ; Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n\nPart 1 of Agentic AI from zero. Next: Tools (2026-12-17).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "youtube_description": "An AI agent is a model in a loop with tools: tools in a loop are what turn a chatbot into an agent. Here it is, step by step.\n\nAnthropic's engineers say agents are typically just models using tools, based on feedback, in a loop. Three players: the model, your app and a tool such as a weather lookup. The model asks for a tool, your app runs it and sends the result back, and the loop usually ends when the model gives a final answer. Developers often cap the rounds. The 15 degrees in the example is the docs' sample value.\n\nSources:\n- Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents\n- How tool use works (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- Tool use with Claude (Anthropic docs): https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview\n\nPart 1 of Agentic AI from zero. Previous: none, this is the start. Next: Tools: how an agent acts (coming 2026-12-17).\nSee the code: The agent loop in 15 lines of code (coming 2026-12-16, Build an agent, step by step).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
+ "instagram_caption": "Tools in one loop are what turn a chatbot into an agent: model asks, your app runs the tool, repeat, usually until a final answer.\nAnthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.\n\nSources: Building effective agents (Anthropic, 2024-12-19): https://www.anthropic.com/engineering/building-effective-agents ; How tool use works and Tool use with Claude (Anthropic docs): platform.claude.com/docs/en/agents-and-tools/tool-use/\n\nPart 1 of Agentic AI from zero. Next: Tools (2026-12-17). See the code: The agent loop in 15 lines of code (2026-12-16).\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #LearnAI",
  "hashtags": [
   "#AIAgents",
   "#AgenticAI",
@@ -49,6 +49,8 @@
  },
  "playlist": "Agentic AI from zero (1-10)",
  "edits": [
-  "Orchestrator 2026-12-12: package fact-check fixes ('usually ends'; 'often cap the rounds'; same in caption)."
+  "Orchestrator 2026-12-12: package fact-check fixes ('usually ends'; 'often cap the rounds'; same in caption).",
+  "Title/Thumbnail 2026-12-12: rewritten for the owner's new hook; no attribution in titles; Anthropic definition attributed in description and caption; added 'See the code' line for 2026-12-16.",
+  "Orchestrator 2026-12-12: hook/title 'This one loop...' -> 'Tools in one loop...' per fact-check (S4 includes tools)."
  ]
 }

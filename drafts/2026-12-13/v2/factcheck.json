@@ -2,124 +2,140 @@
  "date": "2026-12-13",
  "version": "v2",
  "checked_on": "2026-12-12",
- "round": 3,
- "result": "pass",
+ "round": 5,
+ "result": "block",
  "claims": [
   {
    "id": 1,
-   "text": "Anthropic defines an AI agent in one sentence",
-   "where": "hook narration, hook candidate 1",
+   "text": "Hook sentence 1: Tools in one loop are what turn a chatbot into an agent.",
+   "where": "script hook, storyboard narration, hook_candidates[0], title 1, description, caption",
    "source": "S4",
    "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
-   "location": "S4 Agents section; the page's formal definition is 'systems where LLMs dynamically direct their own processes and tool usage'",
+   "location": "S4, Agents section",
    "verdict": "supported",
-   "fix": "Fixed in round 3; verified in script.md and storyboard.json."
+   "fix": "Round-4 fix applied everywhere (grep: no 'This one loop' left except history). Tools now part of the claim; owner's no-hedge call stands."
   },
   {
    "id": 2,
-   "text": "Agents are typically just models using tools, based on feedback, in a loop",
+   "text": "Anthropic's engineers say agents are typically just models using tools, based on feedback, in a loop.",
    "where": "hook narration",
    "source": "S4",
    "quote": "typically just LLMs using tools based on environmental feedback in a loop",
-   "location": "S4 Agents section",
+   "location": "S4",
    "verdict": "supported",
-   "fix": "Drops 'environmental'; acceptable paraphrase, optionally say 'environment feedback'."
+   "fix": ""
   },
   {
    "id": 3,
-   "text": "Model/app/tool roles; model asks, app runs lookup and returns result",
-   "where": "scenes actors/ask/run",
-   "source": "S1, S2",
-   "quote": "Your code runs the operation and sends back a tool_result.",
-   "location": "S2 How tool use works",
+   "text": "Headline 'Chatbot -> *agent*: tools in a loop' (storyboard, UTF-8 arrow OK)",
+   "where": "hook headline",
+   "source": "S4",
+   "quote": "same as claim 1",
+   "location": "S4",
    "verdict": "supported",
    "fix": ""
   },
   {
    "id": 4,
-   "text": "Model cannot know today's weather without a tool",
-   "where": "scene ask",
-   "source": "S1",
-   "quote": "Fresh or external data. Current prices, today's weather ... needs a tool to fetch it.",
-   "location": "S1 When to use tools",
+   "text": "Stop scene, workflow vs agent, CTA, weather example, actors/ask/run/loop (unchanged from round 4)",
+   "where": "script scenes",
+   "source": "S1,S2,S4",
+   "quote": "loop exits on any other stop reason; common to include stopping conditions (such as a maximum number of iterations)",
+   "location": "S1 agentic loop; S4 Agents",
    "verdict": "supported",
-   "fix": ""
+   "fix": "Script otherwise unchanged; no new claims found."
   },
   {
    "id": 5,
-   "text": "In Anthropic's docs example, fifteen degrees and partly cloudy",
-   "where": "scene run",
-   "source": "S2",
-   "quote": "weather = \"15 degrees Celsius, partly cloudy\"  # your weather lookup goes here",
-   "location": "S2 round-trip example",
-   "verdict": "supported",
-   "fix": ""
+   "text": "Description/caption: 'Anthropic's engineers define agents as typically just models using tools, based on feedback, in a loop.'",
+   "where": "youtube_description para 2, instagram_caption line 2",
+   "source": "S4",
+   "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+   "location": "S4",
+   "verdict": "needs-change",
+   "fix": "'define' was ruled out in round 2 (S4's formal definition is 'systems where LLMs dynamically direct their own processes and tool usage'). Replace 'define agents as' with 'say agents are' in both, matching the narration."
   },
   {
    "id": 6,
-   "text": "Read, decide, ask again or answer; final answer instead of tool request usually ends the loop",
-   "where": "scenes loop/stop",
-   "source": "S1",
-   "quote": "The loop exits on any other stop reason (end_turn ...), which means Claude has produced a final answer or stopped for another reason",
-   "location": "S1 agentic loop",
+   "text": "'the loop usually ends when the model gives a final answer'; 'Developers often cap the rounds'",
+   "where": "description, caption",
+   "source": "S1,S4",
+   "quote": "exits on any other stop reason (end_turn, max_tokens); common to include stopping conditions",
+   "location": "S1; S4",
    "verdict": "supported",
-   "fix": ""
+   "fix": "Hedges 'usually'/'often' match the sources."
   },
   {
    "id": 7,
-   "text": "Developers also cap the rounds",
-   "where": "scene stop",
-   "source": "S4",
-   "quote": "it's also common to include stopping conditions (such as a maximum number of iterations)",
-   "location": "S4",
+   "text": "'The 15 degrees in the example is the docs' sample value.'",
+   "where": "description",
+   "source": "S2",
+   "quote": "weather = \"15 degrees Celsius, partly cloudy\"",
+   "location": "S2 example",
    "verdict": "supported",
    "fix": ""
   },
   {
    "id": 8,
-   "text": "Workflow = steps fixed in advance; agent = model chooses its own steps",
-   "where": "scene workflow",
-   "source": "S4",
-   "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths ... Agents ... LLMs dynamically direct their own processes and tool usage",
-   "location": "S4 intro",
+   "text": "Source list and 'Building effective agents (Anthropic, 2024-12-19)'; 3 URLs",
+   "where": "description, caption",
+   "source": "S1,S2,S4",
+   "quote": "Published Dec 19, 2024",
+   "location": "S4 page",
+   "verdict": "supported",
+   "fix": "All URLs opened today, HTTP 200 (S4 redirects to anthropic.com/research/building-effective-agents; tool-use/ path resolves to overview). Caption's short form platform.claude.com/docs/en/agents-and-tools/tool-use/ also opens."
+  },
+  {
+   "id": 9,
+   "text": "Series lines: Part 1 of Agentic AI from zero; Next: Tools: how an agent acts (2026-12-17); playlist 'Agentic AI from zero (1-10)'",
+   "where": "description, caption, playlist",
+   "source": "state/content_calendar.json, state/series.json",
+   "quote": "2026-12-17 ep 2 'Tools: how an agent acts in the world', prev 2026-12-13; playlist 'Agentic AI from zero (1-10)'",
+   "location": "calendar; series.json l.47",
    "verdict": "supported",
    "fix": ""
   },
   {
-   "id": 9,
-   "text": "An agent is typically a model in a loop, with tools",
-   "where": "cta",
-   "source": "S4",
-   "quote": "typically just LLMs using tools ... in a loop",
-   "location": "S4",
+   "id": 10,
+   "text": "'See the code: The agent loop in 15 lines of code (2026-12-16, Build an agent, step by step)'",
+   "where": "description, caption",
+   "source": "state/content_calendar.json",
+   "quote": "'Step 1: the agent loop in about 15 lines of Python'; status planned",
+   "location": "calendar 2026-12-16",
+   "verdict": "needs-change",
+   "fix": "Calendar says 'about 15 lines of Python'. Write 'The agent loop in about 15 lines of Python' in both, or drop the number. Also: the item is still 'planned'; if its title/date changes before posting, update these lines."
+  },
+  {
+   "id": 11,
+   "text": "AI disclosure: 'Voice: AI-generated clone of the creator's own voice.'; youtube_containsSyntheticMedia true; instagram_ai_label true",
+   "where": "description, caption, flags",
+   "source": "CLAUDE.md rule 7",
+   "quote": "Shorts in the cloned voice are labelled AI-generated on both platforms",
+   "location": "CLAUDE.md",
    "verdict": "supported",
    "fix": ""
+  },
+  {
+   "id": 12,
+   "text": "Cover text 'One agent loop'; hashtags #AIAgents #AgenticAI #LLM #LearnAI",
+   "where": "cover, hashtags",
+   "source": "-",
+   "quote": "n/a",
+   "location": "package.json",
+   "verdict": "supported",
+   "fix": "No factual claim; 'One agent loop' matches the diagram."
   }
  ],
  "news_still_current": true,
- "notes": "Round 3 (confirming), 2026-12-12. Round history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines'. R3: 'defines' replaced by 'describes' in script.md hook candidate and hook narration, and in storyboard hook_candidates and hook narration; no 'defines' remains. Rest of draft unchanged and still supported (S1, S2, S4). No new claims introduced.",
  "package": {
-  "checked_on": "2026-12-12",
-  "result": "needs-change",
-  "checks": [
-   {
-    "item": "titles 1-3, cover 'One agent loop', IG caption hook, hashtags, disclosure, URLs, series line",
-    "verdict": "supported",
-    "fix": "Uses 'describes' (not 'defines'), attributed to Anthropic."
-   },
-   {
-    "item": "YouTube description 'the loop ends when the model gives a final answer'; IG 'repeat until a final answer'",
-    "verdict": "needs-change",
-    "fix": "Script says 'usually ends'. Use 'usually ends when the model gives a final answer'; IG: 'repeat until, usually, a final answer'."
-   },
-   {
-    "item": "'Developers also cap the rounds'",
-    "verdict": "needs-change",
-    "fix": "Source says common, not universal: 'Developers often cap the rounds'."
-   }
+  "checked": true,
+  "result": "block",
+  "fixes": [
+   "description+caption: 'define agents as' -> 'say agents are'",
+   "description+caption: 'in 15 lines of code' -> 'in about 15 lines of Python'"
   ],
-  "notes": "4 source URLs plus the platform.claude.com/.../tool-use/ folder link all returned HTTP 200 (2026-12-12). Series line: next episode 2026-12-17 'Tools: how an agent acts in the world' matches content_calendar.json (ep 2, prev 2026-12-13); playlist 'Agentic AI from zero (1-10)' matches series.json. Disclosure flags true (YouTube synthetic media, IG AI label) and the voice line is present. Hashtags consistent.",
-  "fixes_applied": "Orchestrator 2026-12-12: package fact-check fixes ('usually ends'; 'often cap the rounds'; same in caption).",
+  "fixes_applied": "2026-12-12 orchestrator: 'define' -> 'say'; calendar 16 Dec topic updated to the exact 15-line code (no 'about').",
   "result_after_fixes": "pass"
- }
+ },
+ "notes": "Round 5: hook fix verified in script.md, storyboard.json, package.json; script otherwise unchanged. Package: two small wording fixes, all else supported. History: Round 4 (2026-12-12). Reopened S1 and S4 live. Only claim 2 needs a change (hook sentence 1 + headline + hook candidate 1). Earlier history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines' (now 'say'); R3 passed. Package check earlier required 'usually ends when the model gives a final answer' and 'Developers often cap the rounds' in the description/IG caption; re-verify those in the package."
 }

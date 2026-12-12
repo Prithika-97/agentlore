@@ -66,6 +66,14 @@ class ChatterboxTTS:
                 env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
                 p = subprocess.Popen([str(venv_python()), str(ROOT / "pipeline" / "chatterbox_worker.py"), str(jf)], cwd=ROOT, env=env,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                # Time limit (CHATTERBOX_MAX_MIN, default 30): CPU cloning is slow (~17 min per 60 s on a 7 GB PC).
+                # Past the limit the worker is stopped; the caller falls back to Kokoro. Finished takes stay cached.
+                import threading
+                limit_min = float(os.environ.get("CHATTERBOX_MAX_MIN") or 30)
+                timed_out = threading.Event()
+                def _stop():
+                    timed_out.set(); p.kill()
+                timer = threading.Timer(limit_min * 60, _stop); timer.daemon = True; timer.start()
                 tail = []
                 for line in p.stdout:
                     line = line.rstrip(); tail = (tail + [line])[-15:]
@@ -75,7 +83,10 @@ class ChatterboxTTS:
                             self.stats = d
                         elif progress:
                             progress(d)
-                if p.wait() != 0:
+                rc = p.wait(); timer.cancel()
+                if timed_out.is_set():
+                    raise RuntimeError(f"Chatterbox stopped after the {limit_min:g}-minute limit (CHATTERBOX_MAX_MIN)")
+                if rc != 0:
                     raise RuntimeError("Chatterbox worker failed: " + " | ".join(l for l in tail if not l.startswith("@@C"))[-600:])
         out = []
         for t, s in items:

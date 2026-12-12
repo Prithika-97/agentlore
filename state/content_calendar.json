@@ -34,7 +34,8 @@
    "weekly_link": "foundation",
    "research_ref": "foundation (official docs, not in trends.json)",
    "versions_for_owner": 2,
-   "priority": "first impression"
+   "priority": "first impression",
+   "chosen_version": "v2 (owner, 2026-12-12), hook rewritten by owner; v1's code walk-through moved to 2026-12-16"
   },
   {
    "date": "2026-12-14",
@@ -95,7 +96,7 @@
    "status": "planned",
    "series": "Build an agent, step by step",
    "episode": 1,
-   "topic": "Step 1: the agent loop in about 15 lines of Python",
+   "topic": "The agent loop in 15 lines of code",
    "one_idea": "One while-loop around one model call and one tool function is a working agent.",
    "concrete_example": "The report agent (the project for every step): one tool read_note, loop until no tool_use, print the answer; code from the official tool-use round trip; code linked in description.",
    "level": "builder",

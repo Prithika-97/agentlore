@@ -1,0 +1,306 @@
+{
+ "title": "Build an agent #1: the loop in 15 lines",
+ "slug": "build-agent-1-loop-code",
+ "topic": "Step 1: the agent loop in about 15 lines of Python",
+ "hook_pattern": "callback-promise",
+ "region": "global",
+ "style_hint": "dev-screen",
+ "series": "Build an agent, step by step",
+ "episode": 1,
+ "links": {
+  "previous_episode": "2026-12-13"
+ },
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "Last time, the loop. Today, the code.",
+    "format": "callback-promise",
+    "fit": 93
+   },
+   {
+    "hook": "Fifteen lines. That is the whole loop, in six steps.",
+    "format": "number-promise",
+    "fit": 88
+   },
+   {
+    "hook": "Your first agent step is one while loop.",
+    "format": "claim",
+    "fit": 82
+   },
+   {
+    "hook": "Watch a model ask your code to run a function.",
+    "format": "demonstration",
+    "fit": 80
+   },
+   {
+    "hook": "Where does the loop check if the model is done?",
+    "format": "question",
+    "fit": 76
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "narration": {
+    "en": "Last time, the loop. Today, the code. Fifteen lines, in six steps."
+   },
+   "headline": {
+    "en": "Last time: loop. Now: *code*"
+   },
+   "icon": "repeat",
+   "dev": {
+    "kind": "diagram",
+    "step": -1,
+    "chapter": "BUILD AN AGENT #1",
+    "title": "episode-1-loop",
+    "nodes": [
+     {
+      "label": "Ask the model",
+      "sub": "messages.create",
+      "icon": "brain",
+      "cue": "loop",
+      "mono": true
+     },
+     {
+      "label": "Run the tool",
+      "sub": "your code",
+      "icon": "code",
+      "cue": "code"
+     },
+     {
+      "label": "Send result back",
+      "sub": "then ask again",
+      "icon": "repeat",
+      "cue": "Fifteen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "narration": {
+    "en": "Line one is a while loop. It runs while stop_reason equals tool_use. That field says why the model stopped."
+   },
+   "headline": {
+    "en": "Line 1: the *while*"
+   },
+   "icon": "repeat",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 1 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "while response.stop_reason == \"tool_use\":",
+     "    tool_use = next(b for b in response.content",
+     "                    if b.type == \"tool_use\")"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     1
+    ],
+    "focus_cue": "stop_reason"
+   }
+  },
+  {
+   "id": "find",
+   "role": "payoff",
+   "narration": {
+    "en": "Inside, find the tool_use block in the reply. It holds a tool name and its input. That is the model asking you to call a function."
+   },
+   "headline": {
+    "en": "Find the *tool_use*"
+   },
+   "icon": "search",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 2 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "while response.stop_reason == \"tool_use\":",
+     "    tool_use = next(b for b in response.content",
+     "                    if b.type == \"tool_use\")"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     2,
+     3
+    ],
+    "focus_cue": "tool_use",
+    "type_from": 3
+   }
+  },
+  {
+   "id": "run",
+   "role": "payoff",
+   "narration": {
+    "en": "Your code runs that function. The model never does. It only asks."
+   },
+   "headline": {
+    "en": "Your code *runs it*"
+   },
+   "icon": "play",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 3 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "    tool_use = next(b for b in response.content",
+     "                    if b.type == \"tool_use\")",
+     "    result = run_tool(tool_use.name, tool_use.input)"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     3
+    ],
+    "focus_cue": "runs",
+    "type_from": 2
+   }
+  },
+  {
+   "id": "save",
+   "role": "payoff",
+   "narration": {
+    "en": "Now add the model's reply to messages, as the assistant turn."
+   },
+   "headline": {
+    "en": "Save the *reply*"
+   },
+   "icon": "save",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 4 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "    result = run_tool(tool_use.name, tool_use.input)",
+     "    messages.append({\"role\": \"assistant\",",
+     "                     \"content\": response.content})"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     2,
+     3
+    ],
+    "focus_cue": "assistant",
+    "type_from": 1
+   }
+  },
+  {
+   "id": "result",
+   "role": "payoff",
+   "narration": {
+    "en": "Then answer with a tool_result block. Its tool_use_id says which request you answer. Its content is what your function returned."
+   },
+   "headline": {
+    "en": "Answer with *tool_result*"
+   },
+   "icon": "reply",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 5 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "    messages.append({\"role\": \"user\", \"content\": [{",
+     "        \"type\": \"tool_result\",",
+     "        \"tool_use_id\": tool_use.id,",
+     "        \"content\": json.dumps(result)}]})"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     2,
+     3,
+     4
+    ],
+    "focus_cue": "tool_result"
+   }
+  },
+  {
+   "id": "again",
+   "role": "payoff",
+   "narration": {
+    "en": "Last, call the model again with the longer history. Then back to the top."
+   },
+   "headline": {
+    "en": "Ask *again*"
+   },
+   "icon": "repeat",
+   "dev": {
+    "kind": "ide",
+    "step": -1,
+    "chapter": "STEP 6 OF 6",
+    "file": "agent.py",
+    "tabs": [
+     "agent.py"
+    ],
+    "code": [
+     "    response = client.messages.create(",
+     "        model=MODEL, max_tokens=1024, tools=tools,",
+     "        tool_choice={\"type\": \"auto\",",
+     "                     \"disable_parallel_tool_use\": True},",
+     "        messages=messages)"
+    ],
+    "type_until": 0.6,
+    "focus": [
+     1
+    ],
+    "focus_cue": "again"
+   }
+  },
+  {
+   "id": "out",
+   "role": "cta",
+   "narration": {
+    "en": "Any other stop reason ends the loop. Here it is end_turn: a final answer. Next time: a second tool, and a step limit."
+   },
+   "headline": {
+    "en": "Loop ends on *end_turn*"
+   },
+   "icon": "octagon",
+   "dev": {
+    "kind": "terminal",
+    "step": -1,
+    "chapter": "THE RESULT",
+    "cwd": "~/agent",
+    "cmds": [
+     {
+      "cue": "other",
+      "lines": [
+       "# sample output",
+       "!pause 0.5",
+       "!ok The current weather in San Francisco is 15 degrees Celsius with partly cloudy skies.",
+       "!dim # stop_reason is end_turn"
+      ]
+     },
+     {
+      "cue": "Next",
+      "lines": [
+       "!dim # next: a second tool and a step limit"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

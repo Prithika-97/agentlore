@@ -1,10 +1,13 @@
-# Fact-check v2 2026-12-13 (round 3)
+# Fact-check v2 2026-12-13 (round 5, with package)
 
-Result: PASS. All 9 claims supported.
+Result: BLOCK (two wording fixes in the package; script passes).
 
-Round 3 (confirming), 2026-12-12. Round history: R1/R2 fixed 'usually a final answer', 'chatbot without tools', 'typically'; R2 blocked on 'Anthropic defines'. R3: 'defines' replaced by 'describes' in script.md hook candidate and hook narration, and in storyboard hook_candidates and hook narration; no 'defines' remains. Rest of draft unchanged and still supported (S1, S2, S4). No new claims introduced.
+Script: hook fix "Tools in one loop are what turn a chatbot into an agent." and headline "Chatbot -> agent: tools in a loop" are present in script.md, storyboard.json (narration, headline, hook_candidates) and package.json. No other script changes; all 9 earlier claims still supported.
 
+Package fixes:
+1. Description and Instagram caption: "Anthropic's engineers define agents as typically just..." -> "say agents are typically just..." (round 2 ruled out "define").
+2. Description and caption: "The agent loop in 15 lines of code" -> "The agent loop in about 15 lines of Python" (calendar 2026-12-16 wording; item still planned).
 
-## Package check (2026-12-12)
+Supported: title options, "usually ends"/"often cap" hedges, 15 degrees sample value, 3 source URLs (all open, HTTP 200), series lines (Part 1, next 2026-12-17, playlist), AI-disclosure line and both flags, cover text, hashtags.
 
-Result: needs-change. URLs all open (HTTP 200); series line, playlist, disclosure flags and hashtags are correct. Fixes needed before approval: Script says 'usually ends'. Use 'usually ends when the model gives a final answer'; IG: 'repeat until, usually, a final answer'.; Source says common, not universal: 'Developers often cap the rounds'.
+History: R1-R3 hedges and 'defines'; R3 passed; R4 hook fix; R5 package.
