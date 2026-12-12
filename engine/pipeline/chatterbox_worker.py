@@ -6,7 +6,8 @@ exits, so all of its memory is returned before Whisper and the render start.
 
 JOB.json: {"reference": "<wav>", "jobs": [{"text": "...", "seed": 7, "out": "<path>.wav"}, ...]}
 Each take: float32 mono WAV at the model's native rate (24 kHz), exactly as Chatterbox delivers it with its default
-settings (exaggeration 0.5, cfg_weight 0.5): no speed, pitch, pause or EQ change. A new seed is a genuinely new take
+settings (exaggeration 0.5, cfg_weight 0.5) unless the owner picked one expressiveness setting (job/env
+CHATTERBOX_EXAGGERATION, CHATTERBOX_CFG_WEIGHT): no speed, pitch, pause or EQ change. A new seed is a genuinely new take
 (Chatterbox samples its speech tokens). Outputs carry Resemble AI's inaudible PerTh watermark.
 Weights: ResembleAI/chatterbox (MIT). Runs on the CPU.
 """
@@ -64,7 +65,8 @@ def main():
         t = time.time()
         torch.manual_seed(int(j["seed"]))
         with torch.inference_mode():
-            wav = model.generate(j["text"])
+            kw = {k: float(j.get(k, job[k])) for k in ("exaggeration", "cfg_weight") if k in j or k in job}   # owner-chosen, else defaults
+            wav = model.generate(j["text"], **kw)
         a = wav.detach().cpu().numpy().astype(np.float32).reshape(-1)
         os.makedirs(os.path.dirname(os.path.abspath(j["out"])), exist_ok=True)
         sf.write(j["out"], a, model.sr, subtype="FLOAT")

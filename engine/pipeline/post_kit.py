@@ -85,9 +85,9 @@ def build(board: dict, lang: str) -> dict:
     caption = f"{hook}\n\n{payline}\n\n{q} 👇"
     topic = f"{board.get('title', '')} {board.get('topic', '')} " + " ".join(T(s) for s in sc)
     niches = _niches(topic)
+    # agentlore: no fixed niche tag lists (they put #apollo11 on a wildfire video). Hashtags come only from the topic's own
+    # names and terms below; the real set comes from the Title & Thumbnail agent via the storyboard's instagram block.
     tags = []
-    for n in niches:                       # up to 3 per niche so every niche is represented
-        tags += ((HI_NICHE.get(n, []) if lang == "hi" else []) + NICHE.get(n, []))[:3 if len(niches) > 1 else 6]
     # names / acronyms from the topic itself (MCP, OpenAI...) and, for Hindi/Hinglish, the English script when it exists
     topic_txt = f"{board.get('topic', '')} {board.get('title', '')}"
     acr = ["#" + a.lower() for a in re.findall(r"\b[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*\b", topic_txt) if len(a) >= 2]
@@ -96,7 +96,7 @@ def build(board: dict, lang: str) -> dict:
     if lang in ("hi", "hl"):
         acr += ["#techinhindi"] if "tech" in niches else []
     tags = list(dict.fromkeys(tags[:8] + acr)) + _proper_tags(board, lang, " ".join(s["narration"]["en"] if isinstance(s["narration"], dict) and "en" in s["narration"] else T(s) for s in sc) + " " + board.get("title", ""))
-    tags = list(dict.fromkeys(tags + ["#reels"]))[:12]      # a focused set: niche + the names in the story + #reels
+    tags = list(dict.fromkeys(tags))[:8]      # only names/terms from the topic itself
     return {"caption": caption, "hashtags": tags, "source": "fallback from the script (no instagram block in the storyboard)"}
 
 

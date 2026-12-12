@@ -18,6 +18,7 @@ import { edtech } from './EdTech';
 import { devScreen } from './DevScreen';
 import { protocolMap } from './ProtocolMap';
 import { agentFloor } from './AgentFloor';
+import { loreMap } from './LoreMap';
 
 export const STYLES: Record<string, StyleDef> = {
   'kinetic-typography': kinetic,
@@ -39,4 +40,5 @@ export const STYLES: Record<string, StyleDef> = {
   'dev-screen': devScreen,
   'protocol-map': protocolMap,
   'agent-floor': agentFloor,
+  'lore-map': loreMap,
 };

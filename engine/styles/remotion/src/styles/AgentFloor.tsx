@@ -506,7 +506,8 @@ const Scene_: React.FC<SceneProps> = ({ scene, index }) => {
   );
 };
 
-const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => <><RunBar props={props} /><Timeline props={props} /></>;
+// agentlore: top run bar removed (owner, 2026-12-12: no status bar at the top)
+const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => <><Timeline props={props} /></>;
 
 export const agentFloor: StyleDef = {
   Scene: Scene_, Background: Canvas, Overlay,

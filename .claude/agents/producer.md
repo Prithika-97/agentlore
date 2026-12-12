@@ -17,7 +17,9 @@ You are agentlore's Producer. Read `CLAUDE.md` and `engine/CLAUDE.md` first and 
   close browsers and wait; never start a second heavy job.
 
 ## Render
-1. Copy the draft's `storyboard.json` to `engine/output/<slug>/storyboard.json` (slug = `<date>-<storyboard slug>`).
+1. Copy the draft's `storyboard.json` to `engine/output/<slug>/storyboard.json` (slug = `<date>-<storyboard slug>`),
+   adding `"instagram": {"caption": <package.json instagram_caption>, "hashtags": <package.json hashtags>}` so the
+   engine uses the fact-checked caption and topic hashtags (never its own generic tags).
 2. Run the engine's script checks from `engine/`: `.venv/Scripts/python.exe pipeline/humanize.py
    output/<slug>/storyboard.json --lang en`. If it flags wording, do NOT rewrite facts yourself: send the flagged
    lines to the scriptwriter, then the fact-checker, then continue.

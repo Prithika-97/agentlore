@@ -428,6 +428,20 @@
    "source": "styles/remotion/src/styles/AgentFloor.tsx",
    "captionKey": "#a5b4fc",
    "supersample": 2
+  },
+  "lore-map": {
+   "n": 30,
+   "engine": "remotion",
+   "group": "Explainer",
+   "label": "Lore map (agentlore: self-building architecture diagram)",
+   "music": "tech",
+   "uses": "per scene lore: {kind: diagram|code|split, sketch, label, source, keep, nodes[{id,label,sub,icon,x,y,cue,step,c}], edges[{from,to,label,cue,label_cue,c,bend}], cam[{cue,node,zoom}], recap, code{lines,focus[{cue,line}]}, split{left,right}} (docs/storyboard.md, lore-map)",
+   "desc": "agentlore's own explainer: an architecture diagram that builds itself as the narration names each part (icon nodes pop in on their word, curved arrows draw, packets travel along them with tool_use / tool_result labels), the camera zooms into the part being explained and pulls back for a recap; large phone-readable code panels with line highlight; split screens; sketch scenes for intuition. All text inside the Shorts/Reels safe zone, own caption band, no top bar.",
+   "best_for": "agentic AI explainers: agent loops, tool use, architectures, any process with parts that talk to each other",
+   "assets": "None: everything is drawn in code (Inter and JetBrains Mono, bundled)",
+   "source": "styles/remotion/src/styles/LoreMap.tsx",
+   "captionKey": "#fbbf24",
+   "supersample": 2
   }
  },
  "_about": "Central style registry. One entry per style: n (gallery order), engine, group, label, desc (what it looks like), best_for (intended use), uses (storyboard fields it reads), music (default bed), assets, sample, example_storyboard, source, optional supersample (render at N x and scale down: sharper small text, slower composite) and optional qc_not_applied ({check: reason}) for quality checks that do not fit the style's design. docs/styles.md is generated from this file: run `python3 video.py styles-doc` after editing. `default` is the style `video.py script` uses when --style is not given.",

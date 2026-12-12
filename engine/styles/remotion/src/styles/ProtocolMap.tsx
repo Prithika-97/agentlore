@@ -829,7 +829,8 @@ const Rail: React.FC<{ props: VideoProps }> = ({ props }) => {
     })}
   </div>;
 };
-const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => <><Rail props={props} /><Inspector props={props} /></>;
+// agentlore: chapter/progress rail removed (owner, 2026-12-12)
+const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => <><Inspector props={props} /></>;
 
 export const protocolMap: StyleDef = {
   Scene: Scene_, Background: World, Overlay,

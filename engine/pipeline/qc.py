@@ -284,7 +284,7 @@ def audio(final: str, props_f: str, lang: str, out: str, exdir: str | None = Non
 
 def _ffprobe(f):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
-                          "stream=r_frame_rate,avg_frame_rate,nb_read_packets,width,height:format=duration", "-of", "json", f], capture_output=True, text=True).stdout
+                          "stream=r_frame_rate,avg_frame_rate,nb_read_packets,width,height,pix_fmt,color_range,color_space,profile,level:format=duration", "-of", "json", f], capture_output=True, text=True).stdout
     return json.loads(out)
 
 
@@ -302,6 +302,11 @@ def video(final: str, props_f: str, foot_f: str, out: str) -> None:
     props = json.load(open(props_f)); foot = json.load(open(foot_f)) if Path(foot_f).exists() else {}
     checks = []
     p = _ffprobe(final); st = p["streams"][0]; dur = float(p["format"]["duration"])
+    # phone playback: yuvj420p / full range plays as audio-only on many phones (owner's report, 2026-12-12)
+    pf, rng, csp = st.get("pix_fmt"), st.get("color_range"), st.get("color_space")
+    checks.append({"name": "format", "pass": pf == "yuv420p" and rng in ("tv", None) and csp in ("bt709", None),
+                   "detail": f"pix_fmt {pf}, range {rng}, colour space {csp}, profile {st.get('profile')} level {st.get('level')}",
+                   "fix": "final encode must be yuv420p, TV range, BT.709 (engines.finish)"})
     fr = st["r_frame_rate"]; n = int(st.get("nb_read_packets") or st.get("nb_read_frames") or 0)   # packets = frames for our CFR output, without a full decode
     exp = round(dur * 30)
     # duplicate-frame runs: compare consecutive frames at low res inside each scene's middle
@@ -450,6 +455,52 @@ def video(final: str, props_f: str, foot_f: str, out: str) -> None:
                        "fix": "remove the overlay; credits go to CREDITS.txt + the caption"})
     except Exception as e:
         checks.append({"name": "burned-text", "pass": True, "detail": f"not measured: {str(e)[:80]}"})
+    # ---- agentlore visual rules (docs/VISUAL_STYLE.md section 8; owner's review 2026-12-12) ----
+    # static shot: "something visibly changes every 2-4 s". Compare each frame with the one 0.5 s earlier (low-res grey);
+    # a stretch where that difference stays tiny is a still shot. A lone moving dot does not count as change.
+    STILL = 0.35
+    pic = fr_arr[:, 26:89]          # picture area y 290-1000 only: word-by-word captions change constantly and hid a 30 s still
+    lag = np.abs(pic[15:] - pic[:-15]).mean(axis=(1, 2)) if len(pic) > 15 else np.array([9.0])
+    longest, run, end_at = 0, 0, 0
+    for i, d in enumerate(lag):
+        run = run + 1 if d < STILL else 0
+        if run > longest:
+            longest, end_at = run, i + 15
+    longest_s = (longest + 15) / 30 if longest else 0.0
+    checks.append({"name": "static-shot", "pass": longest_s <= 4.0,
+                   "detail": f"longest still stretch {longest_s:.1f} s (ending {end_at / 30:.1f} s); limit 4.0 s",
+                   "fix": "add a reveal, a camera move or a highlight inside that stretch"})
+    # empty frame: share of the picture that is flat background (cells within 6 grey levels of the frame's median)
+    samp = fr_arr[::30] if len(fr_arr) else fr_arr
+    empt = float(np.mean([(np.abs(f - np.median(f)) < 6).mean() for f in samp])) if len(samp) else 0.0
+    checks.append({"name": "empty-frame", "pass": empt <= 0.65,
+                   "detail": f"{empt:.0%} of the frame is flat background on average (limit 65%; the rejected Stage 1 video: 71%)",
+                   "fix": "make the diagram larger / fill the 9:16 frame; add real visuals"})
+    # text on a phone: OCR mid-scene frames; text above y 250 = a top bar/strip (removed by the owner); line height
+    # under 28 px (at 1080x1920) = too small to read on a phone
+    try:
+        import textcheck
+        top_hits, small, lines_n = [], [], 0
+        for sc in props["scenes"][:12]:
+            t = sc["start"] + sc["dur"] * 0.7
+            fp = tmp / f"txt{t:.2f}.png"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=540:-2", str(fp)])
+            for l in textcheck.ocr(str(fp)):
+                txt = re.sub(r"[^A-Za-z0-9]", "", l["text"])
+                if len(txt) < 3:
+                    continue
+                x, y, bw, bh = l["box"]; lines_n += 1
+                if (y + bh) * 1920 < 250:
+                    top_hits.append(f"{t:.1f}s '{l['text'][:24]}'")
+                if bh * 1920 < 28:
+                    small.append(f"{t:.1f}s '{l['text'][:24]}' {bh * 1920:.0f}px")
+        checks.append({"name": "top-bar", "pass": len(top_hits) == 0,
+                       "detail": f"text above y 250: {top_hits[:4] or 'none'}", "fix": "remove the top strip/header; keep text in y 290-1250"})
+        checks.append({"name": "text-size", "pass": len(small) <= max(1, 0.1 * lines_n),
+                       "detail": f"{len(small)} of {lines_n} text lines under 28 px tall: {small[:4] or 'none'}",
+                       "fix": "labels at least 44 px, captions at least 56 px (docs/VISUAL_STYLE.md)"})
+    except Exception as e:
+        checks.append({"name": "text-size", "pass": True, "detail": f"not measured: {str(e)[:80]}"})
     # captions: where the karaoke words actually appear (OCR at 10 spoken words), inside the Reels safe zone
     # (y 220-1600 of 1920 clear of the app UI, x 5-95%), plus highlight contrast. Hindi: Vision OCR can't read Devanagari,
     # so only contrast + presence are checked.

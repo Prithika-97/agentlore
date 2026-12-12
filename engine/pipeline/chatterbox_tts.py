@@ -39,6 +39,23 @@ def _ref_hash(p: Path) -> str:
     return hashlib.md5(p.read_bytes()).hexdigest()[:12]
 
 
+
+def _expr() -> dict:
+    """The owner's chosen expressiveness (owner request 2026-12-12: warmer, less monotone). One setting for every Short,
+    picked by the owner from side-by-side samples; set in .env as CHATTERBOX_EXAGGERATION / CHATTERBOX_CFG_WEIGHT.
+    Unset = Chatterbox defaults (0.5 / 0.5)."""
+    out = {}
+    for k, env in (("exaggeration", "CHATTERBOX_EXAGGERATION"), ("cfg_weight", "CHATTERBOX_CFG_WEIGHT")):
+        v = os.environ.get(env)
+        if v:
+            out[k] = float(v)
+    return out
+
+
+def _expr_key() -> list:
+    e = _expr()
+    return [e] if e else []      # default settings keep the old cache keys
+
 class ChatterboxTTS:
     name = "Chatterbox (own voice, local)"
 
@@ -52,7 +69,7 @@ class ChatterboxTTS:
         self.stats = {}
 
     def _cache(self, text, seed):
-        h = hashlib.md5(json.dumps(["chatterbox-0.1.7", self.refh, text, int(seed)], ensure_ascii=False).encode()).hexdigest()[:16]
+        h = hashlib.md5(json.dumps(["chatterbox-0.1.7", self.refh, text, int(seed)] + _expr_key(), ensure_ascii=False).encode()).hexdigest()[:16]
         return ROOT / "output" / ".cache" / "chatterbox" / f"{h}.wav"
 
     def say_many(self, items, progress=None):
@@ -62,7 +79,7 @@ class ChatterboxTTS:
         if todo:
             with tempfile.TemporaryDirectory() as td:
                 jf = Path(td) / "job.json"
-                jf.write_text(json.dumps({"reference": str(self.ref), "jobs": todo}, ensure_ascii=False), encoding="utf-8")
+                jf.write_text(json.dumps({"reference": str(self.ref), "jobs": todo, **_expr()}, ensure_ascii=False), encoding="utf-8")
                 env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
                 p = subprocess.Popen([str(venv_python()), str(ROOT / "pipeline" / "chatterbox_worker.py"), str(jf)], cwd=ROOT, env=env,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")

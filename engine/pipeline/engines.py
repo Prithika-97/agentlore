@@ -348,7 +348,9 @@ def finish(video: Path, audio_src: Path, out: Path, log: Path, sharpen: bool = T
     else:
         venc = ["-c:v", "libx264", "-preset", mp["x264_preset"], "-crf", mp["crf"],
                 *(["-x264-params", mp["x264_params"]] if mp.get("x264_params") else []),   # aq-mode 3: no banding on dark/parchment gradients
-                "-profile:v", "high", "-level", rp.get("level", "4.2"), "-g", "60", "-bf", "2"]
+                "-profile:v", "high", "-level", rp.get("level", "4.1"), "-g", "60", "-bf", "2",
+                "-maxrate", "40M", "-bufsize", "60M",                     # stays inside High@4.1 limits on any CRF
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     m = run(["ffmpeg", "-hide_banner", "-i", audio_src, "-vn", "-af", "highshelf=f=7000:g=-1.5,loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
     js = json.loads(m[m.rfind("{"): m.rfind("}") + 1])
     ln = (f"highshelf=f=7000:g=-1.5,loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
@@ -360,7 +362,11 @@ def finish(video: Path, audio_src: Path, out: Path, log: Path, sharpen: bool = T
         vf.append("hqdn3d=1.2:1.2:3:3")
     if sharpen:
         vf.append("unsharp=5:5:0.45:3:3:0.0")
+    # Phone-safe colour: Remotion frames arrive full-range (yuvj420p, BT.601 tags), which many phone players refuse
+    # (audio plays, picture does not). Convert to limited/TV range BT.709 and plain yuv420p; tag the stream to match.
+    vf.append("scale=out_range=tv:out_color_matrix=bt709:flags=lanczos")
     vf.append("format=yuv420p")
+    vf.append("setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709")
     out.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", audio_src, "-map", "0:v:0", "-map", "1:a:0", "-vf", ",".join(vf),
          *venc, "-r", "30",

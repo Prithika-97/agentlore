@@ -7,7 +7,7 @@
   "cinematic": {"desc": "most search variety and 4 auto-fix rounds", "scale": 1, "x264_preset": "veryslow", "crf": "13", "x264_params": "aq-mode=3:psy-rd=1.0,0.15", "qc": true, "rounds": 4, "footage_queries": 0}
  },
  "resolutions": {
-  "1080": {"desc": "1080x1920", "scale": 1, "final_encoder": "x264", "level": "4.2"},
+  "1080": {"desc": "1080x1920", "scale": 1, "final_encoder": "x264", "level": "4.1"},
   "4k":   {"desc": "2160x3840: Remotion renders at 2x (text and shapes stay vector-sharp; photos are scaled up)", "scale": 2, "final_encoder": "hevc_videotoolbox", "vt_quality": 75, "level": "5.1"}
  },
  "concurrency": "auto",

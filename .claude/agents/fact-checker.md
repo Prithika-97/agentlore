@@ -31,3 +31,8 @@ help the script sound good.
 ```
 and `factcheck.md` (a short readable summary for the owner: claims checked, any changes, result).
 `result` is `pass` only if every claim is `supported`. Never mark something supported because it is "commonly known".
+
+## Wording check (every draft and package)
+Run `python tools/phrase_check.py drafts/<date>`. Any hit is a BLOCK with the exact replacement wording (plain,
+specific words). Also block an invented personal story (the owner's experiences are only those in state/series.json
+notes or told to us), and any scene that presents an illustration as real data without an "illustration" label.

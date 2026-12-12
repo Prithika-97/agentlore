@@ -162,3 +162,29 @@ carry briefs and summaries between panes) · `topo` (pattern diagram: `nodes`, `
 (`big` count-up, `bars`, `note`, `source`) · `list` · `groups` · `split` · `chips` · `table` (with `bad` cells and a `stamp`).
 Small text that would be unreadable is avoided by design: panes show names, not long labels; keep log lines under ~32 characters
 in worker panes. Never use the keys `en`, `hi` or `hl` inside `af` (they are read as translations).
+
+## lore-map: a self-building architecture diagram (agentlore)
+
+`--style lore-map`. Per scene `lore`:
+
+```json
+{"kind": "diagram", "sketch": false, "label": "illustration", "source": "Source: …", "keep": true, "c": "violet",
+ "nodes": [{"id": "model", "label": "Model", "sub": "Claude", "icon": "brain", "x": 410, "y": 100, "cue": "model", "c": "violet", "step": 1}],
+ "edges": [{"from": "model", "to": "app", "cue": "request", "label": "1 · tool_use", "label_cue": "call", "c": "violet", "bend": 0.3, "lx": 0, "ly": 0}],
+ "cam": [{"cue": "cannot", "node": "model", "zoom": 1.3}, {"cue": "request", "node": "all"}],
+ "recap": "cue or seconds"}
+```
+
+- Coordinates are inside the stage box (820 × 550; screen x 65–885, y 450–1000). Node centre at (x, y); keep 160 px+
+  between centres, at most 7 nodes. Labels ≤ 6 words (46 px), subs are 32 px.
+- `cue` = a spoken word (`"tool#2"` = its 2nd use) or seconds. Nodes pop on their cue; edges draw, then a packet
+  travels them; edge labels land on `label_cue`.
+- `keep: true` carries every node and arrow of the earlier scenes (no re-reveal); their labels come back only in the
+  recap. Re-listing an existing arrow with a new label keeps it drawn.
+- `cam` zooms on a node (others dim) and `"all"` pulls back. `recap` pulls back and shows every label.
+- `kind: "code"`: `code: {file, lines (≤ 5, ≤ 30 chars, 44 px), focus: [{cue, line: n | [n, m]}], type_from, line_gap}`.
+- `kind: "split"`: `split: {left: {title, icon, c, cue, points: [{text, cue}]}, right: {…}}`.
+- `sketch: true` draws the scene hand-made (paper, wobbly lines, handwriting) for intuition beats; `label:
+  "illustration"` marks a non-data picture (required when a scene is not real data).
+- Icons: Lucide names (brain, app-window, cloud-sun, wrench, database, server, user, globe, message-circle, repeat,
+  circle-check, list-ordered, timer). Never a company logo.

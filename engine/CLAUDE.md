@@ -38,7 +38,9 @@ works through Claude Code (slash commands below) or the terminal (`video.py`).
 
 - **ElevenLabs key:** never ask the user to paste it into chat, never print or log it. The user puts
   `ELEVENLABS_API_KEY=...` in `.env` or runs `python3 video.py voices key` in their own terminal.
-- **Voices are used exactly as the backend delivers them** (ElevenLabs, Kokoro or Chatterbox defaults). Never add voice settings (speed, stability), never
+- **Voices are used exactly as the backend delivers them** (ElevenLabs, Kokoro or Chatterbox defaults; one exception: the
+  owner's own chosen Chatterbox expressiveness, `CHATTERBOX_EXAGGERATION` / `CHATTERBOX_CFG_WEIGHT` in `.env`, picked from
+  side-by-side samples). Never add other voice settings (speed, stability), never
   speed up, slow down, re-pace, cut pauses or re-EQ the narration. QC may only request a new take.
 - **Official ElevenLabs voices** are in `config/voices.json`; users may add their own by voice ID. Never clone a real
   person's voice, with one exception: `TTS_BACKEND=chatterbox` clones the **channel owner's own voice** from their own

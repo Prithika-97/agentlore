@@ -2,6 +2,26 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Visual overhaul, part 1 (2026-12-12)
+
+From the owner's review of the Stage 1 test video (docs/next-visuals.md).
+- **Plays on phones:** the final encode was full-range `yuvj420p` (picture missing on many phones). Now `yuv420p`,
+  TV range, BT.709 tags, H.264 High 4.1, `+faststart`; new QC check `format` fails anything else.
+- **No top bar:** the "EXPLAINED …" strip, progress segments and role chip are gone from edtech; agent-floor's run bar
+  and protocol-map's progress rail too.
+- **Hashtags from the topic:** the engine no longer adds fixed niche tags (#apollo11 on a wildfire video); the Producer
+  passes the fact-checked caption and hashtags from the Title & Thumbnail agent.
+- **New style `lore-map`:** a diagram that builds as the narration names each part (icon nodes, drawn arrows, moving
+  packets, `tool_use` / `tool_result` labels, camera zoom, step numbers, recap), big code panels, split screens, sketch
+  scenes for intuition, "illustration" labels, own caption band; everything inside the Shorts/Reels safe zone.
+- **Research:** docs/VISUAL_STYLE.md (what top explainers do, with sources; our numeric rules). 1 vidIQ call (5 credits).
+- **New QC checks:** `static-shot` (still picture > 4 s; it catches the rejected video's 7.7 s still), `empty-frame`,
+  `top-bar`, `text-size`, `format`.
+- **Human voice:** `tools/phrase_check.py` bans AI-sounding phrases (Scriptwriter and Fact-Checker must run it);
+  Scriptwriter rules for natural speech; Chatterbox expressiveness can be set once by the owner
+  (`CHATTERBOX_EXAGGERATION`, `CHATTERBOX_CFG_WEIGHT`) after comparing samples (`pipeline/voice_samples.py`).
+- 13 Dec redesigned in lore-map. Not yet done: style test render, voice samples, sound effects (needs memory).
+
 ## Stage 3: writing layer (2026-12-12)
 
 - Agents: Scriptwriter, Fact-Checker, Visual Designer, Title & Thumbnail; command `/draft <date>`; local Mermaid

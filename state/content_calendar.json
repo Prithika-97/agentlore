@@ -17,7 +17,7 @@
    "format": "explainer",
    "hook_pattern": "question",
    "hook": "Is a chatbot an agent? Not until it can do this one loop.",
-   "style_hint": "agent-floor",
+   "style_hint": "lore-map",
    "different_angle": "Original loop diagram plus 'where the stop happens'; the numbered path starts here (gap: ordered learning path, agent loop with diagram).",
    "sources": [
     {

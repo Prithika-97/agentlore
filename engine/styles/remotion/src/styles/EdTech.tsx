@@ -157,20 +157,10 @@ const Overlay: React.FC<{ props: VideoProps }> = ({ props }) => {
   sc.words.forEach((w, k) => { cur.push(w); if (/[,.?!:।]$/.test(w.w) || cur.length >= 5 || k === sc.words.length - 1) { chunks.push(cur); cur = []; } });
   const ci = chunks.findIndex((c, k) => t >= c[0].s - 0.05 && (k === chunks.length - 1 || t < chunks[k + 1][0].s - 0.05));
   const ch = ci >= 0 && t < chunks[ci][chunks[ci].length - 1].e + 0.9 ? chunks[ci] : null;
-  const brand = ((props as any).brand || 'EXPLAINED').toUpperCase(); const series = ((props as any).series || plain(props.title || '')).toUpperCase().split(' ').reduce((a: string, w: string) => (a.length + w.length + 1 <= 24 ? (a ? a + ' ' : '') + w : a), '');
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: '#000', opacity: dim }} />
-      <div style={{ position: 'absolute', left: EDGE, right: EDGE, top: 104, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: '0.3em', color: C.text }}>{brand}</div>
-        <div style={{ fontFamily: MONO, fontWeight: 400, fontSize: 24, letterSpacing: '0.24em', color: C.mono }}>{series}</div>
-      </div>
-      <div style={{ position: 'absolute', left: EDGE, right: EDGE, top: 152, display: 'flex', gap: 8 }}>
-        {Array.from({ length: 6 }).map((_, k) => { const p = clamp((T / props.duration) * 6 - k); return <div key={k} style={{ flex: 1, height: 5, borderRadius: 3, background: '#2A2F2E', overflow: 'hidden' }}><div style={{ width: `${p * 100}%`, height: '100%', background: C.text }} /></div>; })}
-      </div>
-      <div style={{ position: 'absolute', left: EDGE, top: 184, display: 'inline-flex', alignItems: 'center', gap: 12, padding: '9px 22px', borderRadius: 999, border: `2px solid ${hexA(R.c, 0.7)}`, background: hexA(R.c, 0.08) }}>
-        <div style={{ width: 11, height: 11, borderRadius: 6, background: R.c }} /><MonoLabel c={R.c} size={21}>{R.chip[HI() ? 1 : 0]}</MonoLabel>
-      </div>
+      {/* agentlore: no top status bar, progress segments or role chip (owner, 2026-12-12) */}
       {ch ? <div style={{ position: 'absolute', left: EDGE, right: EDGE, top: 1462, textAlign: 'center', fontFamily: INTER, fontWeight: 600, fontSize: 54, lineHeight: 1.2, textShadow: '0 2px 12px rgba(0,0,0,.6)' }}>
         {ch.map((x, k) => <span key={k} style={{ color: t >= x.s - 0.03 ? C.text : C.textU }}>{x.w}{k < ch.length - 1 ? ' ' : ''}</span>)}</div> : null}
     </AbsoluteFill>
