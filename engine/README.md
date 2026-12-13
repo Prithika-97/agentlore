@@ -1,6 +1,5 @@
-# Short Video Maker
+# agentlore engine
 
-[![cross-platform self-test](https://github.com/ANI-IN/short-video-maker/actions/workflows/selftest.yml/badge.svg)](https://github.com/ANI-IN/short-video-maker/actions/workflows/selftest.yml)
 ![platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
@@ -52,8 +51,8 @@ prompts you can copy.
 
 ```bash
 # 1. Clone
-git clone https://github.com/ANI-IN/short-video-maker.git
-cd short-video-maker
+git clone https://github.com/Prithika-97/agentlore.git
+cd agentlore/engine
 
 # 2. Install (one command: checks your tools, creates the Python environments, downloads the render engines
 #    and the speech-timing model with resume)

@@ -41,8 +41,8 @@ The setup is one script, [`install.py`](../install.py) (Python standard library 
 
 ```bash
 brew install python@3.12 node ffmpeg git
-git clone https://github.com/ANI-IN/short-video-maker.git
-cd short-video-maker
+git clone https://github.com/Prithika-97/agentlore.git
+cd agentlore/engine
 ./setup.sh
 ```
 
@@ -58,13 +58,13 @@ winget install Git.Git
 Close the terminal, open a new one, then:
 
 ```bat
-git clone https://github.com/ANI-IN/short-video-maker.git
-cd short-video-maker
+git clone https://github.com/Prithika-97/agentlore.git
+cd agentlore/engine
 setup.cmd
 ```
 
 When installing Python from python.org instead, tick **Add python.exe to PATH**. Keep the project in a short path
-(for example `C:\code\short-video-maker`) to stay clear of Windows' 260-character path limit inside `node_modules`.
+(for example `C:\code\agentlore`) to stay clear of Windows' 260-character path limit inside `node_modules`.
 
 ### Linux (Ubuntu/Debian)
 
@@ -72,8 +72,8 @@ When installing Python from python.org instead, tick **Add python.exe to PATH**.
 sudo apt update
 sudo apt install -y python3.12 python3.12-venv ffmpeg git curl
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
-git clone https://github.com/ANI-IN/short-video-maker.git
-cd short-video-maker
+git clone https://github.com/Prithika-97/agentlore.git
+cd agentlore/engine
 ./setup.sh
 ```
 
@@ -127,7 +127,7 @@ account with API credits. Run `/login` inside Claude Code to switch accounts lat
 ### Use it in this project
 
 ```bash
-cd short-video-maker
+cd agentlore/engine
 claude
 ```
 

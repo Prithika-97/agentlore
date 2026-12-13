@@ -1,4 +1,4 @@
-"""Short Video Maker: one command for everything, on macOS, Windows and Linux.
+"""agentlore engine: one command for everything, on macOS, Windows and Linux.
 
 Run it with the Python you installed (it switches to the project's own environments by itself):
   macOS / Linux : python3 video.py <command> ...

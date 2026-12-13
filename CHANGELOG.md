@@ -2,6 +2,21 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Layout zones, README rewrite (2026-12-13)
+
+- **Text no longer overlaps diagrams.** New `engine/styles/remotion/src/lib/zones.ts` gives every element its own band
+  in the 1080x1920 frame (headline, source line, stage, captions; top 250 px and bottom 350 px kept clear for the
+  apps' UI). `lore-map` fits everything into its band: diagrams are laid out once per run of scenes, spread apart
+  and/or drawn with smaller discs until no name tag or arrow label touches another, then scaled to the stage (never
+  cropped); the camera highlights instead of zooming; name tags and arrow labels wrap to 2 lines; captions, headline,
+  cards and code shrink to fit; long code lines wrap with an indent. Tested on two stress-test Shorts and the Escrow
+  Short (frames in engine/output/layout-tests/, not in git). Docs and the visual designer's rules updated.
+- README rewritten in my own words: what the channel teaches (incl. the AI for Earth series), the pipeline with a
+  Mermaid diagram, the real tech stack, Windows setup, status and roadmap. Telegram approval and posting are marked
+  as planned.
+- The engine is now called "agentlore engine" in its docs; clone commands point to this repo. The engine's original
+  LICENSE file is kept unchanged.
+
 ## First Short: Escrow paper, first full render (2026-12-12/13)
 
 - Script cut to 60 s (151 words, 7 scenes), fact-check PASS; package updated (title "581 attacks worked. Then none got
@@ -91,9 +106,9 @@ From the owner's review of the Stage 1 test video (docs/next-visuals.md).
 ## Stage 1: engine + local voices (2026-12-12)
 
 **Engine**
-- Imported the video engine from [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) (MIT) at
-  commit `1dacc41` (2026-12-09) into `engine/` as normal files. The first commit of this repo is that upstream
-  state (minus the branded files removed before going public); every change after it is ours.
+- Imported an open-source MIT-licensed video engine into `engine/` as normal files (2026-12-09); its original
+  LICENSE is kept in `engine/LICENSE`. The first commit of this repo is that imported state (minus the branded files
+  removed before going public); every change after it is mine.
 - Windows setup: Node.js 26 LTS, ffmpeg 9.1, Visual C++ runtime 14.52 (PyTorch needs a recent one), `setup.cmd`.
 - Turned off the upstream company logo (`config/brand.json` `default: off`): this channel uses no third-party logo.
 

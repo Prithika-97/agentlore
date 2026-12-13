@@ -1,169 +1,165 @@
 # agentlore
 
-A multi-agent system that makes one short vertical video a day about **agentic AI and space/Earth-observation data**,
-explained simply, and publishes it to YouTube Shorts and Instagram Reels **after a human approves it**. A weekly
-long-form video, recorded by the channel owner, gets the same research, packaging and approval workflow.
+A multi-agent system that researches and makes a daily Short (posting coming soon) teaching agentic AI in depth,
+including how agents work with real space and Earth-observation data.
 
-Everything runs on one Windows PC with free, local, open-source tools. The only paid service is the owner's existing
-Claude Pro plan, which runs the agents through Claude Code.
+## Why I built it
 
-> The project folder on the owner's PC is still `C:\Users\hi\social-agent` (renaming it would break the Python
-> environments); the GitHub repo and the project are called **agentlore**.
->
-> **Status:** Stages 1–2 done (engine and local voices; research layer with a 14-day calendar). Plan for the rest: [docs/PLAN.md](docs/PLAN.md).
-> Changes per stage: [CHANGELOG.md](CHANGELOG.md).
+Most AI content stops at "what is an agent". I want to teach how agents actually work (the loop, the protocols,
+the failure modes, the papers behind them) in more depth than most creators go, and do it every single day. Making
+a well-researched, fact-checked, animated Short by hand every day isn't sustainable, so I automated the daily grind and
+kept the parts that need judgement for myself: picking the angle, and approving every video before it goes out.
+
+## What the channel teaches
+
+Every Short teaches one specific thing that people who already use or build agents may not know, with a concrete
+example and its source. The topics run as series, each with its own playlist:
+
+| Series | What it covers |
+|---|---|
+| Agents in production | failure modes, security results, cost and latency trade-offs |
+| MCP and protocols | what the Model Context Protocol and other agent protocols actually send |
+| Paper in 60 seconds | one new paper, one result, and its limits |
+| Agents in the news: what it means for you | a release or announcement, checked against the official source on the day |
+| Build an agent, step by step | real code, a few lines at a time |
+| **AI for Earth** | agents working with NASA and other open Earth-observation data, such as wildfire detections from NASA FIRMS and satellite data search through NASA Earthdata |
+
+Once a week I also record a long-form video that goes deeper into one of these.
 
 ## How it works
 
+Each stage is an agent (a Claude Code subagent in `.claude/agents/`) or a step of the video engine in `engine/`. They
+hand work to each other through files in `state/` and `drafts/`.
+
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart LR
-  subgraph R["Research"]
-    RS["Research agents<br/>topics + calendar"]
-  end
-  subgraph D["Daily loop"]
-    DS["Daily Short<br/>write · check · render"]
-  end
-  subgraph W["Weekly loop"]
-    WV["Weekly video<br/>brief · you record · edit"]
-  end
-  subgraph A["Approval"]
-    AP{{"✅ YOUR APPROVAL<br/>on Telegram"}}
-  end
-  subgraph L["Publish & learn"]
-    PU["Publish<br/>YouTube + Instagram"]
-    AN["Analytics"]
-  end
-  RS --> DS
-  RS --> WV
-  DS --> AP
-  WV --> AP
-  AP -->|approve| PU
-  AP -.->|changes| DS
-  PU --> AN
-  AN -.->|feedback| RS
-  classDef research fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#0f172a
-  classDef daily fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a
-  classDef weekly fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a
-  classDef approval fill:#fbbf24,stroke:#b45309,stroke-width:4px,color:#111827,font-weight:bold
-  classDef publish fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#0f172a
-  style R fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-  style D fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
-  style W fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
-  style A fill:#fffbeb,stroke:#b45309,stroke-width:4px,color:#78350f
-  style L fill:#f0fdfa,stroke:#0d9488,stroke-width:2px,color:#134e4a
-  linkStyle default stroke:#64748b,stroke-width:2px
-  class RS research
-  class DS daily
-  class WV weekly
-  class AP approval
-  class PU,AN publish
+  A["Trend & topic research<br/>new papers, releases, gaps"] --> B["14-day content calendar"]
+  B --> C["Script"]
+  C --> D["Fact-check<br/>every claim needs a source"]
+  D --> E["Diagram & visuals"]
+  E --> F["Voice<br/>my cloned voice"]
+  F --> G["Video render + QC"]
+  G --> H{"My approval<br/>on Telegram"}
+  H -->|approve| I["Post at the best time<br/>YouTube Shorts + Instagram Reels"]
+  H -.->|changes| C
+  classDef planned stroke-dasharray: 6 4
+  class H,I planned
 ```
 
-Nothing is published without the owner's ✅ on Telegram; no reply means no post. The detailed agent diagram
-is in [docs/PLAN.md](docs/PLAN.md#1-architecture).
+Dashed boxes are planned and not built yet (see [Status](#status-and-roadmap)).
 
-| Part | What it is |
+1. **Research.** `trend-researcher` finds what's new in agentic AI (papers, framework releases, protocol changes) and
+   in space and Earth-observation data, and ranks it as Short topics with sources. Once a week,
+   `competitor-gap-analyst` studies other AI-education channels to find what nobody explains well, and
+   `timing-strategist` sets the posting times.
+2. **Plan.** `curriculum-architect` turns the topics into series and a 14-day calendar
+   (`state/content_calendar.json`). It rotates format and hook so no two Shorts in a row look alike.
+3. **Script.** `scriptwriter` writes one Short (45–90 s) around one idea and one concrete example, with an engine
+   storyboard. `tools/phrase_check.py` blocks stock AI phrasing.
+4. **Fact-check.** `fact-checker` opens every source and blocks any claim it can't support. Unsupported claims get
+   cut, not softened.
+5. **Visuals and packaging.** `visual-designer` designs the diagram that builds itself on screen as I say each part.
+   `title-thumbnail` writes the titles, description, hashtags and cover, and these get fact-checked too.
+6. **Voice and render.** `producer` runs the engine: my cloned voice, a Whisper re-listen that compares what was said
+   with the script, the Remotion animation, an ffmpeg encode that plays on phones, and the QC checks (timing, cuts,
+   pronunciation, text size, overlaps, still shots, format). A video that fails QC isn't handed over.
+7. **Approval and posting** (planned). The finished Short goes to me on Telegram. Nothing posts without my approval,
+   and no reply means no post. Approved Shorts go out through the official YouTube and Instagram APIs at the
+   scheduled time, labelled as AI-generated because the voice is cloned.
+
+## Tech stack
+
+| Part | What I use |
 |---|---|
-| `.claude/agents/` | The agents (Claude Code subagents): research, script, fact-check, design, production, publishing, analytics |
-| `.claude/commands/` | Slash commands such as `/daily`, `/approve <date>`, `/reject <date> <reason>` (built in later stages) |
-| `engine/` | The video engine: script → storyboard → voice → Whisper check → audio mix → Remotion → ffmpeg → 13 QC checks |
-| `state/` | Content calendar, posted history, analytics, cost log (logs are not uploaded) |
-| `drafts/`, `review/`, `weekly/` | Scripts and sources; videos waiting for approval; the weekly long-form workflow |
+| Agents | [Claude Code](https://claude.com/claude-code) subagents and slash commands (`.claude/`), running on my Claude Pro plan |
+| Research sources | alphaXiv (papers) and vidIQ (YouTube/Instagram research) through their Claude connectors; official docs, changelogs and release notes |
+| Voice | [Chatterbox](https://github.com/resemble-ai/chatterbox) (cloned from my own recording, runs locally on the CPU); [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) as the fallback |
+| Speech check | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (Whisper) |
+| Animation | [Remotion](https://www.remotion.dev/) 4, React 18, TypeScript, lucide-react icons; my own `lore-map` style |
+| Encoding | ffmpeg (H.264 High, yuv420p, BT.709) |
+| QC | numpy, scipy, librosa, PyTorch + transformers, RapidOCR (on-screen text) |
+| Diagram previews | Mermaid CLI (`tools/mermaid`) |
+| Runtime | Windows 11, Python 3.12, Node.js LTS, all local except Claude |
 
-### Voice backends
+## Setup and run (Windows)
 
-Chosen with `TTS_BACKEND` in `engine/.env`. All three go through the same Whisper re-listen check and QC; the
-narration is used exactly as the model delivers it (no speed, pause or EQ changes).
-
-| `TTS_BACKEND` | Voice | Runs | Licence |
-|---|---|---|---|
-| `kokoro` (default) | Kokoro-82M, narrator `af_heart` | locally, CPU | Apache-2.0 |
-| `chatterbox` | the owner's own voice, cloned from `my_voice.wav` (never uploaded); falls back to Kokoro if it fails | locally, CPU, own environment | MIT |
-| `elevenlabs` | ElevenLabs voices (upstream engine's original backend) | cloud, needs an API key | commercial service |
-
-Every video's `CREDITS.txt` names the voice. Cloned-voice videos are labelled as AI-generated when published.
-
-Measured on the owner's PC (7.4 GB RAM, CPU only) with `py video.py tts-bench`, same 19 s line:
-
-| Backend | Total | Model load | Speech | Speed | Peak RAM | Whisper |
-|---|---|---|---|---|---|---|
-| Kokoro `af_heart` | 36 s | 19 s | 16 s | 0.8× real time | 1.46 GB | 0 errors |
-| Chatterbox (own voice) | 5 min 51 s | 60 s | 4 min 46 s | 15.6× real time | 3.46 GB | 0 errors |
-
-A 60 s script therefore needs about 1 minute of voice time with Kokoro and about 17 minutes with Chatterbox.
-
-## Setup on Windows
-
-1. Install the tools (one time), in PowerShell:
+1. Install the tools once, in PowerShell, then reopen PowerShell:
    ```
    winget install --id Git.Git -e
    winget install --id Python.Python.3.12 -e
    winget install --id OpenJS.NodeJS.LTS -e
    winget install --id Gyan.FFmpeg -e
-   winget install --id Microsoft.VCRedist.2015+.x64 -e     # PyTorch needs a recent Visual C++ runtime
+   winget install --id Microsoft.VCRedist.2015+.x64 -e
    ```
-   Close and reopen PowerShell afterwards.
-2. Install the engine (Python environments, animation engine, speech models):
+2. Install the engine (Python environments, Remotion, speech models) and check it:
    ```
    cd engine
-   setup.cmd                 # add:  py install.py --chatterbox   for the own-voice backend (about 2.5 GB more)
-   py video.py doctor        # every required item should say OK
-   py video.py selftest      # offline end-to-end check
+   setup.cmd
+   py install.py --chatterbox     # the voice-cloning environment (about 2.5 GB)
+   py video.py doctor             # every required item should say OK
+   py video.py selftest           # offline end-to-end check
    ```
-3. Choose and test the voice:
-   ```
-   py video.py kokoro-voices test        # same line in 3 voices -> engine/output/voice-test/
-   py video.py kokoro-voices use af_heart
-   py video.py tts-bench                 # time + peak RAM of each local voice
-   ```
-4. Own voice (optional): put a clean 10–35 s recording at `my_voice.wav` (next to this README) and set
-   `TTS_BACKEND=chatterbox` in `engine/.env`.
+3. Put a clean 15–30 s recording of your voice at `my_voice.wav` in the repo root. It's git-ignored and never leaves
+   the PC.
+4. Create `engine/.env` (git-ignored) from `engine/.env.example`. The variables it reads:
 
-### Low-memory settings (7–8 GB RAM)
+   | Variable | What it does |
+   |---|---|
+   | `TTS_BACKEND` | `chatterbox` (cloned voice), `kokoro` (default) or `elevenlabs` |
+   | `CHATTERBOX_EXAGGERATION`, `CHATTERBOX_CFG_WEIGHT` | optional voice expressiveness; I leave them unset |
+   | `CHATTERBOX_MAX_MIN` | time limit for one voice job, in minutes |
+   | `WHISPER_MODEL` | speech-check model; `small` fits in 7–8 GB of RAM |
+   | `ASR_BACKEND` | optional override for the Whisper backend |
+   | `REMOTION_CONCURRENCY`, `REMOTION_CHUNK` | render parallelism; `1` on a low-memory PC |
+   | `ELEVENLABS_API_KEY` | only needed for the `elevenlabs` backend (I don't use it) |
 
-These lines in `engine/.env` keep a render inside 7 GB:
+5. Turn on the pre-commit hook that blocks keys, `.env` files, audio and large files:
+   `git config core.hooksPath .githooks`
+
+**Daily run.** I open Claude Code in the repo folder each morning and run:
 
 ```
-WHISPER_MODEL=small        # speech check model (default large-v3-turbo needs more RAM)
-REMOTION_CONCURRENCY=1     # draw one frame at a time
+/research-daily              # what's new in the last 48 h; tops up the 14-day calendar
+/draft 2026-12-14            # script → fact-check → visuals → titles, into drafts/<date>/
 ```
 
-The voice model is unloaded before Whisper and the render start (Chatterbox runs as its own short-lived process).
-Never run two renders at once, and close heavy apps before a render. A 55 s video takes about 16 minutes on such a PC.
+Then I ask the `producer` agent to make the video for that date. It renders into `review/<date>/` with a short report,
+and I watch it there. On Mondays, `/research-weekly` runs the deep research (competitors, curriculum, posting times).
+To render a storyboard directly:
 
-## Safety rules
+```
+cd engine
+py video.py make output/<name>/storyboard.json --style lore-map --lang en --mode fast --name <name>
+```
 
-- **Human approval gate:** nothing is published until the owner runs `/approve <date>`.
-- **Secrets** live only in `engine/.env` and `secrets/` (both git-ignored). `.githooks/pre-commit` blocks keys, tokens,
-  `.env` files, audio recordings and files over 50 MB; enable it once with `git config core.hooksPath .githooks`.
-- **The owner's voice recording and raw weekly recordings never leave this PC.**
-- Official APIs only (YouTube Data API v3, Instagram Graph API); no browser automation or scraping.
-- No unverified claims, no misleading clickbait; every claim has a source in the description.
+The PC has 7 GB of RAM, so only one heavy job (voice, Whisper or render) runs at a time.
 
-## Credits
+## Status and roadmap
 
-- **Video engine:** [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) by ANI-IN, MIT licence,
-  imported at commit `1dacc41` (2026-12-09). Its licence is kept in [engine/LICENSE](engine/LICENSE); its own
-  third-party credits are in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md). Thank you, ANI-IN.
-- **Kokoro-82M** by hexgrad: [huggingface.co/hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0.
-  Text-to-phoneme: misaki (Apache-2.0), spaCy (MIT), eSpeak NG (GPL-3.0, used as a local tool).
-- **Chatterbox** by Resemble AI: [github.com/resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox), MIT;
-  outputs carry Resemble's PerTh watermark.
-- **Whisper** by OpenAI (MIT), run with [faster-whisper](https://github.com/SYSTRAN/faster-whisper) by SYSTRAN (MIT).
-- **Remotion** for animation: Remotion License, free (including commercial use) for individuals and for-profit
-  organisations with up to 3 employees; a company licence is needed beyond that.
-  **ffmpeg** (LGPL/GPL) for encoding, **explainroo** (MIT) for explainer styles.
+**Works now**
+- Research agents, the weekly deep research and a 14-day calendar of builder-level topics with sources
+- `/draft`: script, fact-check, diagram and packaging, with the phrase and variety checks
+- The engine renders a Short in my cloned voice with the `lore-map` style, QC checks and phone-safe encoding
+- Secrets and recordings stay out of git (`.gitignore` and the pre-commit hook)
 
-## Licence: what is mine and what is from the original engine
+**Next**
+- Publishing through the YouTube Data API v3 and Instagram Graph API, with the AI-generated label on both
+- Telegram approval from my phone, and `/daily`, `/approve`, `/reject` to run the whole day in one go
+- The weekly long-form video workflow (brief, my recording, edit, 9:16 cut-downs)
+- Analytics feeding back into topics and posting times
+- Light sound design on diagram reveals
 
-| Part | Author | Licence |
-|---|---|---|
-| Everything outside `engine/` (agents, commands, docs, hooks, state formats) | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
-| New files inside `engine/`: `pipeline/kokoro_tts.py`, `kokoro_voices.py`, `chatterbox_tts.py`, `chatterbox_worker.py`, `tts_bench.py`, `requirements-kokoro.txt`, `requirements-chatterbox.txt` | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
-| Changes to existing engine files (voice backends, `doctor`, `selftest`, settings, docs); see `git log -- engine` | Prithika Kumarasamy | MIT, [LICENSE](LICENSE) |
-| The rest of `engine/`: the video engine from [ANI-IN/short-video-maker](https://github.com/ANI-IN/short-video-maker) @ `1dacc41` | ANI-IN | MIT, [engine/LICENSE](engine/LICENSE) (kept unchanged) |
+## Built with
 
-The first commit of this repository is the upstream engine minus 31 files that showed third-party company branding
-(Dexity / Interview Kickstart); `git log -p` from there shows every change made here. Third-party tools and models
-keep their own licences (see Credits).
+- The video engine in `engine/` is adapted from an open-source, MIT-licensed project; its original licence is kept
+  in [engine/LICENSE](engine/LICENSE), and its third-party credits are in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md).
+- **Chatterbox** by Resemble AI (MIT); its outputs carry Resemble's PerTh watermark. **Kokoro-82M** by hexgrad
+  (Apache-2.0). **Whisper** by OpenAI (MIT) via faster-whisper by SYSTRAN (MIT).
+- **Remotion** is free for individuals and companies with up to 3 employees; larger companies need a company licence.
+  **ffmpeg** (LGPL/GPL).
+- My own code (everything outside `engine/` plus my changes inside it) is MIT, see [LICENSE](LICENSE).
+
+## Contact
+
+[LinkedIn: linkedin.com/in/prithikakumarasamy](https://www.linkedin.com/in/prithikakumarasamy) ·
+[GitHub: Prithika-97](https://github.com/Prithika-97)

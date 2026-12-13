@@ -1,4 +1,4 @@
-# Short Video Maker: guide for Claude Code
+# agentlore engine: guide for Claude Code
 
 This repository makes finished 9:16 videos (Reels / Shorts) on the user's own computer: script → ElevenLabs narration →
 animated style or licensed footage → word-by-word captions → music → quality-checked MP4. There is no web app: the user

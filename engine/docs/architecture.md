@@ -1,6 +1,6 @@
 # Architecture
 
-Short Video Maker is a local toolchain driven from Claude Code or the terminal: one command (`video.py`), a Python
+The agentlore engine is a local toolchain driven from Claude Code or the terminal: one command (`video.py`), a Python
 pipeline and two render engines, all on your computer (macOS, Windows or Linux). There is no web server. Outside services:
 ElevenLabs for narration (always), Openverse/Wikimedia Commons for footage (footage styles only), and Claude through
 Claude Code for research and script writing (`/make-video`).

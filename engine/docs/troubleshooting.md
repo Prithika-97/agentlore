@@ -46,7 +46,7 @@ Start with `python3 video.py doctor` (Windows: `py video.py doctor`): it shows w
 |---|---|
 | `claude: command not found` | Install it ([Setup: Claude Code](setup.md#claude-code)) and open a new terminal. Windows also needs Git for Windows. |
 | "Not logged in" / authentication error | Run `claude` and sign in, or `/login` inside Claude Code. |
-| The slash commands don't appear | Start Claude Code **inside the project folder** (`cd short-video-maker && claude`); the commands live in `.claude/commands/`. |
+| The slash commands don't appear | Start Claude Code **inside the project folder** (`cd agentlore/engine && claude`); the commands live in `.claude/commands/`. |
 | Claude Code asks permission for every command | When asked, allow `python3 video.py:*` (Windows `py video.py:*`) for this project. |
 | `/make-video` web research fails | Your Claude Code plan or settings may not allow web search; give it the facts yourself, or use `/video-from-script`. |
 | Claude Code asks for the API key | Don't paste it in chat. Put it in `.env` or run `python3 video.py voices key` in your own terminal. |

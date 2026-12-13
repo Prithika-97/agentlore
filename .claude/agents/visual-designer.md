@@ -27,10 +27,11 @@ Every number shown on screen must come from `factcheck.json` claims marked `supp
 
 ## Default style: lore-map (owner, 2026-12-12)
 Unless the calendar or variety rule says otherwise, design the Short in `lore-map` (engine/docs/storyboard.md,
-"lore-map"): a diagram that builds as the narration names each part, packets on the arrows, camera zoom on the part
-being explained, step numbers, a full recap at the end. Mix in one `sketch` scene for the intuition beat and a `split`
-for comparisons. Rules (docs/VISUAL_STYLE.md section 8): something changes every 2-4 s, nothing outside y 290-1250, labels
-44 px+, code ≤ 5 lines, an everyday example before the technical diagram, real visuals (docs screenshots without logos,
+"lore-map"): a diagram that builds as the narration names each part, packets on the arrows, a highlight on the part
+being explained (`cam`; it never zooms), step numbers, a full recap at the end. Mix in one `sketch` scene for the intuition beat and a `split`
+for comparisons. Rules (docs/VISUAL_STYLE.md section 8): something changes every 2-4 s; the engine keeps every element in its zone
+(engine/styles/remotion/src/lib/zones.ts: top 250 px and bottom 350 px clear) and fits diagrams to the stage, so keep
+node names short (1-2 words) and at most 7 nodes so text stays 44 px+; code ≤ 5 lines, an everyday example before the technical diagram, real visuals (docs screenshots without logos,
 terminal output, NASA/ESA data with licence) where they exist, `label: "illustration"` on anything that is not real data.
 Consecutive Shorts still differ: vary the layout, sketch/clean balance and scene kinds, and use another engine style
 when the previous Short was lore-map with a similar layout.

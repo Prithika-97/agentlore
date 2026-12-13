@@ -4,7 +4,7 @@ Repository layout, configuration files, supported platforms, render speed, and s
 
 ## Repository structure
 ```text
-short-video-maker/
+engine/
 ├── video.py                    ★ the one command (doctor, selftest, styles, voices, script, make, list, samples, ...)
 ├── install.py                  setup for every OS (run by setup.sh / setup.cmd)
 ├── setup.sh · setup.cmd        setup launchers: macOS/Linux · Windows
@@ -95,10 +95,10 @@ pronunciation hints (`say`): [docs/storyboard.md](storyboard.md).
 
 - **macOS (Apple Silicon M2, 8 GB):** full end-to-end videos with real ElevenLabs narration, all 27 style previews,
   the three explainer reels, `doctor` and `selftest`.
-- **Windows, macOS and Linux:** the [CI workflow](../.github/workflows/selftest.yml) runs on every push: a clean install
+- **Windows, macOS and Linux:** the [CI workflow](../.github/workflows/selftest.yml) defines the cross-platform check: a clean install
   with `install.py`, `video.py doctor --no-key`, the CLI, and `video.py selftest` (script → storyboard, Whisper with
-  word timings, OCR, explainroo, a Remotion render through headless Chromium, an ffmpeg encode). See the badge at the
-  top and the [Actions tab](https://github.com/ANI-IN/short-video-maker/actions).
+  word timings, OCR, explainroo, a Remotion render through headless Chromium, an ffmpeg encode). In this repo it does not
+  run automatically (GitHub only runs workflows from the repository root); run `py video.py selftest` locally instead.
 - **Not run in CI:** the ElevenLabs narration step and full video renders, because they need a paid API key and spend
   credits. That code is the same Python on every system; after setup, run
   `python3 video.py script examples/scripts/what-is-an-api.txt --title "Test" --mode fast` once to confirm it on your machine.

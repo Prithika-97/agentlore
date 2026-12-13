@@ -171,18 +171,26 @@ in worker panes. Never use the keys `en`, `hi` or `hl` inside `af` (they are rea
 {"kind": "diagram", "sketch": false, "label": "illustration", "source": "Source: …", "keep": true, "c": "violet",
  "nodes": [{"id": "model", "label": "Model", "sub": "Claude", "icon": "brain", "x": 410, "y": 100, "cue": "model", "c": "violet", "step": 1}],
  "edges": [{"from": "model", "to": "app", "cue": "request", "label": "1 · tool_use", "label_cue": "call", "c": "violet", "bend": 0.3, "lx": 0, "ly": 0}],
- "cam": [{"cue": "cannot", "node": "model", "zoom": 1.3}, {"cue": "request", "node": "all"}],
+ "cam": [{"cue": "cannot", "node": "model"}, {"cue": "request", "node": "all"}],
  "recap": "cue or seconds"}
 ```
 
-- Coordinates are inside the stage box (820 × 550; screen x 65–885, y 450–1000). Node centre at (x, y); keep 160 px+
-  between centres, at most 7 nodes. Labels ≤ 6 words (46 px), subs are 32 px.
+- **Layout zones** (`styles/remotion/src/lib/zones.ts`, 1080 × 1920): headline y 260–440 (≤ 3 lines, font shrinks
+  to fit) · source/"illustration" line y 448–488 · stage y 500–1270 · captions y 1290–1550 (≤ 2 lines, font shrinks,
+  dark backing + shadow) · x 60–940. The top 250 px and bottom 350 px stay clear for the platforms' own UI. Nothing
+  is drawn outside its zone.
+- Coordinates are a sketch of the arrangement in an 820 × 550 space. The engine places every node of a run of `keep`
+  scenes once (so nothing jumps), spreads nodes apart and/or uses smaller discs until no disc, name tag or arrow
+  label touches another, then scales the whole diagram to fit the stage. Name tags (56 px) and arrow labels (46 px)
+  wrap onto two lines. At most 7 nodes; short names read best (a dense diagram is drawn smaller).
 - `cue` = a spoken word (`"tool#2"` = its 2nd use) or seconds. Nodes pop on their cue; edges draw, then a packet
   travels them; edge labels land on `label_cue`.
 - `keep: true` carries every node and arrow of the earlier scenes (no re-reveal); their labels come back only in the
   recap. Re-listing an existing arrow with a new label keeps it drawn.
-- `cam` zooms on a node (others dim) and `"all"` pulls back. `recap` pulls back and shows every label.
-- `kind: "code"`: `code: {file, lines (≤ 5, ≤ 30 chars, 44 px), focus: [{cue, line: n | [n, m]}], type_from, line_gap}`.
+- `cam` highlights a node on its cue (it glows and grows slightly, the rest dims); `"all"` ends the highlight. It
+  never zooms, so nothing is cropped (`zoom` is ignored). `recap` lights everything and shows every label.
+- `kind: "code"`: `code: {file, lines, focus: [{cue, line: n | [n, m]}], type_from, line_gap}`. Font 44 px, shrinking
+  to 32 px; a line still too long wraps onto an indented next line. ≤ 5 lines of ≤ 36 characters read best.
 - `kind: "stat"`: `stat: {items: [{value, from?, label, cue, c, prefix?, suffix?}], scope}`: big numbers (200 px) count
   up on their word, one card per item stacked, scope line under them (use it for every benchmark number).
 - `kind: "split"`: `split: {left: {title, icon, c, cue, points: [{text, cue}]}, right: {…}}`.
