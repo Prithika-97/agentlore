@@ -13,8 +13,8 @@
  },
  "items": [
   {
-   "date": "2026-12-13",
-   "slot_ist": "17:00",
+   "date": "2026-12-14",
+   "slot_ist": "18:30",
    "status": "fact_checked",
    "series": "Paper in 60 seconds",
    "episode": 1,
@@ -25,7 +25,7 @@
    "format": "paper-breakdown",
    "hook_pattern": "number",
    "hook": "Five hundred eighty-one injected attacks worked. Then one check let none through unapproved.",
-   "style_hint": "number-ticker",
+   "style_hint": "lore-map",
    "different_angle": "Shows the paper's own figure and numbers with caveats (gap: paper-number explainers).",
    "sources": [
     {
@@ -38,36 +38,7 @@
    "weekly_link": "W2 Who guards the agent (third long-form)",
    "research_ref": "state/research/2026-12-12/trends.json#1",
    "status_reuse": "reuse",
-   "note": "drafts/2026-12-15 (fact-checked round 2 + package pass); move to 13 Dec, slot 17:00, next link -> 2026-12-17/20"
-  },
-  {
-   "date": "2026-12-14",
-   "slot_ist": "18:30",
-   "status": "fact_checked",
-   "series": "Agents in the news: what it means for you",
-   "episode": 1,
-   "topic": "Claude Duet leaves preview: what still needs your yes (announced 2026-12-10)",
-   "one_idea": "A background agent needs an approval design with three layers: standing rules, a separate check for important actions, mandatory approval for payments and deletions.",
-   "concrete_example": "SiliconANGLE summary: approvals asked about a third less often, standing rules (e.g. post in a Slack channel), payments/deletions still need approval. No connector count until Anthropic's own post is opened.",
-   "level": "builder",
-   "format": "news-what-it-means",
-   "hook_pattern": "story",
-   "hook": "Last week a new agent started working while its owner was away.",
-   "style_hint": "edtech",
-   "different_angle": "Checked against what is reported, dated, tied to the approval gate the channel uses.",
-   "sources": [
-    {
-     "title": "SiliconANGLE: Claude Duet leaves research preview",
-     "url": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/"
-    }
-   ],
-   "prev": null,
-   "next": "2026-12-25",
-   "weekly_link": "W2 Who guards the agent (third long-form)",
-   "research_ref": "state/research/2026-12-12/trends.json#6",
-   "status_reuse": "reuse",
-   "note": "drafts/2026-12-14 (fact-checked); keep date; MUST be re-verified on 14 Dec; relabel level builder (script text is plain-language; light edit only)",
-   "reverify_on_production_day": true
+   "note": "drafts/2026-12-15 (fact-checked round 2 + package pass); move to 13 Dec, slot 17:00, next link -> 2026-12-17/20 | 2026-12-13: missed the 13 Dec slot (layout fixes); owner moved it to Mon 14 Dec. Still the channel's first Short."
   },
   {
    "date": "2026-12-15",
@@ -256,14 +227,31 @@
   {
    "date": "2026-12-21",
    "slot_ist": "18:30",
-   "status": "open",
-   "series": null,
-   "topic": "OPEN: fill via /research-daily (fresh, builder/advanced, sourced)",
+   "status": "fact_checked",
+   "series": "Agents in the news: what it means for you",
+   "episode": 1,
+   "topic": "Claude Duet leaves preview: what still needs your yes (announced 2026-12-10)",
+   "one_idea": "A background agent needs an approval design with three layers: standing rules, a separate check for important actions, mandatory approval for payments and deletions.",
+   "concrete_example": "SiliconANGLE summary: approvals asked about a third less often, standing rules (e.g. post in a Slack channel), payments/deletions still need approval. No connector count until Anthropic's own post is opened.",
    "level": "builder",
    "format": "news-what-it-means",
-   "hook_pattern": "claim",
+   "hook_pattern": "story",
+   "hook": "Last week a new agent started working while its owner was away.",
    "style_hint": "edtech",
-   "note": "Left open on purpose (owner-approved change 2026-12-12): no unused sourced candidate that is not MCP-heavy or a repeat source. Format must differ from 20 Dec (paper) and 22 Dec (mini-build)."
+   "different_angle": "Checked against what is reported, dated, tied to the approval gate the channel uses.",
+   "sources": [
+    {
+     "title": "SiliconANGLE: Claude Duet leaves research preview",
+     "url": "https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/"
+    }
+   ],
+   "prev": null,
+   "next": "2026-12-25",
+   "weekly_link": "W2 Who guards the agent (third long-form)",
+   "research_ref": "state/research/2026-12-12/trends.json#6",
+   "status_reuse": "reuse",
+   "note": "drafts/2026-12-14 (fact-checked); keep date; MUST be re-verified on 14 Dec; relabel level builder (script text is plain-language; light edit only) | 2026-12-13: moved from 14 Dec to the open 21 Dec slot (owner). News from 10 Dec: re-verify on the day; replace via /research-daily if stale.",
+   "reverify_on_production_day": true
   },
   {
    "date": "2026-12-22",

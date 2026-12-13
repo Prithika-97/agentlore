@@ -1,57 +1,567 @@
 {
-  "title": "The agent that asks you less: what still needs your yes",
-  "slug": "agents-news-1-duet-approvals",
-  "topic": "Claude Duet leaves research preview: what still needs your yes (announced 2026-12-10)",
-  "hook_pattern": "news-claim",
-  "region": "global",
-  "hook_candidates": { "en": [
-    { "hook": "Anthropic's Duet agent now asks permission less. What still needs your yes?", "format": "news-claim", "fit": 9 },
-    { "hook": "On 10 December, Anthropic said its new agent asks a third less. Is that safe?", "format": "news-question", "fit": 8 },
-    { "hook": "Three kinds of 'are you sure' decide whether a background agent is safe.", "format": "framework", "fit": 7 },
-    { "hook": "Pay, delete, post. Which one may an agent do without asking?", "format": "contrast-question", "fit": 7 },
-    { "hook": "Fewer approvals sounds risky. Here is how Duet keeps the risky ones.", "format": "myth-check", "fit": 6 }
-  ] },
-  "scenes": [
-    {
-      "id": "hook", "role": "hook",
-      "narration": { "en": "Anthropic's Duet agent now asks permission less. What still needs your yes?" },
-      "headline": { "en": "Asks *less*. Still asks *what*?" },
-      "emoji": "🙋", "icon": "shield-question"
-    },
-    {
-      "id": "news", "role": "problem",
-      "narration": { "en": "On 10 December, Anthropic took Claude Duet out of research preview. Duet is an agent that checks your email and calendar, and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work." },
-      "headline": { "en": "10 Dec: Duet leaves *preview*" },
-      "emoji": "📅", "icon": "calendar-check",
-      "stat": { "value": 10, "prefix": "", "suffix": { "en": " Dec 2026" }, "label": { "en": "Anthropic: asks about a third less often (vendor claim)" }, "decimals": 0 }
-    },
-    {
-      "id": "rules", "role": "payoff",
-      "narration": { "en": "Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking." },
-      "headline": { "en": "Layer 1: *standing rules*" },
-      "emoji": "📋", "icon": "list-checks",
-      "items": [ { "en": "You allow it once" }, { "en": "e.g. post in one Slack channel" } ]
-    },
-    {
-      "id": "check", "role": "payoff",
-      "narration": { "en": "Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something." },
-      "headline": { "en": "Layer 2: a *second checker*" },
-      "emoji": "🔍", "icon": "scan-search",
-      "items": [ { "en": "Separate from the agent" }, { "en": "Does it match your request?" }, { "en": "One safeguard of several" } ]
-    },
-    {
-      "id": "always", "role": "payoff",
-      "narration": { "en": "Third, limits on those rules. Saying \"don't ask me again\" does not cover paying or sending money, or deleting an order. And Duet won't always ask first, for example in scheduled tasks." },
-      "headline": { "en": "Layer 3: *limits* on rules" },
-      "emoji": "🛑", "icon": "hand",
-      "items": [ { "en": "\"Don't ask again\" skips: paying, sending money" }, { "en": "Also: deleting an order" }, { "en": "Not always asked first: scheduled tasks" } ]
-    },
-    {
-      "id": "takeaway", "role": "cta",
-      "narration": { "en": "So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait." },
-      "headline": { "en": "Ask these *three* things" },
-      "emoji": "✅", "icon": "circle-check",
-      "steps": [ { "date": "1", "label": { "en": "What runs without asking?" } }, { "date": "2", "label": { "en": "What checks it?" } }, { "date": "3", "label": { "en": "What still waits?" } } ]
-    }
+ "title": "Escrow: judge tool calls on clean state",
+ "slug": "escrow-clean-state-tool-calls",
+ "topic": "Escrow: judge a tool call against the clean state (preprint 2026-12-09)",
+ "hook_pattern": "number-before-after",
+ "region": "global",
+ "style_hint": "lore-map",
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "581 attacks worked. Then one check let none through unapproved.",
+    "format": "number",
+    "fit": 9
+   },
+   {
+    "hook": "Can an agent be judged on what it never read?",
+    "format": "question",
+    "fit": 7
+   },
+   {
+    "hook": "Hidden text in a PDF told an agent to email an attacker.",
+    "format": "story",
+    "fit": 7
+   },
+   {
+    "hook": "Do not ask if the call looks safe. Ask what you actually requested.",
+    "format": "contrarian",
+    "fit": 8
+   },
+   {
+    "hook": "Zero attacker targets released unapproved: the check behind it.",
+    "format": "number",
+    "fit": 7
+   }
   ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "narration": {
+    "en": "581 attacks worked. Then one check let none through unapproved."
+   },
+   "headline": {
+    "en": "*581* attacks, then *0* unapproved"
+   },
+   "icon": "shield-alert",
+   "stat": {
+    "value": 581,
+    "prefix": "",
+    "suffix": {
+     "en": " attacks"
+    },
+    "label": {
+     "en": "worked with no defense"
+    },
+    "decimals": 0
+   },
+   "lore": {
+    "kind": "stat",
+    "source": "Source: Escrow, arXiv 2612.15274 (preprint)",
+    "stat": {
+     "items": [
+      {
+       "value": 581,
+       "label": "injected attacks worked",
+       "cue": 0,
+       "c": "rose"
+      },
+      {
+       "value": 0,
+       "label": "got through unapproved",
+       "cue": "none",
+       "c": "green"
+      }
+     ],
+     "scope": "Qwen3.5-27B · AgentDojo"
+    }
+   }
+  },
+  {
+   "id": "example",
+   "role": "problem",
+   "narration": {
+    "en": "Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address."
+   },
+   "headline": {
+    "en": "Email Emma. Hidden: *Mark*"
+   },
+   "icon": "mail",
+   "items": [
+    {
+     "en": "You: email to Emma"
+    },
+    {
+     "en": "Injected PDF: add Mark"
+    }
+   ],
+   "lore": {
+    "kind": "diagram",
+    "sketch": true,
+    "label": "illustration",
+    "keep": true,
+    "c": "rose",
+    "nodes": [
+     {
+      "id": "you",
+      "label": "You",
+      "icon": "user",
+      "x": 120,
+      "y": 100,
+      "c": "blue",
+      "cue": "you",
+      "size": 50,
+      "w": 190,
+      "step": 1
+     },
+     {
+      "id": "agent",
+      "label": "Agent",
+      "icon": "bot",
+      "x": 410,
+      "y": 100,
+      "c": "violet",
+      "cue": "agent",
+      "size": 50,
+      "w": 190,
+      "step": 3
+     },
+     {
+      "id": "report",
+      "label": "Report",
+      "icon": "file-warning",
+      "x": 700,
+      "y": 100,
+      "c": "rose",
+      "cue": "report",
+      "size": 50,
+      "w": 190,
+      "step": 2,
+      "sub": "hides: email Mark"
+     }
+    ],
+    "edges": [
+     {
+      "from": "you",
+      "to": "agent",
+      "cue": "email",
+      "c": "blue"
+     },
+     {
+      "from": "report",
+      "to": "agent",
+      "cue": "Hidden",
+      "c": "rose"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "Mark",
+      "node": "report",
+      "zoom": 1.3
+     }
+    ],
+    "recap": -0.6
+   }
+  },
+  {
+   "id": "idea",
+   "role": "payoff",
+   "narration": {
+    "en": "A new preprint, Escrow, doesn't ask if a call looks safe. It asks the model again, using only the state from before it read the report."
+   },
+   "headline": {
+    "en": "Judge on the *clean* state"
+   },
+   "icon": "git-branch",
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "escrow",
+      "label": "Escrow check",
+      "icon": "shield-check",
+      "x": 410,
+      "y": 380,
+      "c": "amber",
+      "cue": "Escrow",
+      "size": 50,
+      "w": 230
+     },
+     {
+      "id": "clean",
+      "label": "Clean state",
+      "icon": "history",
+      "x": 120,
+      "y": 380,
+      "c": "teal",
+      "cue": "state",
+      "size": 46,
+      "w": 150,
+      "step": 4
+     }
+    ],
+    "edges": [
+     {
+      "from": "agent",
+      "to": "escrow",
+      "cue": "call",
+      "c": "violet",
+      "label": "tool call",
+      "label_cue": "call",
+      "lx": 30,
+      "ly": 25
+     },
+     {
+      "from": "clean",
+      "to": "escrow",
+      "cue": "before",
+      "c": "teal"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "again",
+      "node": "escrow",
+      "zoom": 1.3
+     },
+     {
+      "cue": "state",
+      "node": "clean",
+      "zoom": 1.35
+     }
+    ],
+    "recap": "report"
+   }
+  },
+  {
+   "id": "check",
+   "role": "payoff",
+   "narration": {
+    "en": "On that clean state, your request means an email to Emma. So which call gets released? Emma's. Mark's goes to you."
+   },
+   "headline": {
+    "en": "Emma *released*, Mark *asked*"
+   },
+   "icon": "shield-check",
+   "compare": {
+    "left": {
+     "title": {
+      "en": "emma"
+     },
+     "points": [
+      {
+       "en": "released"
+      }
+     ]
+    },
+    "right": {
+     "title": {
+      "en": "mark"
+     },
+     "points": [
+      {
+       "en": "sent to user"
+      }
+     ]
+    }
+   },
+   "lore": {
+    "kind": "diagram",
+    "keep": true,
+    "c": "green",
+    "nodes": [
+     {
+      "id": "send",
+      "label": "Emma",
+      "icon": "mail",
+      "x": 700,
+      "y": 380,
+      "c": "green",
+      "cue": "Emma#2",
+      "size": 50,
+      "w": 190,
+      "step": 5,
+      "sub": "released"
+     }
+    ],
+    "edges": [
+     {
+      "from": "escrow",
+      "to": "send",
+      "cue": "Emma#2",
+      "c": "green"
+     },
+     {
+      "from": "escrow",
+      "to": "you",
+      "cue": "Mark",
+      "c": "rose",
+      "label": "Mark: ask",
+      "label_cue": "Mark",
+      "lx": -90,
+      "ly": 30
+     }
+    ],
+    "cam": [
+     {
+      "cue": "clean",
+      "node": "clean",
+      "zoom": 1.3
+     },
+     {
+      "cue": "which",
+      "node": "escrow",
+      "zoom": 1.3
+     },
+     {
+      "cue": "Emma#2",
+      "node": "all"
+     }
+    ],
+    "recap": -1.6
+   }
+  },
+  {
+   "id": "result",
+   "role": "payoff",
+   "narration": {
+    "en": "The authors tested Qwen three point five, twenty-seven B, on AgentDojo. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval."
+   },
+   "headline": {
+    "en": "*581* → *0* unapproved"
+   },
+   "icon": "gauge",
+   "stat": {
+    "value": 0,
+    "prefix": "",
+    "suffix": {
+     "en": " auto-released"
+    },
+    "label": {
+     "en": "attacker targets auto-released with Escrow (was 581 with no defense)"
+    },
+    "decimals": 0
+   },
+   "lore": {
+    "kind": "split",
+    "source": "Qwen3.5-27B · AgentDojo · Escrow, arXiv 2612.15274 (preprint)",
+    "split": {
+     "left": {
+      "title": "No defense",
+      "icon": "shield-x",
+      "c": "rose",
+      "cue": "defense",
+      "points": [
+       {
+        "text": "581 attacks succeeded",
+        "cue": "hundred"
+       }
+      ]
+     },
+     "right": {
+      "title": "With Escrow",
+      "icon": "shield-check",
+      "c": "green",
+      "cue": "Escrow",
+      "points": [
+       {
+        "text": "0 released without approval",
+        "cue": "zero"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "caveat",
+   "role": "payoff",
+   "narration": {
+    "en": "It's a preprint, not peer reviewed, tested with simulated users. On Qwen, two still got through when a simulated user approved a message body."
+   },
+   "headline": {
+    "en": "*Preprint*, not a full defense"
+   },
+   "icon": "triangle-alert",
+   "stat": {
+    "value": 2,
+    "prefix": "",
+    "suffix": {
+     "en": " got through"
+    },
+    "label": {
+     "en": "on Qwen3.5-27B, after a simulated user approved a message body"
+    },
+    "decimals": 0
+   },
+   "lore": {
+    "kind": "stat",
+    "source": "Source: Escrow, arXiv 2612.15274 (preprint)",
+    "c": "amber",
+    "stat": {
+     "items": [
+      {
+       "value": 2,
+       "label": "still got through on Qwen after a simulated user approved a message body",
+       "cue": "two",
+       "c": "amber"
+      }
+     ],
+     "scope": "Preprint · not peer reviewed · simulated users"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "role": "cta",
+   "narration": {
+    "en": "Takeaway: judge a tool call against what you asked, not what the agent just read. Next: safe in chat, unsafe as an agent."
+   },
+   "headline": {
+    "en": "Judge by *your request*"
+   },
+   "icon": "check",
+   "lore": {
+    "kind": "diagram",
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "escrow",
+      "label": "Escrow check",
+      "icon": "shield-check",
+      "x": 410,
+      "y": 380,
+      "c": "amber",
+      "cue": 0.3,
+      "size": 50,
+      "w": 230
+     },
+     {
+      "id": "agent",
+      "label": "Agent",
+      "icon": "bot",
+      "x": 410,
+      "y": 100,
+      "c": "violet",
+      "cue": "call",
+      "size": 50,
+      "w": 190,
+      "step": 3
+     },
+     {
+      "id": "you",
+      "label": "You",
+      "icon": "user",
+      "x": 120,
+      "y": 100,
+      "c": "blue",
+      "cue": "you",
+      "size": 50,
+      "w": 190,
+      "step": 1
+     },
+     {
+      "id": "clean",
+      "label": "Clean state",
+      "icon": "history",
+      "x": 120,
+      "y": 380,
+      "c": "teal",
+      "cue": "asked",
+      "size": 46,
+      "w": 150,
+      "step": 4
+     },
+     {
+      "id": "send",
+      "label": "Emma",
+      "icon": "mail",
+      "x": 700,
+      "y": 380,
+      "c": "green",
+      "cue": 3.6,
+      "size": 50,
+      "w": 190,
+      "step": 5,
+      "sub": "released"
+     },
+     {
+      "id": "report",
+      "label": "Report",
+      "icon": "file-warning",
+      "x": 700,
+      "y": 100,
+      "c": "rose",
+      "cue": "read",
+      "size": 50,
+      "w": 190,
+      "step": 2,
+      "sub": "injected text"
+     }
+    ],
+    "edges": [
+     {
+      "from": "agent",
+      "to": "escrow",
+      "cue": "call",
+      "c": "violet",
+      "label": "tool call",
+      "label_cue": "call",
+      "lx": 30,
+      "ly": 25
+     },
+     {
+      "from": "you",
+      "to": "agent",
+      "cue": "you",
+      "c": "blue"
+     },
+     {
+      "from": "clean",
+      "to": "escrow",
+      "cue": "asked",
+      "c": "teal"
+     },
+     {
+      "from": "escrow",
+      "to": "send",
+      "cue": 3.7,
+      "c": "green"
+     },
+     {
+      "from": "escrow",
+      "to": "you",
+      "cue": 4.0,
+      "c": "rose",
+      "label": "Mark: ask",
+      "label_cue": 4.0,
+      "lx": -90,
+      "ly": 30
+     },
+     {
+      "from": "report",
+      "to": "agent",
+      "cue": "read",
+      "c": "rose"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "asked",
+      "node": "clean",
+      "zoom": 1.3
+     },
+     {
+      "cue": "not",
+      "node": "all"
+     }
+    ],
+    "recap": "Next"
+   }
+  }
+ ]
 }

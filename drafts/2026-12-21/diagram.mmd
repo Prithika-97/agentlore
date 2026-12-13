@@ -1,0 +1,9 @@
+flowchart LR
+  A["1. Standing rules<br/>you allow it once"]:::blue --> B["2. Separate classifier<br/>matches your request?"]:::purple --> C["3. Limits<br/>still asks you"]:::amber
+  C --> D["Paying or<br/>sending money"]:::teal
+  C --> E["Deleting<br/>an order"]:::teal
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
+  classDef purple fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:2px;
+  classDef amber fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:3px;
+  classDef teal fill:#ccfbf1,stroke:#0d9488,color:#0f172a,stroke-width:2px;
+  linkStyle default stroke:#64748b,stroke-width:2px;

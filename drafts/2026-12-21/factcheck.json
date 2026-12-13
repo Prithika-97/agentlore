@@ -1,0 +1,169 @@
+{
+ "date": "2026-12-14",
+ "checked_on": "2026-12-12",
+ "round": 2,
+ "result": "pass",
+ "claims": [
+  {
+   "id": 1,
+   "text": "On 10 December Anthropic took Claude Duet out of research preview",
+   "where": "scene news",
+   "source": "S1,S3",
+   "quote": "Claude Duet is now out of research preview",
+   "location": "S1 dated Dec 10, 2026; S3 changelog Dec 10, 2026",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 2,
+   "text": "Duet checks your email and calendar and starts tasks on its own",
+   "where": "scene news",
+   "source": "S3",
+   "quote": "proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked",
+   "location": "S3",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 3,
+   "text": "Anthropic says it asks about a third less often before email, calendar and document work",
+   "where": "hook, news, stat",
+   "source": "S1",
+   "quote": "asks about a third less often before starting email, calendar, and document-related work",
+   "location": "S1",
+   "verdict": "supported",
+   "fix": "Keep 'vendor claim' label on screen."
+  },
+  {
+   "id": 4,
+   "text": "'Here's how I'd sum it up: three layers' (framing is ours, not attributed to Anthropic)",
+   "where": "scene rules",
+   "source": "own framing",
+   "quote": "n/a, presenter's own summary; layers map to S1/S2 content",
+   "location": "S1,S2",
+   "verdict": "supported",
+   "fix": "Round 1 fix applied; no longer claims Anthropic describes three layers."
+  },
+  {
+   "id": 5,
+   "text": "Standing rule: post in one Slack channel without asking",
+   "where": "scene rules",
+   "source": "S1",
+   "quote": "letting it post updates in a particular Slack channel without asking first",
+   "location": "S1",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 6,
+   "text": "A separate safety check called a classifier asks whether the action matches what you requested",
+   "where": "scene check",
+   "source": "S1,S2",
+   "quote": "a separate safety system called a classifier; assesses whether the action matches your intent",
+   "location": "S1; S2",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 7,
+   "text": "Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something",
+   "where": "scene check",
+   "source": "S2",
+   "quote": "one safeguard among several; these safeguards will occasionally miss something or flag a harmless message",
+   "location": "S2 safeguards section",
+   "verdict": "supported",
+   "fix": "Attributed to Anthropic in the script; wording matches."
+  },
+  {
+   "id": 8,
+   "text": "'Don't ask me again' does not cover paying or sending money, or deleting an order",
+   "where": "scene always",
+   "source": "S2",
+   "quote": "paying or sending money, deleting an order, or creating an account",
+   "location": "S2 (not covered by 'don't ask me again')",
+   "verdict": "supported",
+   "fix": "Optional: 'limits on those rules' is loose (S2 refers to 'don't ask me again'), acceptable as a summary."
+  },
+  {
+   "id": 9,
+   "text": "Duet won't always ask first, for example in scheduled tasks",
+   "where": "scene always",
+   "source": "S3",
+   "quote": "won't always ask first, for example when it runs a task you've scheduled",
+   "location": "S3 changelog",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 10,
+   "text": "No connector count stated",
+   "where": "whole draft",
+   "source": "S1",
+   "quote": "n/a",
+   "location": "narration, headlines, stats",
+   "verdict": "supported",
+   "fix": ""
+  }
+ ],
+ "news_still_current": true,
+ "notes": "Round 2: S1-S3 re-opened 2026-12-12; no corrections or reversals; web search shows 10 Dec is the latest Duet news. PRODUCTION-DAY RE-VERIFY STILL REQUIRED: Anthropic said it will share more on safeguards; re-open S1-S3 (esp. 'don't ask me again' list and scheduled-task wording) before render.",
+ "package": {
+  "checked_on": "2026-12-12",
+  "result": "block",
+  "claims": [
+   {
+    "id": 1,
+    "text": "Date 10 Dec 2026, out of research preview",
+    "where": "description, caption",
+    "verdict": "supported",
+    "fix": ""
+   },
+   {
+    "id": 2,
+    "text": "About a third less often; labelled Anthropic's own figure",
+    "where": "description, caption",
+    "verdict": "supported",
+    "fix": ""
+   },
+   {
+    "id": 3,
+    "text": "Safeguards will occasionally miss; paying/sending money/deleting an order not covered by 'don't ask me again'",
+    "where": "description, caption",
+    "verdict": "supported",
+    "fix": ""
+   },
+   {
+    "id": 4,
+    "text": "No connector count",
+    "where": "whole package",
+    "verdict": "supported",
+    "fix": ""
+   },
+   {
+    "id": 5,
+    "text": "Title 1 'Claude Duet asks less' states the vendor claim as fact, unattributed",
+    "where": "title 1 (pick)",
+    "verdict": "needs-change",
+    "fix": "Use 'Claude Duet says it asks less. What still needs your yes?' or 'Claude Duet asks less, says Anthropic. ...'"
+   },
+   {
+    "id": 6,
+    "text": "Title 2 '3 layers of approval' is the presenter's own framing, not Anthropic's",
+    "where": "title 2",
+    "verdict": "needs-change",
+    "fix": "Not picked; if used, drop or reword, e.g. 'Claude Duet leaves preview: what still needs your yes'"
+   },
+   {
+    "id": 7,
+    "text": "Series line Part 1 / next TBA; disclosure flags true; cover text 'Still needs your yes'",
+    "where": "series, flags, cover",
+    "verdict": "supported",
+    "fix": ""
+   }
+  ],
+  "urls_checked": "all 200 OK on 2026-12-12",
+  "notes": "Description, caption and cover are clean and attributed. Fix title 1 (picked) to attribute the claim. Production-day re-verify still required.",
+  "fixes_applied": "2026-12-12 by orchestrator: title 1 -> 'Duet asks less often, says Anthropic. What still needs you?'; title 2 -> 'Claude Duet leaves preview: what still needs your OK'.",
+  "result_after_fixes": "pass"
+ }
+}

@@ -1,56 +1,70 @@
 {
  "titles": [
   {
-   "text": "Duet asks less often, says Anthropic. What still needs you?",
-   "pattern": "question",
-   "scores": {
-    "clarity": 9,
-    "curiosity": 8,
-    "honesty": 10
-   }
-  },
-  {
-   "text": "Claude Duet leaves preview: what still needs your OK",
-   "pattern": "number / plain statement",
+   "text": "581 attacks worked. Then none got through unapproved",
+   "pattern": "number (before/after)",
    "scores": {
     "clarity": 8,
-    "curiosity": 6,
+    "curiosity": 9,
     "honesty": 9
    }
   },
   {
-   "text": "How an AI agent decides when to ask permission",
+   "text": "How Escrow checks an AI agent's tool calls (preprint)",
    "pattern": "how",
    "scores": {
-    "clarity": 8,
+    "clarity": 9,
+    "curiosity": 6,
+    "honesty": 10
+   }
+  },
+  {
+   "text": "Why judge a tool call by what you asked, not what it read?",
+   "pattern": "question / why",
+   "scores": {
+    "clarity": 7,
     "curiosity": 7,
     "honesty": 9
    }
   }
  ],
  "pick": 0,
- "pick_reason": "Matches the hook word for word, names the product and the one real question the video answers; promises no more than the video delivers.",
- "youtube_description": "On 10 December 2026 Anthropic took its Claude Duet agent out of research preview. Here is what still needs your yes.\n\nDuet is an agent that checks your email and calendar and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work (Anthropic's own figure, not independently measured). Fewer questions is fine if the risky steps still wait: standing rules you set, a separate safety check (a classifier) on important actions, and limits on those rules. Anthropic says its safeguards will occasionally miss something, and that paying or sending money and deleting an order are not covered by \"don't ask me again\". Three questions to ask of any agent: what can it do without asking, what checks it, what must still wait for you?\n\nSources (all by Anthropic, checked 12 December 2026):\n- Work has a new rhythm with Claude Duet (10 Dec 2026): https://claude.com/resources/articles/claude-duet-waitlist-lifted\n- Claude Duet Safety, Privacy, and Security (updated 10 Dec 2026): https://claude.com/resources/articles/claude-duet-safety-privacy-and-security\n- Claude Duet is out of research preview, changelog (10 Dec 2026): https://claude.com/changelog/claude-duet-out-of-research-preview\n\nPart 1 of Agents in the news: what it means for you. Previous: none (this is the first). Next: to be announced.\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #AISafety #Anthropic",
- "instagram_caption": "On 10 December 2026 Anthropic took Claude Duet out of research preview. Anthropic says it now asks about a third less often before email, calendar and document work (its own figure). What still needs your yes?\n\nThree layers: standing rules you set, a separate safety check on important actions, and limits on those rules. Anthropic says the safeguards will occasionally miss something, and paying or sending money and deleting an order still need approval.\n\nSources (Anthropic): https://claude.com/resources/articles/claude-duet-waitlist-lifted , https://claude.com/resources/articles/claude-duet-safety-privacy-and-security , https://claude.com/changelog/claude-duet-out-of-research-preview\n\nPart 1 of Agents in the news: what it means for you. Next: to be announced.\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #AISafety #Anthropic",
+ "pick_reason": "Concrete before/after number matching the hook, and 'unapproved' keeps it exact (Table 3, Qwen3.5-27B on AgentDojo, no defense vs Escrow). First Short: also matches the spoken hook exactly; the description carries the preprint and scope caveats.",
+ "youtube_description": "A new preprint, Escrow, checks an agent's tool call against what you asked, using only the state from before the agent read untrusted text.\n\nExample: you say 'email this report to Emma' and hidden text in the report adds Mark, an attacker. On the clean state, Emma's call is released and Mark's call goes to you for approval. In the authors' test (Qwen3.5-27B on AgentDojo), 581 attacks succeeded with no defense and 0 were released without approval with Escrow. Caveat: this is one preprint, not peer reviewed, tested with simulated users on two open models, and a few attacks still got through when a simulated user approved a message body.\n\nSources:\n- Authorizing Agent Tool Calls on Clean Model State (Escrow), Zheng et al., arXiv 2612.15274, PREPRINT (not peer reviewed), 9 Dec 2026: https://www.alphaxiv.org/abs/2612.15274\n\nPart 1 of Paper in 60 seconds. Previous: none (this is the first). Next in the series: TAE-Bench: same answer, 15 tool calls vs 3 (coming 2026-12-20). Next on the channel: Safe in chat, unsafe as an agent (coming 2026-12-17).\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #PromptInjection #AgentSecurity #AIResearch",
+ "instagram_caption": "581 injected attacks worked with no defense (Qwen3.5-27B, AgentDojo). With Escrow, none were released without approval.\n\nThe idea from a new preprint: judge each tool call against what you asked, using the state from before the agent read untrusted text. Emma's email is released, the attacker's Mark goes to you.\n\nCaveat: preprint (not peer reviewed), simulated users, two open models.\n\nSource: Zheng et al., arXiv 2612.15274 (preprint) https://www.alphaxiv.org/abs/2612.15274\n\nPart 1 of Paper in 60 seconds. Next in the series: TAE-Bench, 15 tool calls vs 3 (2026-12-20). Next on the channel: Safe in chat, unsafe as an agent (2026-12-17).\n\nVoice: AI-generated clone of the creator's own voice.\n\n#AIAgents #PromptInjection #AgentSecurity #AIResearch",
  "hashtags": [
   "#AIAgents",
-  "#AgenticAI",
-  "#AISafety",
-  "#Anthropic"
+  "#PromptInjection",
+  "#AgentSecurity",
+  "#AIResearch"
  ],
  "cover": {
   "source": "diagram",
-  "scene": "diagram.png (standing rules -> classifier -> limits -> paying/deleting still wait)",
+  "scene": "diagram.png (Escrow flow: You ask for Emma -> report read -> Escrow holds each call -> Emma released, Mark to you)",
   "second": 0,
-  "text": "Still needs your yes",
-  "note": "Cropped from our own diagram.png, text only (4 words), no logos, no product screenshots, no faces. Alt for Short: scene 'always' (limits card), about second 40."
+  "text": "581 → 0 unapproved",
+  "note": "Edited by orchestrator: '581 to 0' overclaimed (2 attacks still got through after a simulated user approved); fact-check supports only '0 unapproved'."
  },
  "ai_disclosure": {
   "youtube_containsSyntheticMedia": true,
   "instagram_ai_label": true
  },
- "playlist": "Agents in the news: what it means for you",
- "edits": [
-  "Orchestrator 2026-12-12: titles 1-2 reworded per package fact-check (attribute 'asks less'; '3 layers' is our framing)."
- ]
+ "playlist": "Paper in 60 seconds",
+ "series": {
+  "name": "Paper in 60 seconds",
+  "episode": 1,
+  "date": "2026-12-14",
+  "prev": null,
+  "next_in_series": "2026-12-20",
+  "next_on_channel": "2026-12-17",
+  "next_reason": "Series link uses the calendar's next (20 Dec, Paper in 60 seconds #2). The script's last line teases 'why a safe chatbot can fail as an agent', which is the 17 Dec item, so that is named as 'next on the channel'. The Duet news item (now 21 Dec) is not linked: it is a different series and not teased in the script."
+ },
+ "posting_slot": {
+  "date": "2026-12-14",
+  "weekday": "Monday",
+  "timezone": "IST",
+  "youtube_shorts": "18:30",
+  "instagram_reels": "19:30",
+  "source": "state/posting_slots.json (weekday slots)"
+ }
 }

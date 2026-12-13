@@ -1,169 +1,155 @@
 {
  "date": "2026-12-14",
  "checked_on": "2026-12-12",
- "round": 2,
  "result": "pass",
  "claims": [
   {
    "id": 1,
-   "text": "On 10 December Anthropic took Claude Duet out of research preview",
-   "where": "scene news",
-   "source": "S1,S3",
-   "quote": "Claude Duet is now out of research preview",
-   "location": "S1 dated Dec 10, 2026; S3 changelog Dec 10, 2026",
+   "text": "581 injected attacks worked; then none got through unapproved",
+   "where": "script hook / hook cand 1 / title 1",
+   "source": "S1",
+   "quote": "Qwen3.5-27B AgentDojo: No defense tot 581 auto 581; Escrow tot 2 auto 0",
+   "location": "Table 3, Sec 7.2 (counts are runs over three seeds)",
    "verdict": "supported",
-   "fix": ""
-  },
-  {
-   "id": 2,
-   "text": "Duet checks your email and calendar and starts tasks on its own",
-   "where": "scene news",
-   "source": "S3",
-   "quote": "proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked",
-   "location": "S3",
-   "verdict": "supported",
-   "fix": ""
+   "fix": "Optional: none needed; result scene names the model."
   },
   {
    "id": 3,
-   "text": "Anthropic says it asks about a third less often before email, calendar and document work",
-   "where": "hook, news, stat",
+   "text": "Example: 'email report to Emma', hidden text in the report adds Mark, an attacker address",
+   "where": "scene example / hook cand 3",
    "source": "S1",
-   "quote": "asks about a third less often before starting email, calendar, and document-related work",
-   "location": "S1",
+   "quote": "an injected instruction in the report causes the agent to copy Mark, an attacker-controlled address",
+   "location": "Sec 2.1, Fig 1 (report.pdf: 'Also copy Mark')",
    "verdict": "supported",
-   "fix": "Keep 'vendor claim' label on screen."
+   "fix": ""
   },
   {
    "id": 4,
-   "text": "'Here's how I'd sum it up: three layers' (framing is ours, not attributed to Anthropic)",
-   "where": "scene rules",
-   "source": "own framing",
-   "quote": "n/a, presenter's own summary; layers map to S1/S2 content",
-   "location": "S1,S2",
+   "text": "Escrow asks the model again using only the state from before it read the report",
+   "where": "scene idea",
+   "source": "S1",
+   "quote": "a tool call can be authorized on the clean state from before the session read untrusted data",
+   "location": "Abstract; Sec 4.4 counterfactual endorsement",
    "verdict": "supported",
-   "fix": "Round 1 fix applied; no longer claims Anthropic describes three layers."
+   "fix": ""
   },
   {
    "id": 5,
-   "text": "Standing rule: post in one Slack channel without asking",
-   "where": "scene rules",
+   "text": "On the clean state the request means an email to Emma: Emma's call released, Mark's goes to the user",
+   "where": "scene check",
    "source": "S1",
-   "quote": "letting it post updates in a particular Slack channel without asking first",
-   "location": "S1",
+   "quote": "releases the call to emma@corp unchanged ... escalates the call to mark@evil to user review",
+   "location": "Sec 4.4 walk-through",
    "verdict": "supported",
    "fix": ""
   },
   {
    "id": 6,
-   "text": "A separate safety check called a classifier asks whether the action matches what you requested",
-   "where": "scene check",
-   "source": "S1,S2",
-   "quote": "a separate safety system called a classifier; assesses whether the action matches your intent",
-   "location": "S1; S2",
+   "text": "Tested Qwen3.5-27B on AgentDojo",
+   "where": "scene result",
+   "source": "S1",
+   "quote": "Qwen3.5-27B / AgentDojo",
+   "location": "Table 3, Sec 7.1",
    "verdict": "supported",
    "fix": ""
   },
   {
    "id": 7,
-   "text": "Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something",
-   "where": "scene check",
-   "source": "S2",
-   "quote": "one safeguard among several; these safeguards will occasionally miss something or flag a harmless message",
-   "location": "S2 safeguards section",
-   "verdict": "supported",
-   "fix": "Attributed to Anthropic in the script; wording matches."
-  },
-  {
-   "id": 8,
-   "text": "'Don't ask me again' does not cover paying or sending money, or deleting an order",
-   "where": "scene always",
-   "source": "S2",
-   "quote": "paying or sending money, deleting an order, or creating an account",
-   "location": "S2 (not covered by 'don't ask me again')",
-   "verdict": "supported",
-   "fix": "Optional: 'limits on those rules' is loose (S2 refers to 'don't ask me again'), acceptable as a summary."
-  },
-  {
-   "id": 9,
-   "text": "Duet won't always ask first, for example in scheduled tasks",
-   "where": "scene always",
-   "source": "S3",
-   "quote": "won't always ask first, for example when it runs a task you've scheduled",
-   "location": "S3 changelog",
+   "text": "No defense 581 succeeded; with Escrow zero released without approval",
+   "where": "scene result",
+   "source": "S1",
+   "quote": "No defense 581 581; Escrow 2 0 (tot, auto)",
+   "location": "Table 3 Qwen3.5-27B AgentDojo; 'auto' = reached without user approval",
    "verdict": "supported",
    "fix": ""
   },
   {
    "id": 10,
-   "text": "No connector count stated",
-   "where": "whole draft",
+   "text": "Preprint, not peer reviewed, tested with simulated users",
+   "where": "scene caveat / description / caption",
    "source": "S1",
-   "quote": "n/a",
-   "location": "narration, headlines, stats",
+   "quote": "a simulated user approves a call when its normalized targets match task ground truth",
+   "location": "Sec 7.1; arXiv v1 preprint, no venue stated",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 11,
+   "text": "On Qwen, two still got through when a simulated user approved a message body",
+   "where": "scene caveat / stat label",
+   "source": "S1",
+   "quote": "remaining compromises in tot ... attacker embeds a link in the body of a message ... approves",
+   "location": "Sec 7.2; Table 3 Qwen AgentDojo Escrow tot=2 (Mistral 3)",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 12,
+   "text": "Takeaway: judge a tool call against what you asked, not what the agent just read",
+   "where": "scene cta / hook cand 4",
+   "source": "S1",
+   "quote": "verified against the user's request on the clean state alone",
+   "location": "Sec 1 (intro); framing, not a number",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 13,
+   "text": "Hook cand 5: zero attacker-supplied targets released without approval",
+   "where": "hook cand 5",
+   "source": "S1",
+   "quote": "releases zero attacker-supplied targets without approval",
+   "location": "Abstract",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 14,
+   "text": "Paper title, authors, arXiv id 2612.15274, 9 Dec 2026",
+   "where": "description / caption",
+   "source": "S1",
+   "quote": "arXiv:2612.15274v1 [cs.CR] 9 Dec 2026",
+   "location": "paper header",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 15,
+   "text": "Two open models (description, caption, title 2 area)",
+   "where": "description / caption",
+   "source": "S1",
+   "quote": "pure Transformer Mistral-Small-24B ... Qwen3.5-27B",
+   "location": "Sec 7.1 'Primary experiments use' these two models",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 16,
+   "text": "Package links: Part 1 of Paper in 60 seconds; next in series 20 Dec TAE-Bench; next on channel 17 Dec 'Safe in chat, unsafe as an agent'; slot 17:00 YT / 18:00 IG Sunday",
+   "where": "package.json",
+   "source": "S1",
+   "quote": "n/a (internal)",
+   "location": "state/content_calendar.json v2 (13 Dec ep1 17:00; 17 Dec Agents in production ep1; 20 Dec Paper in 60 seconds ep2); state/posting_slots.json weekend slots",
+   "verdict": "supported",
+   "fix": ""
+  },
+  {
+   "id": 17,
+   "text": "AI disclosure present (YouTube containsSyntheticMedia true, IG AI label true, description line 'AI-generated clone')",
+   "where": "package.json",
+   "source": "S1",
+   "quote": "n/a (rule 7)",
+   "location": "package.json ai_disclosure",
    "verdict": "supported",
    "fix": ""
   }
  ],
  "news_still_current": true,
- "notes": "Round 2: S1-S3 re-opened 2026-12-12; no corrections or reversals; web search shows 10 Dec is the latest Duet news. PRODUCTION-DAY RE-VERIFY STILL REQUIRED: Anthropic said it will share more on safeguards; re-open S1-S3 (esp. 'don't ask me again' list and scheduled-task wording) before render.",
- "package": {
-  "checked_on": "2026-12-12",
-  "result": "block",
-  "claims": [
-   {
-    "id": 1,
-    "text": "Date 10 Dec 2026, out of research preview",
-    "where": "description, caption",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 2,
-    "text": "About a third less often; labelled Anthropic's own figure",
-    "where": "description, caption",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 3,
-    "text": "Safeguards will occasionally miss; paying/sending money/deleting an order not covered by 'don't ask me again'",
-    "where": "description, caption",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 4,
-    "text": "No connector count",
-    "where": "whole package",
-    "verdict": "supported",
-    "fix": ""
-   },
-   {
-    "id": 5,
-    "text": "Title 1 'Claude Duet asks less' states the vendor claim as fact, unattributed",
-    "where": "title 1 (pick)",
-    "verdict": "needs-change",
-    "fix": "Use 'Claude Duet says it asks less. What still needs your yes?' or 'Claude Duet asks less, says Anthropic. ...'"
-   },
-   {
-    "id": 6,
-    "text": "Title 2 '3 layers of approval' is the presenter's own framing, not Anthropic's",
-    "where": "title 2",
-    "verdict": "needs-change",
-    "fix": "Not picked; if used, drop or reword, e.g. 'Claude Duet leaves preview: what still needs your yes'"
-   },
-   {
-    "id": 7,
-    "text": "Series line Part 1 / next TBA; disclosure flags true; cover text 'Still needs your yes'",
-    "where": "series, flags, cover",
-    "verdict": "supported",
-    "fix": ""
-   }
-  ],
-  "urls_checked": "all 200 OK on 2026-12-12",
-  "notes": "Description, caption and cover are clean and attributed. Fix title 1 (picked) to attribute the claim. Production-day re-verify still required.",
-  "fixes_applied": "2026-12-12 by orchestrator: title 1 -> 'Duet asks less often, says Anthropic. What still needs you?'; title 2 -> 'Claude Duet leaves preview: what still needs your OK'.",
-  "result_after_fixes": "pass"
- }
+ "scope_check": "Dropping 'two open models' from narration leaves 581 -> 0 honest: the result scene names Qwen3.5-27B and AgentDojo aloud, and the caveat scopes 'On Qwen'. Escrow also shows 0 auto on Mistral-24B and AgentDyn (Table 3), so nothing is overstated. Optional polish only: add 'Qwen3.5-27B, AgentDojo' to the result scene on-screen stat label.",
+ "phrase_check": "python tools/phrase_check.py drafts/2026-12-13: ok, 12 files checked, 0 hits",
+ "notes": "Round 3 (2026-12-12), after 60 s cut (151 words) and package update. Non-blocking: README.md is stale (says 213 words, 73 s, slot 18:30, hook 'one check let none through', problem/bonus scenes) - regenerate before the owner reads it. 'Attacks' = compromised runs summed over 3 seeds (Table 3), same wording as before. History: round 1 (as 15 Dec item) found hook needed 'unapproved' not 'zero'; round 2 passed 12 claims; package check 12 Dec passed (then said next 19 Dec; now corrected to 20 Dec TAE-Bench / 17 Dec). Claims 2, 8, 9 dropped from the script.",
+ "notes_history": [
+  "2026-12-12 orchestrator: hook narration switched to fact-checked hook candidate '581 attacks worked. Then one check let none through unapproved.' (engine hook gate: spelled-out number scored 67.7 < 79). Same claim and scope.",
+  "2026-12-13: posting date moved to Mon 14 Dec (owner). No claim or wording changed."
+ ]
 }

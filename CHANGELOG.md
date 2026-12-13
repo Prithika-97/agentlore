@@ -2,6 +2,16 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Escrow Short re-rendered, moved to 14 Dec (2026-12-13)
+
+- `lore-map`: big cards (number and comparison cards) now ease in without overshoot, so they never grow past their
+  zone (QC had caught a card touching the source line at 48 s). The video's first frame shows its headline and any
+  card cued at the start, at its real value, because the first frame is what the feed shows.
+- Escrow Short (Paper in 60 seconds #1) re-rendered at full size with the new layout: QC 16/18 (the two remaining are
+  pronunciation, from Whisper spelling Qwen/AgentDojo, and empty stage while cards wait for their cue; both accepted).
+- Calendar: Escrow moved from Sun 13 Dec (missed) to Mon 14 Dec, 18:30 IST YouTube / 19:30 Instagram. The Claude Duet
+  news item moved from 14 Dec to the open 21 Dec slot, to be re-verified that day. Draft folders renamed to match.
+
 ## Layout zones, README rewrite (2026-12-13)
 
 - **Text no longer overlaps diagrams.** New `engine/styles/remotion/src/lib/zones.ts` gives every element its own band

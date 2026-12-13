@@ -1,34 +1,37 @@
-# Draft 2026-12-14: Agents in the news #1 (Claude Duet leaves preview)
+# Script 2026-12-14: Paper in 60 seconds #1 (Escrow preprint)
+Style: number-ticker. Level: builder. Region: global. Hook pattern: number (before/after).
 
-Style: edtech | Format: news-what-it-means | Level: beginner | Region: global
-Hook pattern: news-claim (previous Short 2026-12-13 used a question hook and an explainer loop structure; this one is news + three layers + checklist)
-Words: 189 | Estimated length: about 65 s (2.9 words/s)
+## Hook candidates
+1. (number, fit 9) 581 attacks worked. Then one check let none through unapproved.
+2. (question, fit 7) Can an agent be judged on what it never read?
+3. (story, fit 7) Hidden text in a PDF told an agent to email an attacker.
+4. (contrarian, fit 8) Do not ask if the call looks safe. Ask what you actually requested.
+5. (number, fit 7) Zero attacker targets released unapproved: the check behind it.
 
-## Hook candidates (under 3 s spoken, ranked)
-1. "Anthropic's Duet agent now asks permission less. What still needs your yes?" (news-claim) - chosen
-2. "On 10 December, Anthropic said its new agent asks a third less. Is that safe?" (news-question)
-3. "Three kinds of 'are you sure' decide whether a background agent is safe." (framework)
-4. "Pay, delete, post. Which one may an agent do without asking?" (contrast-question)
-5. "Fewer approvals sounds risky. Here is how Duet keeps the risky ones." (myth-check)
-
-Note: the planned hook ("a new agent started working while its owner was away") was dropped: vague, no date, no named product.
+Chosen: 1 (reworded after fact-check: 'unapproved', not 'zero'). Honest because Table 3 (Qwen3.5-27B, AgentDojo) shows 581 compromises with no defense and 0 unapproved (auto) with Escrow. Not the planned '0 attacker targets got through' (the paper also counts 2 total compromises that a simulated user approved).
 
 ## Narration
-**hook** - Anthropic's Duet agent now asks permission less. What still needs your yes? [S1]
+**hook** [S1] (factcheck fc1): 581 attacks worked. Then one check let none through unapproved.
 
-**news** - On 10 December, Anthropic took Claude Duet out of research preview. [S1][S3] Duet is an agent that checks your email and calendar, and starts tasks on its own. [S3] Anthropic says it now asks about a third less often before email, calendar and document work. [S1]
+**example** [S1] (factcheck fc3): Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.
 
-**rules** - Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking. [S1]
+**idea** [S1] (factcheck fc4): A new preprint, Escrow, doesn't ask if a call looks safe. It asks the model again, using only the state from before it read the report.
 
-**check** - Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? [S1][S2] Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something. [S2]
+**check** [S1] (factcheck fc5): On that clean state, your request means an email to Emma. So which call gets released? Emma's. Mark's goes to you.
 
-**always** - Third, limits on those rules. Saying "don't ask me again" does not cover paying or sending money, or deleting an order. [S2] And Duet won't always ask first, for example in scheduled tasks. [S3]
+**result** [S1] (factcheck fc6, fc7): The authors tested Qwen three point five, twenty-seven B, on AgentDojo. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval.
 
-**takeaway** - So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait. (our own conclusion, no claim)
+**caveat** [S1] (factcheck fc10, fc11): It's a preprint, not peer reviewed, tested with simulated users. On Qwen, two still got through when a simulated user approved a message body.
 
-## Hype check / what we left out
-- No connector count: Anthropic's post says "over 15,000", other coverage conflicts; not quoted.
-- "A third less" is Anthropic's own figure, attributed, not independently measured.
-- Countries, plans, Team default date (17 Dec), Opus model, 1Password: cut (not the teachable idea).
-- "Asks less" is not "safer": the video says Anthropic says the safeguards will occasionally miss something and hidden page text can try to sway it [S2].
-- Reverify on production day (calendar flag): re-open S1-S3.
+**cta** [S1] (factcheck fc12): Takeaway: judge a tool call against what you asked, not what the agent just read. Next: safe in chat, unsafe as an agent.
+
+Word count: 151. Estimated length: 58 s at 2.6 words/s (60 s target). Cut from v1: problem and bonus scenes (claims 2, 8, 9) and the explanation of what injection is (builder level).
+
+## Fact map
+- 581 / 0 auto / 2 tot (Escrow) / Qwen3.5-27B AgentDojo, no defense vs Escrow: S1 Table 3, Sec 7.2.
+- 66-82% of AgentDojo user-named targets auto-released; prompts cut 15-19%: S1 abstract, Sec 7.3, Fig 6(c).
+- Fig 1 / Sec 2.1 and 4.4 walk-through (Emma released, Mark escalated): S1.
+- Residual compromises: attacker link in a message body to a user-named Slack recipient, approved by the simulated user: S1 Sec 7.2.
+- Preprint, simulated user, two open models (Qwen3.5-27B, Mistral-24B): S1 Sec 7.
+
+Takeaway: judge a tool call against what you asked, not what the agent just read.

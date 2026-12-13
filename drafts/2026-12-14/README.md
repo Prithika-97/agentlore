@@ -1,29 +1,32 @@
-# Draft for 2026-12-14: Claude Duet leaves preview: what still needs your yes (announced 2026-12-10)
+# Draft for 2026-12-14: Escrow: judge a tool call against the clean state (preprint 2026-12-09)
 
-Series: Agents in the news: what it means for you #1 · format: news-what-it-means · level: beginner · posting slot 18:30 IST
+Series: Paper in 60 seconds #1 · format: paper-breakdown · level: builder · posting slot 18:30 IST
 
-## The agent that asks you less: what still needs your yes
+## Escrow: judge tool calls on clean state
 
-- **Style:** (see visuals.md) · **words:** 189 (≈ 65 s) · **fact-check:** pass (package: pass)
-- **Title (pick):** Duet asks less often, says Anthropic. What still needs you?
-- **Other titles:** Claude Duet leaves preview: what still needs your OK · How an AI agent decides when to ask permission
-- **Cover:** Still needs your yes (diagram)
+- **Style:** (see visuals.md) · **words:** 213 (≈ 73 s) · **fact-check:** pass (package: pass)
+- **Title (pick):** 581 attacks worked. Then none got through unapproved
+- **Other titles:** How Escrow checks an AI agent's tool calls (preprint) · Why judge a tool call by what you asked, not what it read?
+- **Cover:** 581 → 0 unapproved (diagram)
 - **Diagram:** `drafts/2026-12-14/diagram.png` (source `diagram.mmd`; images are not uploaded to git)
 - **Files:** `script.md` (with source markers), `factcheck.md`, `visuals.md`, `package.json`
 
 ### Narration
 
-**hook**: Anthropic's Duet agent now asks permission less. What still needs your yes?
+**hook**: Five hundred eighty-one injected attacks worked. Then one check let none through unapproved.
 
-**news**: On 10 December, Anthropic took Claude Duet out of research preview. Duet is an agent that checks your email and calendar, and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work.
+**problem**: Prompt injection is hidden text in a file that tricks an agent into acting for the attacker.
 
-**rules**: Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking.
+**example**: Say you tell an agent: email this report to Emma. Hidden in the report: also email Mark, an attacker's address.
 
-**check**: Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something.
+**idea**: A new preprint, Escrow, does not ask if the call looks safe. It asks the model again, using only the state from before it read the report.
 
-**always**: Third, limits on those rules. Saying "don't ask me again" does not cover paying or sending money, or deleting an order. And Duet won't always ask first, for example in scheduled tasks.
+**check**: On that clean state, your request means an email to Emma. So Emma's call is released. The call to Mark goes to you.
 
-**takeaway**: So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait.
+**result**: The authors tested Qwen three point five, twenty-seven B, on the AgentDojo benchmark. With no defense, five hundred eighty-one attacks succeeded. With Escrow, zero were released without approval.
 
+**bonus**: On AgentDojo, across two models, it also auto-released sixty-six to eighty-two percent of calls to targets you named, and asked fifteen to nineteen percent less often than approving every call.
 
-> News item: the Fact-Checker re-verifies it on the day it is produced and replaces it if stale.
+**caveat**: Caveats. It is a preprint, not peer reviewed, tested with simulated users on two open models. On Qwen, two still got through when a simulated user approved a message body.
+
+**cta**: Takeaway: judge a tool call against what you asked, not what the agent just read. Next, why a safe chatbot can fail as an agent.

@@ -265,7 +265,8 @@ const Split: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }>
   let pfs = 44; while (pfs > 30 && sides.some((sd: any) => fitPts(sd.points || [], pfs) > STAGE.h - 20)) pfs -= 2;
   const tfs = (sd: any) => fitFont(sd.title || '', w - 52 - 74, 120, 48, 32, 2, 1.1);
   return <>{sides.map((sd: any, k: number) => {
-    const c0 = T0(sc, sd.cue, k * 1.5); const s = back(ramp(t, c0, 0.5)); const col = acc(sd.c || (k ? 'green' : 'amber'), sketch);
+    // big cards ease in without overshoot, so they never grow past their zone
+    const c0 = T0(sc, sd.cue, k * 1.5); const s = ease(ramp(t, c0, 0.5)); const col = acc(sd.c || (k ? 'green' : 'amber'), sketch);
     return <div key={k} style={{ position: 'absolute', left: STAGE.x + k * (w + gap), top: STAGE.y, width: w, height: STAGE.h, borderRadius: 28,
       background: sketch ? P.card : `${col}14`, border: `4px solid ${col}`, transform: `scale(${s})`, opacity: cl(s), padding: 26, boxSizing: 'border-box', overflow: 'hidden',
       filter: sketch ? 'url(#lore-rough)' : undefined }}>
@@ -282,12 +283,14 @@ const Split: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }>
 
 // -------------------------------------------------------------- stat: big numbers that count on their spoken word
 // lore.stat = { items: [{ value: 581, label: "attacks got through", cue: "Five", c: "rose", prefix?, suffix? }, ...], scope: "Qwen3.5-27B · AgentDojo" }
-const Stat: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }> = ({ sc, L, t, P, sketch }) => {
+const Stat: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean; first?: boolean }> = ({ sc, L, t, P, sketch, first }) => {
   const S = L.stat || {}; const items: any[] = S.items || []; const n = Math.max(1, items.length);
   const h = (STAGE.h - (S.scope ? 96 : 0)) / n;
   return <>
     {items.map((it, i) => {
-      const c0 = T0(sc, it.cue, 0.3 + i * 1.2); const a = back(ramp(t, c0, 0.5)); const p = ease(ramp(t, c0, 1.1));
+      const c0 = T0(sc, it.cue, 0.3 + i * 1.2);
+      // the video's first frame is its thumbnail in the feed: a card cued at the start is already there, at its real value
+      const now = first && c0 <= 0.5; const a = now ? 1 : ease(ramp(t, c0, 0.5)); const p = now ? 1 : ease(ramp(t, c0, 1.1));
       const v = Math.round(lerp(it.from ?? 0, it.value, p)); const col = acc(it.c || (i ? 'green' : 'rose'), sketch);
       const ch = h - 24; const lfs = fitFont(it.label || '', STAGE.w - 80, ch * 0.42, 52, 32, 3, 1.15);
       const nfs = Math.min(it.size || 200, ch - wrap(it.label || '', lfs, STAGE.w - 80).length * lfs * 1.15 - 40);
@@ -300,7 +303,7 @@ const Stat: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean }> 
     })}
     {S.scope ? <div style={{ position: 'absolute', left: STAGE.x, width: STAGE.w, top: STAGE.y + STAGE.h - 80, height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: F.code,
       fontSize: fitFont(S.scope, STAGE.w, 80, 36, 26, 2, 1.15, 0.6), lineHeight: 1.15,
-      fontWeight: 700, color: P.muted, opacity: ramp(t, 0.6, 0.5) }}>{S.scope}</div> : null}
+      fontWeight: 700, color: P.muted, opacity: first ? 1 : ramp(t, 0.6, 0.5) }}>{S.scope}</div> : null}
   </>;
 };
 
@@ -310,7 +313,7 @@ const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
   const sketch = !!L.sketch; const P = pal(sketch);
   const head = String((scene as any).headline || '');
   const parts = head.split('*');
-  const hs = ease(ramp(t, 0.05, 0.45));
+  const hs = index === 0 ? 1 : ease(ramp(t, 0.05, 0.45));   // first frame of the video shows its headline
   const hfs = fitFont(head.replace(/\*/g, ''), HEAD.w, HEAD.h, L.head_size || 80, 50, 3, 1.12);
   const kind = L.kind || 'diagram';
   return (
@@ -325,7 +328,7 @@ const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
         fontFamily: sketch ? F.hand : F.ui, fontWeight: 900, fontSize: hfs, lineHeight: 1.12, letterSpacing: sketch ? 0 : -1.5, color: P.ink }}>
         {parts.map((p, i) => <span key={i} style={{ color: i % 2 ? acc(L.c || 'amber', sketch) : P.ink }}>{p}</span>)}
       </div>
-      {kind === 'stat' ? <Stat sc={sc} L={L} t={t} P={P} sketch={sketch} />
+      {kind === 'stat' ? <Stat sc={sc} L={L} t={t} P={P} sketch={sketch} first={index === 0} />
         : kind === 'code' ? <Code sc={sc} L={L} t={t} P={P} sketch={sketch} />
         : kind === 'split' ? <Split sc={sc} L={L} t={t} P={P} sketch={sketch} />
           : <Diagram sc={sc} L={L} t={t} index={index} P={P} sketch={sketch} />}

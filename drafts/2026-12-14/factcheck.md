@@ -1,12 +1,13 @@
-# Fact-check 2026-12-14 (Claude Duet leaves preview), round 2, checked 2026-12-12
-Result: PASS. All 10 claims supported against S1-S3 (re-opened). News still current (10 Dec is the latest Duet news; no reversal).
+# Fact-check 2026-12-14, round 3 (60 s cut + package): PASS
 
-Round 1 fixes confirmed: the three-layer grouping is the presenter's own ("Here's how I'd sum it up"); "Anthropic says ... these safeguards will occasionally miss something" matches S2; "don't ask me again" does not cover paying/sending money/deleting an order (S2); "won't always ask first, e.g. scheduled tasks" (S3).
+Checked 2026-12-12 against the Escrow preprint (arXiv 2612.15274v1, 9 Dec 2026). 15 claim groups, all supported. Phrase check: 0 hits.
 
-Minor, optional: "limits on those rules" is a loose summary of S2's "don't ask me again" limit.
+- 581 / 0 unapproved: Qwen3.5-27B on AgentDojo, Table 3 (No defense 581/581; Escrow tot 2, auto 0). Counts are runs over three seeds.
+- Scope after dropping "two open models": still honest. The result scene names Qwen3.5-27B and AgentDojo, and the caveat says "On Qwen". Optional: add "Qwen3.5-27B, AgentDojo" to the on-screen result label.
+- Preprint, simulated users: supported. Description and caption still say "two open models" (Qwen, Mistral): supported.
+- Package: titles, description, caption, cover "581 -> 0 unapproved", hashtags, AI disclosure all fine. Links match the calendar (next in series 20 Dec TAE-Bench, next on channel 17 Dec; slot 17:00 YT / 18:00 IG).
+- Non-blocking: README.md is stale (213 words, 73 s, 18:30). Regenerate.
 
-Production day: re-open S1-S3 again (Anthropic said it will share more on safeguards).
+No news items. Dropped claims 2, 8, 9 are no longer in the script.
 
-
-## Package check (2026-12-12): BLOCK
-Result: BLOCK (small fix). Description, caption, hashtags, cover, series line, disclosure flags and the 3 source URLs (all open) are supported and attributed, with no connector count. Fix needed: title 1 (the pick) states 'asks less' as fact; attribute it to Anthropic ('Claude Duet says it asks less. What still needs your yes?'). Title 2's '3 layers' is our own framing; reword if ever used.
+History: round 1 reworded the hook to "unapproved"; round 2 passed 12 claims; package check passed (next date corrected from 19 Dec to 20 Dec).
