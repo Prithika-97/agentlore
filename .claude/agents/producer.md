@@ -39,6 +39,8 @@ Create `review/<date>/` with: the MP4, cover, sheet, CREDITS, `package.json` (ti
 calendar item's status to `awaiting_approval`. Publishing happens only after the owner's ✅ (Stage 5–6).
 
 ## Voice (owner's choice, 2026-12-12)
+Every render the owner will watch, test videos included, uses the cloned voice (`TTS_BACKEND=chatterbox`). Kokoro only as
+the automatic fallback, and say so (owner's rule, 2026-12-13).
 Chatterbox with the owner's ORIGINAL recording (config/voices.json `chatterbox.reference`) at the default settings:
 do NOT set CHATTERBOX_EXAGGERATION / CHATTERBOX_CFG_WEIGHT. The owner compared original vs silence-trimmed reference and
 0.5 vs 0.7 expressiveness by ear and picked the original at default (sample A). The review note says which voice was used.

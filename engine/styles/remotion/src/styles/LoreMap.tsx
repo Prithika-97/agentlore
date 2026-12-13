@@ -72,6 +72,15 @@ const geo = (a: any, b: any, bend = 0.16, r = 138) => {
   return { d: `M ${p0.x} ${p0.y} Q ${c.x} ${c.y} ${p2.x} ${p2.y}`, at, p2, c };
 };
 
+// an arrow attaches to the disc, except when it leaves or enters through the bottom: then it starts or ends
+// under the node's name tag (and note), so it never runs through that text
+const port = (n: any, o: any) => {
+  const dx = o.x - n.x, dy = o.discY - n.discY, len = Math.hypot(dx, dy) || 1;
+  if (dy / len > 0.35) return { x: n.x, y: n.y1 + 12 };
+  return { x: n.x + (dx / len) * (n.R + 28), y: n.discY + (dy / len) * (n.R + 28) };
+};
+const link = (a: any, b: any, bend = 0.16) => geo(port(a, b), port(b, a), bend, 0);
+
 // -------------------------------------------------------------- layout of a diagram (shared by its "keep" scenes)
 // Every node that will appear in the run of scenes is placed once. Start from the storyboard positions; while two
 // nodes (disc + name tag) touch or an arrow label has no free spot, spread the nodes apart (wide and tall separately)
@@ -99,18 +108,23 @@ function chainLayout(index: number) {
       const x = cx + (base[n.id].x - cx) * fx, y = cy + (base[n.id].y - cy) * fy;
       const R = (n.r || 110) * rs, fs = n.size || 56;
       const tl = wrap(n.label, fs, TAG_MAX - 50); const tagW = Math.max(...tl.map((l) => textW(l, fs))) + 50, tagH = tl.length * fs * 1.05 + 18;
-      const subH = n.sub ? 50 : 0;
-      const w = Math.max(2 * R + (n.step ? 50 : 0), tagW, n.sub ? textW(n.sub, 38) : 0), h = 2 * R + 14 + tagH + subH;
+      const nw = Math.max(TAG_MAX, 2 * R + 60); const sl = n.sub ? wrap(n.sub, 38, nw) : [];   // the note wraps like it is drawn
+      const subH = sl.length ? sl.length * 38 * 1.2 + 8 : 0;
+      const w = Math.max(2 * R + (n.step ? 50 : 0), tagW, ...sl.map((l) => textW(l, 38))), h = 2 * R + 14 + tagH + subH;
       nb[n.id] = { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 };
-      by[n.id] = { ...n, x, y, R, discY: y - h / 2 + R };       // arrows attach to the disc centre, not the column centre
+      by[n.id] = { ...n, x, y, R, discY: y - h / 2 + R, y1: y + h / 2 };       // arrows attach to the disc centre, not the column centre
     });
     const ids = Object.keys(nb); let cost = 0;
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++)
       cost += area(nb[ids[i]], { x0: nb[ids[j]].x0 - 24, y0: nb[ids[j]].y0 - 24, x1: nb[ids[j]].x1 + 24, y1: nb[ids[j]].y1 + 24 });
     const placed: Box[] = []; const lp: Record<string, { x: number; y: number }> = {};
     edges.forEach((e: any) => {
-      const a = by[e.from], b = by[e.to]; if (!e.label || !a || !b) return;
-      const g = geo({ x: a.x, y: a.discY }, { x: b.x, y: b.discY }, e.bend ?? 0.16, Math.max(a.R, b.R) + 28);
+      const a = by[e.from], b = by[e.to]; if (!a || !b) return;
+      const g = link(a, b, e.bend ?? 0.16);
+      for (let u = 0.1; u < 0.95; u += 0.1) { const m = g.at(u);
+        for (const id of ids) if (id !== e.from && id !== e.to) { const o = nb[id];
+          if (m.x > o.x0 - 10 && m.x < o.x1 + 10 && m.y > o.y0 - 10 && m.y < o.y1 + 10) cost += 4000; } }
+      if (!e.label) return;
       const ll = wrap(e.label, 46, LBL_MAX - 38, 0.6); const lw = Math.max(...ll.map((l) => textW(l, 46, 0.6))) + 38, lh = ll.length * 46 * 1.15 + 18;
       const d = { x: b.x - a.x, y: b.discY - a.discY }; const len = Math.hypot(d.x, d.y) || 1; const nx = -d.y / len, ny = d.x / len;
       let best: any = null;
@@ -163,7 +177,7 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
         <svg width={STAGE.w} height={STAGE.h} style={{ position: 'absolute', overflow: 'visible', filter: sketch ? 'url(#lore-rough)' : undefined }}>
           {edges.map((e, i) => {
             const a = byId[e.from], b = byId[e.to]; if (!a || !b) return null;
-            const g = geo({ x: a.x, y: a.discY }, { x: b.x, y: b.discY }, e.bend ?? 0.16, Math.max(a.R, b.R) + 28); const c0 = e._old ? -1 : T0(sc, e.cue, 0.4 + i * 0.3);
+            const g = link(a, b, e.bend ?? 0.16); const c0 = e._old ? -1 : T0(sc, e.cue, 0.4 + i * 0.3);
             const dp = e._old || e._had ? 1 : ease(ramp(t, c0, 0.7)); const col = acc(e.c, sketch);
             const hi = focusId && (e.from === focusId || e.to === focusId);
             return <g key={i} opacity={focusId && !hi ? 0.45 : 1}>
@@ -177,7 +191,7 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
         {/* packets: a dot travels the arrow once it is drawn (request out); "back" sends one the other way (result back) */}
         {edges.map((e, i) => {
           const a = byId[e.from], b = byId[e.to]; if (!a || !b || e.packet === false) return null;
-          const g = geo({ x: a.x, y: a.discY }, { x: b.x, y: b.discY }, e.bend ?? 0.16, Math.max(a.R, b.R) + 28); const c0 = e._old ? 0 : T0(sc, e.cue, 0.4 + i * 0.3) + 0.7;
+          const g = link(a, b, e.bend ?? 0.16); const c0 = e._old ? 0 : T0(sc, e.cue, 0.4 + i * 0.3) + 0.7;
           if (t < c0) return null;
           const period = e.period || 1.6; const u = ((t - c0) % period) / period;
           const pt = g.at(ease(u)); const col = acc(e.c, sketch);
@@ -211,7 +225,7 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
             {n.step ? <div style={{ position: 'absolute', top: -8, left: NW / 2 + R - 40, width: 66, height: 66, borderRadius: 33, background: col,
               color: sketch ? '#fff' : '#0b1220', fontFamily: F.ui, fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{n.step}</div> : null}
             <div style={{ marginTop: 14, padding: '6px 22px', borderRadius: 16, background: sketch ? P.card : '#16213a', border: `3px solid ${col}`, fontFamily: sketch ? F.hand : F.ui, fontWeight: 800, fontSize: n.size || 56, color: P.ink, textAlign: 'center', lineHeight: 1.05, maxWidth: TAG_MAX, boxSizing: 'border-box' }}>{n.label}</div>
-            {n.sub ? <div style={{ marginTop: 4, fontFamily: n.mono ? F.code : (sketch ? F.hand : F.ui), fontWeight: 600, fontSize: 38, color: P.muted, textAlign: 'center' }}>{n.sub}</div> : null}
+            {n.sub ? <div style={{ marginTop: 4, fontFamily: n.mono ? F.code : (sketch ? F.hand : F.ui), fontWeight: 600, fontSize: 38, lineHeight: 1.2, color: P.muted, textAlign: 'center' }}>{n.sub}</div> : null}
           </div>;
         })}
       </div>

@@ -98,7 +98,6 @@
    ],
    "lore": {
     "kind": "diagram",
-    "sketch": true,
     "label": "illustration",
     "keep": true,
     "c": "rose",

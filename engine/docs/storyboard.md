@@ -194,7 +194,8 @@ in worker panes. Never use the keys `en`, `hi` or `hl` inside `af` (they are rea
 - `kind: "stat"`: `stat: {items: [{value, from?, label, cue, c, prefix?, suffix?}], scope}`: big numbers (200 px) count
   up on their word, one card per item stacked, scope line under them (use it for every benchmark number).
 - `kind: "split"`: `split: {left: {title, icon, c, cue, points: [{text, cue}]}, right: {…}}`.
-- `sketch: true` draws the scene hand-made (paper, wobbly lines, handwriting) for intuition beats; `label:
+- `sketch: true` draws the scene hand-made (paper background, wobbly lines, handwriting). agentlore does not use it:
+  every scene keeps the standard dark background (owner's rule, 2026-12-13). `label:
   "illustration"` marks a non-data picture (required when a scene is not real data).
 - Icons: Lucide names (brain, app-window, cloud-sun, wrench, database, server, user, globe, message-circle, repeat,
   circle-check, list-ordered, timer). Never a company logo.

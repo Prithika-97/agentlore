@@ -2,6 +2,16 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Arrows under name tags; cloned voice and dark background for every video (2026-12-13)
+
+- `lore-map`: an arrow that leaves or enters a node through its bottom now starts or ends under the name tag and note,
+  so it never runs through that text; the layout counts an arrow crossing another node as a collision; notes that
+  wrap onto two lines get the room they need. Found with a third stress test (sketch look, a diagram growing to 7 nodes).
+- New standing rules: every video the owner watches, tests included, uses the cloned voice (Kokoro only as the
+  automatic fallback), and every scene keeps the standard dark background (no `sketch` paper scenes). Written into
+  the producer and visual-designer agents and `engine/docs/storyboard.md`.
+- Escrow Short re-rendered with its example scene on the dark background: QC 16/18 (the two accepted ones).
+
 ## Escrow Short re-rendered, moved to 14 Dec (2026-12-13)
 
 - `lore-map`: big cards (number and comparison cards) now ease in without overshoot, so they never grow past their
