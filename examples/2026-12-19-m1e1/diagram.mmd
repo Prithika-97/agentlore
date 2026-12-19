@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph WF["Workflow: your code picks the steps"]
+    direction LR
+    C1["Customer: refund?"] --> CODE["Your code"]
+    CODE -->|"1 find"| O1["Order"]
+    CODE -->|"2 check"| P1["Refund policy"]
+    CODE -->|"3 refund"| R1["Refund"]
+  end
+  subgraph AG["Agent: the model picks the steps"]
+    direction LR
+    C2["Customer: refund?"] --> M["Model"]
+    M -->|"tool call"| T["Tools: order, policy, refund"]
+    T -->|"result"| M
+    M -->|"answer"| C2
+  end
+  WF ~~~ AG

@@ -1,0 +1,450 @@
+{
+ "title": "Your refund bot can't refund. Chatbot, workflow or agent?",
+ "slug": "2026-12-19-m1e1",
+ "topic": "Chatbot vs workflow vs agent: who picks the next step? (M1·E1, refund scenario)",
+ "hook_pattern": "problem",
+ "region": "global",
+ "style_hint": "lore-map",
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "Your refund bot just told a customer: please contact support.",
+    "format": "problem",
+    "fit": 9
+   },
+   {
+    "hook": "Chatbot, workflow or agent? One question decides it.",
+    "format": "question",
+    "fit": 7
+   },
+   {
+    "hook": "Most 'agents' aren't agents.",
+    "format": "contrarian",
+    "fit": 7
+   },
+   {
+    "hook": "A customer wanted a refund. The bot couldn't do it.",
+    "format": "story",
+    "fit": 7
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "problem",
+   "role": "hook",
+   "narration": {
+    "en": "Your refund bot just told a customer: \"please contact support.\" They wanted a refund on an order that shipped yesterday."
+   },
+   "headline": {
+    "en": "Refund asked. Bot says: *contact support*"
+   },
+   "lore": {
+    "kind": "diagram",
+    "label": "example",
+    "keep": true,
+    "c": "rose",
+    "nodes": [
+     {
+      "id": "customer",
+      "label": "Customer",
+      "icon": "user",
+      "x": 120,
+      "y": 100,
+      "c": "blue",
+      "cue": 0,
+      "size": 50
+     },
+     {
+      "id": "bot",
+      "label": "Refund bot",
+      "icon": "bot",
+      "x": 700,
+      "y": 100,
+      "c": "violet",
+      "cue": 0,
+      "size": 50
+     }
+    ],
+    "edges": [
+     {
+      "from": "bot",
+      "to": "customer",
+      "cue": "please",
+      "c": "rose",
+      "label": "contact support"
+     },
+     {
+      "from": "customer",
+      "to": "bot",
+      "cue": "wanted",
+      "c": "blue",
+      "label": "refund?"
+     }
+    ],
+    "source": "M1·E1"
+   }
+  },
+  {
+   "id": "fails",
+   "role": "problem",
+   "narration": {
+    "en": "It isn't being lazy. A chatbot can only write text. It can't open the order, check your refund policy, or press the refund button."
+   },
+   "headline": {
+    "en": "A chatbot can only *write text*"
+   },
+   "lore": {
+    "kind": "diagram",
+    "label": "example",
+    "keep": true,
+    "c": "rose",
+    "nodes": [
+     {
+      "id": "order",
+      "label": "Order",
+      "icon": "package",
+      "x": 120,
+      "y": 420,
+      "c": "teal",
+      "cue": "order",
+      "size": 50,
+      "sub": "no access"
+     },
+     {
+      "id": "policy",
+      "label": "Policy",
+      "icon": "file-text",
+      "x": 410,
+      "y": 420,
+      "c": "amber",
+      "cue": "policy",
+      "size": 50,
+      "sub": "no access"
+     },
+     {
+      "id": "refund",
+      "label": "Refund",
+      "icon": "credit-card",
+      "x": 700,
+      "y": 420,
+      "c": "green",
+      "cue": "button",
+      "size": 50,
+      "sub": "no access"
+     }
+    ],
+    "edges": [],
+    "cam": [
+     {
+      "cue": "text",
+      "node": "bot"
+     }
+    ],
+    "source": "M1·E1"
+   }
+  },
+  {
+   "id": "workflow",
+   "role": "payoff",
+   "narration": {
+    "en": "So you've got three options. A chatbot answers from what it knows. A workflow is your code running fixed steps: find the order, check the policy, issue the refund, with the model helping on one step."
+   },
+   "headline": {
+    "en": "Workflow: *your code* picks the steps"
+   },
+   "lore": {
+    "kind": "diagram",
+    "label": "example",
+    "keep": true,
+    "c": "green",
+    "nodes": [
+     {
+      "id": "code",
+      "label": "Your code",
+      "icon": "code",
+      "x": 410,
+      "y": 250,
+      "c": "green",
+      "cue": "code",
+      "size": 50
+     },
+     {
+      "id": "model",
+      "label": "Model",
+      "icon": "brain",
+      "x": 120,
+      "y": 250,
+      "c": "amber",
+      "cue": "helping",
+      "size": 50
+     }
+    ],
+    "edges": [
+     {
+      "from": "code",
+      "to": "order",
+      "cue": "find",
+      "c": "green",
+      "label": "1 find"
+     },
+     {
+      "from": "code",
+      "to": "policy",
+      "cue": "check",
+      "c": "green",
+      "label": "2 check"
+     },
+     {
+      "from": "code",
+      "to": "refund",
+      "cue": "issue",
+      "c": "green",
+      "label": "3 refund"
+     },
+     {
+      "from": "model",
+      "to": "code",
+      "cue": "helping",
+      "c": "amber"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "code",
+      "node": "code"
+     },
+     {
+      "cue": "helping",
+      "node": "model"
+     }
+    ],
+    "source": "M1·E1"
+   }
+  },
+  {
+   "id": "agent",
+   "role": "payoff",
+   "narration": {
+    "en": "An agent is different: the model decides the next step, calls a tool, looks at the result, and decides again until the job's done."
+   },
+   "headline": {
+    "en": "Agent: *the model* picks the steps"
+   },
+   "lore": {
+    "kind": "diagram",
+    "label": "example",
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "model",
+      "label": "Model",
+      "icon": "brain",
+      "x": 410,
+      "y": 100,
+      "c": "amber",
+      "cue": "model",
+      "size": 50
+     },
+     {
+      "id": "order",
+      "label": "Order",
+      "icon": "package",
+      "x": 120,
+      "y": 420,
+      "c": "teal",
+      "cue": "calls",
+      "size": 50
+     },
+     {
+      "id": "policy",
+      "label": "Policy",
+      "icon": "file-text",
+      "x": 410,
+      "y": 420,
+      "c": "amber",
+      "cue": "calls",
+      "size": 50
+     },
+     {
+      "id": "refund",
+      "label": "Refund",
+      "icon": "credit-card",
+      "x": 700,
+      "y": 420,
+      "c": "green",
+      "cue": "again",
+      "size": 50
+     }
+    ],
+    "edges": [
+     {
+      "from": "model",
+      "to": "order",
+      "cue": "calls",
+      "c": "amber",
+      "label": "tool call"
+     },
+     {
+      "from": "order",
+      "to": "model",
+      "cue": "result",
+      "c": "teal",
+      "label": "result"
+     },
+     {
+      "from": "model",
+      "to": "refund",
+      "cue": "again",
+      "c": "green"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "decides",
+      "node": "model"
+     },
+     {
+      "cue": "result",
+      "node": "order"
+     },
+     {
+      "cue": "again",
+      "node": "model"
+     }
+    ],
+    "source": "M1·E1"
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "payoff",
+   "narration": {
+    "en": "The mistake? Calling everything an agent. If your code picks the steps, it's a workflow. It's only an agent when the model picks them, and that freedom costs time and money on every request."
+   },
+   "headline": {
+    "en": "Who picks the *next step*?"
+   },
+   "lore": {
+    "kind": "split",
+    "split": {
+     "left": {
+      "title": "Workflow",
+      "icon": "list-ordered",
+      "c": "green",
+      "cue": "code",
+      "points": [
+       {
+        "text": "your code picks the steps",
+        "cue": "code"
+       }
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "icon": "bot",
+      "c": "amber",
+      "cue": "only",
+      "points": [
+       {
+        "text": "the model picks the steps",
+        "cue": "model"
+       },
+       {
+        "text": "costs time + money on every request",
+        "cue": "costs"
+       }
+      ]
+     }
+    },
+    "source": "M1·E1"
+   }
+  },
+  {
+   "id": "recap",
+   "role": "cta",
+   "narration": {
+    "en": "Fixed steps: workflow. Steps you can't predict: that's where an agent earns its place. Next: should your refund bot be an agent?"
+   },
+   "headline": {
+    "en": "Fixed steps: *workflow*. Unknown: *agent*"
+   },
+   "lore": {
+    "kind": "diagram",
+    "source": "M1·E1",
+    "c": "amber",
+    "nodes": [
+     {
+      "id": "fixed",
+      "label": "Fixed steps",
+      "icon": "list-ordered",
+      "x": 120,
+      "y": 120,
+      "c": "green",
+      "cue": 0.2,
+      "size": 50
+     },
+     {
+      "id": "wf",
+      "label": "Workflow",
+      "icon": "workflow",
+      "x": 700,
+      "y": 120,
+      "c": "green",
+      "cue": "workflow",
+      "size": 50
+     },
+     {
+      "id": "unknown",
+      "label": "Unknown steps",
+      "icon": "circle-help",
+      "x": 120,
+      "y": 420,
+      "c": "amber",
+      "cue": "predict",
+      "size": 50
+     },
+     {
+      "id": "ag",
+      "label": "Agent",
+      "icon": "bot",
+      "x": 700,
+      "y": 420,
+      "c": "amber",
+      "cue": "agent",
+      "size": 50
+     }
+    ],
+    "edges": [
+     {
+      "from": "fixed",
+      "to": "wf",
+      "cue": "workflow",
+      "c": "green"
+     },
+     {
+      "from": "unknown",
+      "to": "ag",
+      "cue": "agent",
+      "c": "amber"
+     }
+    ],
+    "cam": [
+     {
+      "cue": "Next",
+      "node": "all"
+     }
+    ]
+   }
+  }
+ ],
+ "instagram": {
+  "caption": "Your refund bot just told a customer \"please contact support\". A chatbot can only write text: it can't open the order or press refund.\n\nWorkflow: your code picks the steps. Agent: the model picks them (and that costs time and money). Fixed steps, use a workflow; steps you can't predict, that's where an agent earns its place.\n\nSource: Anthropic, Building effective agents (2024).\n\nM1·E1 · Do you even need an agent? Next: should your refund bot be an agent?\n\nCode + diagram: link in bio.\n\nFictional example. Voice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #AIEngineering",
+  "hashtags": [
+   "#AIAgents",
+   "#AgenticAI",
+   "#LLM",
+   "#AIEngineering"
+  ]
+ }
+}

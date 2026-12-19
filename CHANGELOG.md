@@ -2,6 +2,19 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Viewer-test changes (2026-12-19)
+
+- Module 1 shrinks to 2 episodes; the agent loop moves into M2·E1, step limits into M2·E5 and an Agent Clinic; the
+  "same flight booked twice" Agent Clinic moves into week 1 (22 Dec). Calendar v3.1 keeps the rotation rules.
+- Every Short stands alone (problem → fix → takeaway in 60 s); the episode marker is a small corner tag and "Next" is
+  only the last 2-3 s. M1·E1 updated (spoken "Module 1, episode 1" cut; caption: "Code + diagram: link in bio").
+- A takeaway for every Short in `examples/<date>-<marker>/`: today `examples/2026-12-19-m1e1/` (refund workflow vs
+  agent with a mock model, runs without an API key; Mermaid diagram + PNG; README).
+- Plans for the public `agentlore-examples` repo, "real run" scenes and "Start here" playlists in
+  `docs/examples-repo-plan.md` (repo not created yet: waiting for the owner's yes).
+- Channel profile and Instagram bio (142 characters) with the owner's credibility line; no employer named.
+- lore-map: diagram parts cued at the start show in the video's first frame.
+
 ## Content strategy v3 (2026-12-19)
 
 - agentlore becomes an educational course in agentic AI, end to end, through real scenario-based problems

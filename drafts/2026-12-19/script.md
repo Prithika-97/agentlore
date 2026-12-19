@@ -1,7 +1,7 @@
 # M1·E1 · Chatbot, workflow or agent? (Sat 19 Dec 2026)
 
 Module 1 "Do you even need an agent?" · running scenario: an online store's refund requests (fictional, labelled
-"example" on screen). Status: **draft, waiting for the owner's approval**. Nothing is rendered yet.
+"example" on screen). Status: **approved by the owner on 2026-12-19** (with the new opening).
 
 - **Learning objective:** after this, you can tell a chatbot, a workflow and an agent apart by asking one question:
   who picks the next step?
@@ -13,11 +13,11 @@ Module 1 "Do you even need an agent?" · running scenario: an online store's ref
 
 | # | Step (formula) | Time | Narration |
 |---|---|---|---|
-| 1 | The problem | 0–4 s | A customer asks for a refund on an order that shipped yesterday. Your chatbot replies: please contact support. |
+| 1 | The problem | 0–4 s | Your refund bot just told a customer: "please contact support." They wanted a refund on an order that shipped yesterday. |
 | 2 | Why the naive approach fails | 4–12 s | It isn't being lazy. A chatbot can only write text. It can't open the order, check your refund policy, or press the refund button. |
 | 3 | The concept | 12–40 s | So you've got three options. A chatbot answers from what it knows. A workflow is your code running fixed steps: find the order, check the policy, issue the refund, with the model helping on one step. An agent is different: the model decides the next step, calls a tool, looks at the result, and decides again until the job's done. |
 | 4 | The mistake to avoid | 40–53 s | The mistake? Calling everything an agent. If your code picks the steps, it's a workflow. It's only an agent when the model picks them, and that freedom costs time and money on every request. |
-| 5 | Recap + next | 53–62 s | Fixed steps: workflow. Steps you can't predict: that's where an agent earns its place. Module 1, episode 1. Next: why your refund bot probably shouldn't be an agent. |
+| 5 | Recap + next | 53–62 s | Fixed steps: workflow. Steps you can't predict: that's where an agent earns its place. Next: should your refund bot be an agent? |
 
 Words: 167. Plain words, contractions, no jargon before it's explained, no stock AI phrases.
 
@@ -44,3 +44,8 @@ Layout rules: ≤7 nodes, 1–2-word names, so text stays 44 px+; nothing in the
 - **Description:** first line restates the problem; then the one-line answer; the source; "Module 1 · Episode 1 of
   agentlore's agentic AI course. Next: should your refund bot be an agent?"; "Scenario is a fictional example.";
   "Voice: AI-generated clone of the creator's own voice."
+
+## Viewer-test changes (owner, 19 Dec)
+- The spoken "Module 1, episode 1" is cut; "M1·E1" is only a small corner tag on screen. The Short stands alone.
+- "Next: should your refund bot be an agent?" is the last ~2.5 s only.
+- Caption: "Code + diagram: link in bio" (agentlore-examples repo, once the owner says yes).

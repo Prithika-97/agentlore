@@ -210,7 +210,9 @@ const Diagram: React.FC<{ sc: Scene; L: any; t: number; index: number; P: Pal; s
         })}
         {/* nodes: icon disc + label (≥44 px) + optional sub + optional step badge; pop with a small overshoot */}
         {nodes.map((n, i) => {
-          const c0 = n._old ? -1 : T0(sc, n.cue, 0.2 + i * 0.4); const s = n._old ? 1 : back(ramp(t, c0, 0.5)); if (s <= 0.001) return null;
+          const c0 = n._old ? -1 : T0(sc, n.cue, 0.2 + i * 0.4);
+          // the video's first frame (feed thumbnail) already shows the parts cued at the start
+          const s = n._old || (index === 0 && c0 <= 0.5) ? 1 : back(ramp(t, c0, 0.5)); if (s <= 0.001) return null;
           const col = acc(n.c, sketch); const on = focusId === n.id || (!focusId && t >= rec);
           const dim = focusId && !on ? 0.45 : 1; const R = byId[n.id].R; const NW = Math.max(TAG_MAX, 2 * R + 60);
           const pulse = on ? 1 + (focusId ? 0.1 * fp : 0) + 0.04 * Math.sin(t * 5) : 1;

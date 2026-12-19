@@ -20,20 +20,8 @@
     {
      "episode": 2,
      "marker": "M1·E2",
-     "concept": "when a fixed workflow is better",
+     "concept": "when a fixed workflow beats an agent",
      "date": "2026-12-20"
-    },
-    {
-     "episode": 3,
-     "marker": "M1·E3",
-     "concept": "the agent loop",
-     "date": "2026-12-22"
-    },
-    {
-     "episode": 4,
-     "marker": "M1·E4",
-     "concept": "cost of autonomy",
-     "date": "2026-12-23"
     }
    ],
    "weekly_video": "I build the M1 case study end to end (recorded by the owner; workflow not built yet)"
@@ -48,32 +36,38 @@
     {
      "episode": 1,
      "marker": "M2·E1",
-     "concept": "tool calling",
-     "date": "2026-12-25"
+     "concept": "tool calling: the model asks, your code acts (and the loop)",
+     "date": "2026-12-21"
     },
     {
      "episode": 2,
      "marker": "M2·E2",
-     "concept": "tool schemas and descriptions",
-     "date": "2026-12-27"
+     "concept": "tool descriptions",
+     "date": "2026-12-23"
     },
     {
      "episode": 3,
      "marker": "M2·E3",
-     "concept": "the model asks, your code acts (incl. several tool calls in one reply)",
-     "date": "2026-12-28"
+     "concept": "several tool calls in one reply",
+     "date": "2026-12-24"
     },
     {
      "episode": 4,
      "marker": "M2·E4",
      "concept": "tool errors and retries",
-     "date": "2026-12-30"
+     "date": "2026-12-27"
     },
     {
      "episode": 5,
      "marker": "M2·E5",
+     "concept": "step limits and the cost of autonomy",
+     "date": "2026-12-28"
+    },
+    {
+     "episode": 6,
+     "marker": "M2·E6",
      "concept": "too many tools",
-     "date": "2027-01-01"
+     "date": "2026-12-30"
     }
    ],
    "weekly_video": "I build the M2 case study end to end (recorded by the owner; workflow not built yet)"
@@ -89,7 +83,7 @@
      "episode": 1,
      "marker": "M3·E1",
      "concept": "context window limits",
-     "date": null
+     "date": "2026-12-31"
     },
     {
      "episode": 2,
@@ -398,5 +392,6 @@
   }
  ],
  "rotation": "never two of the same recurring format in a row; at least 4 of every 7 days are module episodes",
- "previous_version": "v2 series (Agents in production, MCP and protocols, Paper in 60 seconds, ...) in git history (commit 98ac147)"
+ "previous_version": "v2 series (Agents in production, MCP and protocols, Paper in 60 seconds, ...) in git history (commit 98ac147)",
+ "viewer_test_changes": "2026-12-19: Module 1 is 2 episodes; the agent loop moves into M2·E1 and step limits into M2·E5 (+ an Agent Clinic). Every Short stands alone; 'Start here' playlists in docs/examples-repo-plan.md."
 }

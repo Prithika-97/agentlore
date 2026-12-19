@@ -1,13 +1,16 @@
 {
  "_about": "14-day plan written by the Curriculum Architect from the Trend Researcher's ranked topics. One item per day. status: planned -> drafted -> fact_checked -> rendered -> awaiting_approval -> approved -> posted (or rejected/skipped).",
- "version": 3,
+ "version": "3.1",
  "updated": "2026-12-19",
  "strategy": "docs/CURRICULUM-v3.md: educational, end to end, scenario-first. Modules 1-10 with a running case study each, plus recurring formats (Agent Clinic, Design it in 60 s, Mistake of the week, Lab notes max 1/week).",
  "rules": [
+  "Every Short stands alone: full problem -> fix -> takeaway inside 60 s; the episode marker is a small corner tag; 'Next' only in the last 2-3 s.",
   "At least 4 of every 7 days are module episodes; a recurring format never runs two days in a row; Lab notes at most once a week.",
   "Consecutive days never share presentation, hook pattern or opening line (CLAUDE.md rule 8).",
   "Scenarios are fictional and labelled as examples; technical claims are sourced and fact-checked.",
-  "Preprint items: check the paper still exists and is unchanged on the day; news items are re-verified on the day."
+  "Preprint items: check the paper still exists and is unchanged on the day; news items are re-verified on the day.",
+  "Every Short has a takeaway in the public agentlore-examples repo (examples/<date>-<marker>/: code and/or diagram + README); caption says 'Code + diagram: link in bio'.",
+  "real_run: true = 3-5 s of the example really running (terminal or trace), labelled 'real run' on screen."
  ],
  "approved_by_owner": {
   "on": "2026-12-19",
@@ -18,7 +21,7 @@
    "date": "2026-12-19",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "drafted",
+   "status": "fact_checked",
    "kind": "module",
    "module": 1,
    "episode": 1,
@@ -26,20 +29,20 @@
    "scenario": "online store refund requests",
    "concept": "chatbot vs workflow vs agent",
    "learning_objective": "After this, you can tell a chatbot, a workflow and an agent apart by asking one question: who picks the next step?",
-   "prerequisites": [],
    "presentation": "compare",
    "hook_pattern": "problem",
-   "hook_draft": "A customer asks for a refund. Your chatbot says: please contact support.",
    "level": "beginner→builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": false,
+   "example_folder": "examples/2026-12-19-m1e1/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ],
-   "illustrative_scenario": true,
-   "next": "2026-12-20",
    "note": "Opens the channel (owner, 19 Dec): M1·E1 instead of Escrow."
   },
   {
@@ -53,80 +56,75 @@
    "marker": "M1·E2",
    "scenario": "online store refund requests",
    "concept": "when a fixed workflow beats an agent",
-   "learning_objective": "After this, you can decide whether a task needs an agent or a fixed workflow, using predictability of the steps.",
-   "prerequisites": [
-    "M1E1"
-   ],
+   "learning_objective": "After this, you can decide whether a task needs an agent or a fixed workflow, using how predictable the steps are.",
    "presentation": "decision-test",
    "hook_pattern": "question",
-   "hook_draft": "Should your refund bot be an agent? Probably not.",
    "level": "beginner→builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-20-m1e2/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
-   ],
-   "illustrative_scenario": true,
-   "next": "2026-12-22"
+   ]
   },
   {
    "date": "2026-12-21",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
-   "kind": "agent-clinic",
-   "module": 1,
-   "episode": null,
-   "marker": "Agent Clinic · M1",
-   "scenario": "online store refund requests",
-   "concept": "diagnose: an 'agent' that approved a refund it shouldn't (policy check left to the model)",
-   "learning_objective": "After this, you can spot a rule that belongs in code, not in the model's judgement.",
-   "prerequisites": [
-    "M1E1"
-   ],
-   "presentation": "diagnose-fix",
-   "hook_pattern": "failure-story",
-   "hook_draft": "The refund bot approved a refund for an order that never arrived late.",
-   "level": "beginner→builder",
+   "kind": "module",
+   "module": 2,
+   "episode": 1,
+   "marker": "M2·E1",
+   "scenario": "travel assistant booking a flight",
+   "concept": "tool calling: the model asks, your code acts (and the loop that runs it)",
+   "learning_objective": "After this, you can explain what a tool call is, who actually runs the tool, and how the loop feeds the result back.",
+   "presentation": "walkthrough",
+   "hook_pattern": "misconception",
+   "level": "builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-21-m2e1/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
-   ],
-   "illustrative_scenario": true
+   ]
   },
   {
    "date": "2026-12-22",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
-   "kind": "module",
-   "module": 1,
-   "episode": 3,
-   "marker": "M1·E3",
-   "scenario": "online store refund requests",
-   "concept": "the agent loop (think, act with a tool, observe, repeat)",
-   "learning_objective": "After this, you can draw the agent loop and say what the model sees at each turn.",
-   "prerequisites": [
-    "M1E1"
-   ],
-   "presentation": "build-up",
-   "hook_pattern": "contrarian",
-   "hook_draft": "An agent isn't one big answer. It's a loop.",
-   "level": "beginner→builder",
+   "kind": "agent-clinic",
+   "module": 2,
+   "episode": null,
+   "marker": "Agent Clinic · M2",
+   "scenario": "travel assistant booking a flight",
+   "concept": "diagnose: the agent booked the same flight twice (retry without idempotency)",
+   "learning_objective": "After this, you can make a retried tool call safe to repeat.",
+   "presentation": "diagnose-fix",
+   "hook_pattern": "failure-story",
+   "level": "builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-22-agent-clinic-m2/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
-   ],
-   "illustrative_scenario": true,
-   "next": "2026-12-23"
+   ]
   },
   {
    "date": "2026-12-23",
@@ -134,31 +132,51 @@
    "slot_instagram_ist": "19:30",
    "status": "planned",
    "kind": "module",
-   "module": 1,
-   "episode": 4,
-   "marker": "M1·E4",
-   "scenario": "online store refund requests",
-   "concept": "the cost of autonomy (latency, cost, compounding errors, stopping conditions)",
-   "learning_objective": "After this, you can name what autonomy costs and add a step limit.",
-   "prerequisites": [
-    "M1E3"
-   ],
-   "presentation": "number",
-   "hook_pattern": "number",
-   "hook_draft": "Every extra step your agent takes costs you twice.",
-   "level": "beginner→builder",
+   "module": 2,
+   "episode": 2,
+   "marker": "M2·E2",
+   "scenario": "travel assistant booking a flight",
+   "concept": "tool descriptions: the model only sees what you describe",
+   "learning_objective": "After this, you can write a tool description the model will use correctly.",
+   "presentation": "before-after",
+   "hook_pattern": "contrarian",
+   "level": "builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-23-m2e2/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
-   ],
-   "illustrative_scenario": true,
-   "next": null
+   ]
   },
   {
    "date": "2026-12-24",
+   "slot_ist": "18:30",
+   "slot_instagram_ist": "19:30",
+   "status": "planned",
+   "kind": "module",
+   "module": 2,
+   "episode": 3,
+   "marker": "M2·E3",
+   "scenario": "travel assistant booking a flight",
+   "concept": "one reply, several tool calls: handle every tool_use block",
+   "learning_objective": "After this, you can handle every tool request in a model reply, not just the first.",
+   "presentation": "code",
+   "hook_pattern": "bug",
+   "level": "builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-24-m2e3/",
+   "illustrative_scenario": true,
+   "sources": []
+  },
+  {
+   "date": "2026-12-25",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -169,45 +187,20 @@
    "scenario": "a clinic rescheduling appointments by WhatsApp",
    "concept": "design: workflow or agent for appointment changes",
    "learning_objective": "After this, you can sketch an architecture for a real request and justify workflow vs agent.",
-   "prerequisites": [
-    "M1E2"
-   ],
    "presentation": "live-sketch",
    "hook_pattern": "challenge",
-   "hook_draft": "A clinic gets 200 'can I move my appointment?' messages a day. Design it in 60 seconds.",
    "level": "beginner→builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": false,
+   "example_folder": "examples/2026-12-25-design-it-in-60-s-m1/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
-   ],
-   "illustrative_scenario": true
-  },
-  {
-   "date": "2026-12-25",
-   "slot_ist": "18:30",
-   "slot_instagram_ist": "19:30",
-   "status": "planned",
-   "kind": "module",
-   "module": 2,
-   "episode": 1,
-   "marker": "M2·E1",
-   "scenario": "travel assistant booking a flight",
-   "concept": "tool calling: the model asks, your code acts",
-   "learning_objective": "After this, you can explain what a tool call is and who actually runs the tool.",
-   "prerequisites": [
-    "M1E3"
-   ],
-   "presentation": "walkthrough",
-   "hook_pattern": "misconception",
-   "hook_draft": "The model never books your flight. Your code does.",
-   "level": "builder",
-   "style_hint": "lore-map",
-   "sources": [],
-   "illustrative_scenario": true,
-   "next": "2026-12-27"
+   ]
   },
   {
    "date": "2026-12-26",
@@ -221,21 +214,20 @@
    "scenario": "an agent with access to email (Module 7 preview)",
    "concept": "Escrow preprint: judge a tool call against the clean state (prompt injection)",
    "learning_objective": "After this, you can explain why checking a call against the user's request blocks injected instructions.",
-   "prerequisites": [
-    "M2E1"
-   ],
    "presentation": "paper",
    "hook_pattern": "number",
-   "hook_draft": "581 attacks worked. Then none got through unapproved.",
    "level": "builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": false,
+   "example_folder": "examples/2026-12-26-lab-notes-m7/",
+   "illustrative_scenario": true,
    "sources": [
     {
      "title": "Authorizing Agent Tool Calls on Clean Model State (Escrow), arXiv 2612.15274 (preprint)",
      "url": "https://www.alphaxiv.org/abs/2612.15274"
     }
    ],
-   "illustrative_scenario": true,
    "note": "Was the first Short (rendered 13 Dec, review/2026-12-14/). Now Lab notes linked to Module 7. Before posting: re-check the preprint is unchanged; its spoken ending ('Next: safe in chat, unsafe as an agent') and package ('Paper in 60 seconds #1', next-episode dates) are out of date: cut the last line (re-render ~20 min, voice reused) and rewrite the package.",
    "draft": "drafts/2026-12-14/"
   },
@@ -246,22 +238,20 @@
    "status": "planned",
    "kind": "module",
    "module": 2,
-   "episode": 2,
-   "marker": "M2·E2",
+   "episode": 4,
+   "marker": "M2·E4",
    "scenario": "travel assistant booking a flight",
-   "concept": "tool schemas and descriptions (the model only sees what you describe)",
-   "learning_objective": "After this, you can write a tool description the model will use correctly.",
-   "prerequisites": [
-    "M2E1"
-   ],
-   "presentation": "before-after",
-   "hook_pattern": "question",
-   "hook_draft": "Why did your agent call the wrong tool? Read its description.",
+   "concept": "tool errors and retries (return the error to the model)",
+   "learning_objective": "After this, you can return a tool error so the model can recover instead of crashing.",
+   "presentation": "failure-recovery",
+   "hook_pattern": "story",
    "level": "builder",
    "style_hint": "lore-map",
-   "sources": [],
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-27-m2e4/",
    "illustrative_scenario": true,
-   "next": "2026-12-28"
+   "sources": []
   },
   {
    "date": "2026-12-28",
@@ -270,23 +260,20 @@
    "status": "planned",
    "kind": "module",
    "module": 2,
-   "episode": 3,
-   "marker": "M2·E3",
+   "episode": 5,
+   "marker": "M2·E5",
    "scenario": "travel assistant booking a flight",
-   "concept": "one reply, several tool calls: handle every tool_use block",
-   "learning_objective": "After this, you can handle every tool request in a model reply, not just the first.",
-   "prerequisites": [
-    "M2E1"
-   ],
-   "presentation": "code",
-   "hook_pattern": "bug",
-   "hook_draft": "Your loop answers the first tool request and silently drops the rest.",
+   "concept": "step limits: stop the loop before it costs you (cost of autonomy)",
+   "learning_objective": "After this, you can add a step limit and know what each extra step costs.",
+   "presentation": "number",
+   "hook_pattern": "number",
    "level": "builder",
    "style_hint": "lore-map",
-   "sources": [],
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-28-m2e5/",
    "illustrative_scenario": true,
-   "next": "2026-12-30",
-   "note": "Reuses the old 16 Dec idea (one reply can hold several tool_use blocks); re-open the tool-use docs on the day."
+   "sources": []
   },
   {
    "date": "2026-12-29",
@@ -300,16 +287,16 @@
    "scenario": "travel assistant booking a flight",
    "concept": "mistake: trusting tool arguments without validation",
    "learning_objective": "After this, you can validate a tool's arguments before running it.",
-   "prerequisites": [
-    "M2E1"
-   ],
    "presentation": "anti-pattern",
    "hook_pattern": "mistake",
-   "hook_draft": "The model asked to book 'tomorrow'. Your code booked a date in 2019.",
    "level": "builder",
    "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-29-mistake-of-the-week-m2/",
+   "illustrative_scenario": true,
    "sources": [],
-   "illustrative_scenario": true
+   "note": "Reuses the old 16 Dec idea (one reply can hold several tool_use blocks); re-open the tool-use docs on the day."
   },
   {
    "date": "2026-12-30",
@@ -318,25 +305,45 @@
    "status": "planned",
    "kind": "module",
    "module": 2,
-   "episode": 4,
-   "marker": "M2·E4",
+   "episode": 6,
+   "marker": "M2·E6",
    "scenario": "travel assistant booking a flight",
-   "concept": "tool errors and retries (return the error to the model)",
-   "learning_objective": "After this, you can return a tool error so the model can recover instead of crashing.",
-   "prerequisites": [
-    "M2E3"
-   ],
-   "presentation": "failure-recovery",
-   "hook_pattern": "story",
-   "hook_draft": "The airline API timed out. What should your agent see?",
+   "concept": "too many tools (selection gets worse; group or narrow them)",
+   "learning_objective": "After this, you can decide how many tools to expose and how to narrow them.",
+   "presentation": "compare",
+   "hook_pattern": "question",
    "level": "builder",
    "style_hint": "lore-map",
-   "sources": [],
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-30-m2e6/",
    "illustrative_scenario": true,
-   "next": "2027-01-01"
+   "sources": []
   },
   {
    "date": "2026-12-31",
+   "slot_ist": "18:30",
+   "slot_instagram_ist": "19:30",
+   "status": "planned",
+   "kind": "module",
+   "module": 3,
+   "episode": 1,
+   "marker": "M3·E1",
+   "scenario": "a support agent that remembers customers",
+   "concept": "context window limits: why the agent forgets",
+   "learning_objective": "After this, you can explain what fits in the context window and what falls out.",
+   "presentation": "walkthrough",
+   "hook_pattern": "story",
+   "level": "builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2026-12-31-m3e1/",
+   "illustrative_scenario": true,
+   "sources": []
+  },
+  {
+   "date": "2027-01-01",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -345,42 +352,17 @@
    "episode": null,
    "marker": "Agent Clinic · M2",
    "scenario": "travel assistant booking a flight",
-   "concept": "diagnose: the agent booked the same flight twice (retry without idempotency)",
-   "learning_objective": "After this, you can make a retried tool call safe to repeat.",
-   "prerequisites": [
-    "M2E4"
-   ],
+   "concept": "diagnose: the agent kept calling the same tool in a loop",
+   "learning_objective": "After this, you can spot a runaway loop in a trace and stop it.",
    "presentation": "diagnose-fix",
    "hook_pattern": "failure-story",
-   "hook_draft": "Your agent booked the same flight twice. Here's why.",
    "level": "builder",
    "style_hint": "lore-map",
-   "sources": [],
-   "illustrative_scenario": true
-  },
-  {
-   "date": "2027-01-01",
-   "slot_ist": "18:30",
-   "slot_instagram_ist": "19:30",
-   "status": "planned",
-   "kind": "module",
-   "module": 2,
-   "episode": 5,
-   "marker": "M2·E5",
-   "scenario": "travel assistant booking a flight",
-   "concept": "too many tools (selection gets worse; group or narrow them)",
-   "learning_objective": "After this, you can decide how many tools to expose and how to narrow them.",
-   "prerequisites": [
-    "M2E2"
-   ],
-   "presentation": "compare",
-   "hook_pattern": "number",
-   "hook_draft": "Give your agent 50 tools and watch it pick the wrong one.",
-   "level": "builder",
-   "style_hint": "lore-map",
-   "sources": [],
+   "standalone": true,
+   "real_run": true,
+   "example_folder": "examples/2027-01-01-agent-clinic-m2/",
    "illustrative_scenario": true,
-   "next": null
+   "sources": []
   }
  ],
  "backlog": [
@@ -394,5 +376,9 @@
   "DROPPED: Claude Duet leaves preview (news from 10 Dec, stale by 21 Dec; draft kept in drafts/2026-12-21/)",
   "M7 kernel/OS for agents: a snapshot cannot un-send an email (was 23 Dec)"
  ],
- "previous_version": "calendar v2 (2026-12-12) is in git history (commit 98ac147)"
+ "previous_version": "calendar v2 (2026-12-12) is in git history (commit 98ac147)",
+ "viewer_test_changes": {
+  "on": "2026-12-19",
+  "what": "Module 1 shrunk to 2 episodes (loop folded into M2·E1, step limits into M2·E5 + an Agent Clinic); 'booked twice' Agent Clinic moved into week 1; standalone Shorts; examples repo; real runs"
+ }
 }
