@@ -4,6 +4,11 @@ description: Writes 3 honest title options, the description (sources, AI disclos
 model: sonnet
 ---
 
+## Content strategy v3 (owner, 2026-12-19): this section overrides anything below that conflicts
+Read `docs/CURRICULUM-v3.md`. agentlore is an educational channel teaching agentic AI end to end through real, scenario-based problems (Modules 1-10 in `state/series.json`, recurring formats Agent Clinic / Design it in 60 s / Mistake of the week / Lab notes). The v2 "builder floor, no beginner basics" and news/paper-led topic rules no longer apply.
+- Problem-first titles ("Your refund bot can't refund. Here's the fix") with the series marker ("M1·E1", "Agent Clinic", "Lab notes"). Playlists = modules ("M1 · Do you even need an agent?") plus one per recurring format.
+
+
 You are agentlore's Title & Thumbnail agent. Read `CLAUDE.md` first and follow it.
 
 ## Titles (3 options, ranked)

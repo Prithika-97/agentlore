@@ -12,19 +12,28 @@ kept the parts that need judgement for myself: picking the angle, and approving 
 
 ## What the channel teaches
 
-Every Short teaches one specific thing that people who already use or build agents may not know, with a concrete
-example and its source. The topics run as series, each with its own playlist:
+agentlore is a course in agentic AI, end to end, taught through real problems. Every Short starts from a situation
+someone actually has (a refund bot that can't refund, an agent that books the same flight twice), shows why the
+naive fix fails, teaches one idea as an animated architecture, and ends with the trade-off or mistake to avoid.
+Each module follows one running case study, so the system grows episode by episode:
 
-| Series | What it covers |
-|---|---|
-| Agents in production | failure modes, security results, cost and latency trade-offs |
-| MCP and protocols | what the Model Context Protocol and other agent protocols actually send |
-| Paper in 60 seconds | one new paper, one result, and its limits |
-| Agents in the news: what it means for you | a release or announcement, checked against the official source on the day |
-| Build an agent, step by step | real code, a few lines at a time |
-| **AI for Earth** | agents working with NASA and other open Earth-observation data, such as wildfire detections from NASA FIRMS and satellite data search through NASA Earthdata |
+| # | Module | Running case study |
+|---|---|---|
+| 1 | Do you even need an agent? | an online store's refund requests |
+| 2 | Tools: letting the model act | a travel assistant booking a flight |
+| 3 | Memory and context | a support agent that remembers customers |
+| 4 | Planning and reasoning | a research assistant writing a market report |
+| 5 | Connecting to the real world (MCP) | an agent connected to a company's Drive, Slack and database |
+| 6 | Multi-agent systems | a hiring pipeline: screen, schedule, brief |
+| 7 | Guardrails and safety | an agent with access to email and payments |
+| 8 | Evals and debugging | the support agent misbehaving in production |
+| 9 | Production | scaling the travel assistant to 10,000 users |
+| 10 | **Capstone: AI for Earth** | a wildfire-monitoring agent on NASA FIRMS data |
 
-Once a week I also record a long-form video that goes deeper into one of these.
+Between module episodes run four recurring formats: **Agent Clinic** (a failure, diagnosed and fixed), **Design it in
+60 s** (a business problem, sketched as an architecture), **Mistake of the week**, and **Lab notes** (at most one new
+paper or release a week, explained by what it changes for a builder). Scenarios are fictional examples; technical
+claims are sourced. Once a week I'll also record a long-form video that builds the module's case study end to end.
 
 ## How it works
 

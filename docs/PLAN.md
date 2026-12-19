@@ -1,4 +1,13 @@
-# agentlore: plan v2 (content strategy v2)
+# agentlore: plan (content strategy v3 since 2026-12-19)
+
+**Content strategy v3 (owner, 2026-12-19)** replaces v2's news/paper-led mix: agentlore is an educational channel that
+teaches agentic AI end to end through real problems. See `docs/CURRICULUM-v3.md` (Modules 1-10, teaching formula,
+recurring formats), `state/series.json` and `state/content_calendar.json` (v3, from 19 Dec). The channel opens with
+M1·E1 (chatbot vs workflow vs agent); the Escrow Short moves to Module 7 / Lab notes (26 Dec). Each module also gets a
+weekly long-form video where the owner builds its case study. Everything below about architecture and stages still holds;
+the v2 topic rules do not.
+
+### v2 history
 
 Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1 is done; Stage 2 is next.
 

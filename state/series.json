@@ -1,427 +1,402 @@
 {
- "_about": "Learning path written by the Curriculum Architect: series, ordered episodes, prerequisites, playlists, and which weekly video each series feeds.",
- "updated": "2026-12-12",
- "weekly_options": [
+ "_about": "Learning path (content strategy v3, docs/CURRICULUM-v3.md): Modules 1-10, each a real problem with a running case study, plus recurring formats. Written by the Curriculum Architect.",
+ "version": 3,
+ "updated": "2026-12-19",
+ "order": "Modules 1 -> 10, interleaved with recurring formats",
+ "modules": [
   {
-   "id": "W1",
-   "title": "MCP Goes Stateless: What Changed in the 2026-07-28 Spec and How to Build for It (25-30 min)",
-   "source": "trends.json weekly_longform_options[0]",
-   "fed_by_shorts": [
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-26"
-   ],
-   "level": "builder"
-  },
-  {
-   "id": "W2",
-   "title": "Who Guards the Agent? Three Ways to Stop Prompt Injection, Tested (25-35 min)",
-   "source": "trends.json weekly_longform_options[1]",
-   "fed_by_shorts": [
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-19",
-    "2026-12-25"
-   ],
-   "level": "builder"
-  },
-  {
-   "id": "W3",
-   "title": "Build an Earth-Observation Agent: Wildfires from NASA FIRMS and Earthdata, With the Tool Calls Measured (25-35 min)",
-   "source": "trends.json weekly_longform_options[2]",
-   "fed_by_shorts": [
-    "2026-12-23",
-    "2026-12-24"
-   ],
-   "level": "builder",
-   "note": "Only 2 Shorts in this window; add Earthdata MCP and a build-step Short if the owner picks W3 (calendar will be re-planned).",
-   "owner_experience": "Owner built a wildfire project with NASA MODIS/VIIRS data; the long-form uses it as the worked example."
-  }
- ],
- "weekly_pick": "W1",
- "weekly_dates": "Sunday 11:00 IST (owner, 2026-12-12)",
- "series": [
-  {
-   "name": "Agents in production",
-   "level": "builder/advanced",
-   "playlist": "Agents in production: failure modes, safety and evals",
-   "reason": "Replaces 'Agentic AI from zero'; each episode is one failure mode or measurement.",
-   "episodes": [
-    "2026-12-17",
-    "2026-12-21",
-    "2026-12-24"
-   ]
-  },
-  {
-   "name": "MCP and protocols",
-   "level": "builder/advanced",
-   "playlist": "MCP and protocols, 2026-07-28 spec",
-   "feeds_weekly": "W1",
-   "episodes": [
-    "2026-12-15",
-    "2026-12-18",
-    "2026-12-19"
-   ]
-  },
-  {
-   "name": "Paper in 60 seconds",
-   "level": "builder/advanced",
-   "playlist": "Paper in 60 seconds",
-   "episodes": [
-    "2026-12-13",
-    "2026-12-20",
-    "2026-12-23"
-   ]
-  },
-  {
-   "name": "Agents in the news: what it means for you",
-   "level": "builder",
-   "playlist": "Agents in the news",
-   "episodes": [
-    "2026-12-14",
-    "2026-12-25"
-   ]
-  },
-  {
-   "name": "Build an agent, step by step",
-   "level": "builder",
-   "playlist": "Build an agent, step by step",
-   "note": "Starts from the loop's pitfalls, not 'what is a loop'; later steps follow the W3 wildfire agent.",
-   "episodes": [
-    "2026-12-16"
-   ]
-  },
-  {
-   "name": "AI for Earth",
-   "level": "builder",
-   "playlist": "AI for Earth: agents on NASA data",
-   "feeds_weekly": "W3",
-   "episodes": [
-    "2026-12-22",
-    "2026-12-26"
-   ]
-  },
-  {
-   "name": "Agentic AI from zero",
-   "status": "DROPPED (owner 2026-12-12: audience already knows agent, tool call, loop)"
-  }
- ],
- "changes_proposed": [
-  {
-   "change": "Added sixth series 'MCP and protocols'",
-   "reason": "Three of the top-ten trends are MCP/A2A and the gap analysis names MCP for beginners; it needs its own ordered path.",
-   "status": "accepted by owner 2026-12-12"
-  }
- ],
- "weekly_order": [
-  {
-   "week": 1,
-   "id": "W1",
-   "note": "MCP goes stateless"
-  },
-  {
-   "week": 2,
-   "id": "W3",
-   "note": "Earth-observation agent; draw on the owner's own wildfire project (NASA MODIS/VIIRS): real experience, real lessons. Needs the owner's free NASA FIRMS MAP_KEY."
-  },
-  {
-   "week": 3,
-   "id": "W2",
-   "note": "Who guards the agent (prompt-injection defences)"
-  }
- ],
- "series_previous": [
-  {
-   "name": "Agentic AI from zero",
-   "level": "beginner",
-   "playlist": "Agentic AI from zero (1-10)",
-   "feeds_weekly": "all (foundation)",
-   "reason": "Core path: the base for everything else.",
+   "module": 1,
+   "title": "Do you even need an agent?",
+   "playlist": "M1 · Do you even need an agent?",
+   "running_scenario": "An online store's refund requests",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
    "episodes": [
     {
      "episode": 1,
-     "title": "What an agent is: the loop",
-     "prerequisites": [],
-     "level": "beginner",
-     "status": "planned",
-     "date": "2026-12-13"
-    },
-    {
-     "episode": 2,
-     "title": "Tools: how an agent acts",
-     "prerequisites": [
-      "ep 1"
-     ],
-     "level": "beginner",
-     "status": "planned",
-     "date": "2026-12-17"
-    },
-    {
-     "episode": 3,
-     "title": "Memory: the myth that an agent remembers you",
-     "prerequisites": [
-      "ep 1",
-      "ep 2"
-     ],
-     "level": "beginner",
-     "status": "planned",
-     "date": "2026-12-18"
-    },
-    {
-     "episode": 4,
-     "title": "Everything is text: how a chat message can forge a user turn (Escrow Fig 3, 12 of 14 frameworks concatenate raw text); run 1+ week after Escrow Short",
-     "prerequisites": [
-      "ep 2",
-      "ep 3"
-     ],
-     "level": "beginner",
-     "status": "backlog"
-    },
-    {
-     "episode": 5,
-     "title": "Planning, workflows versus agents, and the stop condition",
-     "prerequisites": [
-      "ep 1",
-      "ep 2"
-     ],
-     "level": "beginner",
-     "status": "backlog"
-    },
-    {
-     "episode": 6,
-     "title": "Evaluation: accuracy is not the whole score",
-     "prerequisites": [
-      "ep 5",
-      "Paper ep 3"
-     ],
-     "level": "beginner",
-     "status": "backlog"
-    },
-    {
-     "episode": 7,
-     "title": "Reasoning is not a defense: 179 of 583 in one test (myth-vs-fact, later cut)",
-     "prerequisites": [
-      "ep 4"
-     ],
-     "level": "beginner",
-     "status": "backlog"
-    }
-   ]
-  },
-  {
-   "name": "Build an agent, step by step",
-   "level": "builder",
-   "playlist": "Build an agent, step by step",
-   "feeds_weekly": "W2 and W3 (the report agent's send_report tool is what gets guarded and measured)",
-   "project": "A small report agent: reads a notes file and sends a report (email stubbed), same project every episode.",
-   "episodes": [
-    {
-     "episode": 1,
-     "title": "The agent loop in about 15 lines",
-     "prerequisites": [
-      "Zero ep 1"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-16"
-    },
-    {
-     "episode": 2,
-     "title": "Second tool and a step limit",
-     "prerequisites": [
-      "Build ep 1",
-      "Zero ep 2"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-22"
-    },
-    {
-     "episode": 3,
-     "title": "Wrap a tool as an MCP server tool",
-     "prerequisites": [
-      "Build ep 2",
-      "MCP ep 1"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    },
-    {
-     "episode": 4,
-     "title": "Count your tool calls (effective versus redundant)",
-     "prerequisites": [
-      "Build ep 3",
-      "Paper ep 3"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    },
-    {
-     "episode": 5,
-     "title": "Guard send_report: ask about the clean state first",
-     "prerequisites": [
-      "Build ep 2",
-      "Paper ep 1"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    }
-   ]
-  },
-  {
-   "name": "Paper in 60 seconds",
-   "level": "builder/advanced",
-   "playlist": "Paper in 60 seconds",
-   "feeds_weekly": "W2 (Escrow, MSA, AaOS), W3 (TAE-Bench)",
-   "episodes": [
-    {
-     "episode": 1,
-     "title": "Escrow: authorize tool calls on clean state",
-     "prerequisites": [
-      "Zero ep 2"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-15"
-    },
-    {
-     "episode": 2,
-     "title": "Multi Surface Attack: safe in chat is not safe as an agent",
-     "prerequisites": [
-      "Zero ep 2"
-     ],
-     "level": "beginner",
-     "status": "planned",
+     "marker": "M1·E1",
+     "concept": "chatbot vs workflow vs agent",
      "date": "2026-12-19"
     },
     {
-     "episode": 3,
-     "title": "TAE-Bench: tool-call efficiency",
-     "prerequisites": [
-      "Zero ep 2"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-23"
-    },
-    {
-     "episode": 4,
-     "title": "AaOS: the agent as an untrusted program",
-     "prerequisites": [
-      "Paper ep 1"
-     ],
-     "level": "advanced",
-     "status": "planned",
-     "date": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "name": "Agents in the news: what it means for you",
-   "level": "all",
-   "playlist": "Agents in the news: what it means for you",
-   "feeds_weekly": "W2 now; later weeks follow whichever weekly is chosen",
-   "note": "Max 2 news Shorts per week; every item shows its date and is checked against the primary source.",
-   "episodes": [
-    {
-     "episode": 1,
-     "title": "Claude Duet leaves preview",
-     "prerequisites": [
-      "Zero ep 1"
-     ],
-     "level": "beginner",
-     "status": "planned",
-     "date": "2026-12-14"
-    },
-    {
      "episode": 2,
-     "title": "Framework changelogs: LangGraph 1.3.3 and OpenAI Agents SDK 0.27.0 (slow-news-day filler, rank 15)",
-     "prerequisites": [
-      "Build ep 2"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    },
-    {
-     "episode": 3,
-     "title": "openai/mcpfs: tools as files (developer demo, README says not production ready)",
-     "prerequisites": [
-      "MCP ep 1"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    }
-   ]
-  },
-  {
-   "name": "AI for Earth",
-   "level": "all",
-   "playlist": "AI for Earth",
-   "feeds_weekly": "W3",
-   "note": "Max 2 per week.",
-   "episodes": [
-    {
-     "episode": 1,
-     "title": "Wildfire data for an agent: NASA FIRMS in one tool",
-     "prerequisites": [
-      "Build ep 1"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-24"
-    },
-    {
-     "episode": 2,
-     "title": "Ask for NASA satellite data through the community Earthdata MCP server (test before filming)",
-     "prerequisites": [
-      "MCP ep 1",
-      "Earth ep 1"
-     ],
-     "level": "builder",
-     "status": "backlog"
-    }
-   ]
-  },
-  {
-   "name": "MCP and protocols",
-   "level": "beginner to advanced",
-   "playlist": "MCP and protocols",
-   "feeds_weekly": "W1",
-   "proposed_new_series": true,
-   "reason": "Three of the top trends and the MCP-for-beginners gap are about MCP/A2A; they need an ordered path (beginner map, then spec change, then advanced detail) of their own instead of being spread across other series.",
-   "episodes": [
-    {
-     "episode": 1,
-     "title": "MCP vs A2A: tools versus teammates",
-     "prerequisites": [
-      "Zero ep 2"
-     ],
-     "level": "beginner",
-     "status": "planned",
+     "marker": "M1·E2",
+     "concept": "when a fixed workflow is better",
      "date": "2026-12-20"
     },
     {
+     "episode": 3,
+     "marker": "M1·E3",
+     "concept": "the agent loop",
+     "date": "2026-12-22"
+    },
+    {
+     "episode": 4,
+     "marker": "M1·E4",
+     "concept": "cost of autonomy",
+     "date": "2026-12-23"
+    }
+   ],
+   "weekly_video": "I build the M1 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 2,
+   "title": "Tools: letting the model act",
+   "playlist": "M2 · Tools: letting the model act",
+   "running_scenario": "A travel assistant booking a flight",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M2·E1",
+     "concept": "tool calling",
+     "date": "2026-12-25"
+    },
+    {
      "episode": 2,
-     "title": "The stateless spec (2026-07-28)",
-     "prerequisites": [
-      "MCP ep 1"
-     ],
-     "level": "builder",
-     "status": "planned",
-     "date": "2026-12-21"
+     "marker": "M2·E2",
+     "concept": "tool schemas and descriptions",
+     "date": "2026-12-27"
     },
     {
      "episode": 3,
-     "title": "Multi round-trip requests",
-     "prerequisites": [
-      "MCP ep 2"
-     ],
-     "level": "advanced",
-     "status": "planned",
-     "date": "2026-12-26"
+     "marker": "M2·E3",
+     "concept": "the model asks, your code acts (incl. several tool calls in one reply)",
+     "date": "2026-12-28"
+    },
+    {
+     "episode": 4,
+     "marker": "M2·E4",
+     "concept": "tool errors and retries",
+     "date": "2026-12-30"
+    },
+    {
+     "episode": 5,
+     "marker": "M2·E5",
+     "concept": "too many tools",
+     "date": "2027-01-01"
     }
-   ]
+   ],
+   "weekly_video": "I build the M2 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 3,
+   "title": "Memory and context",
+   "playlist": "M3 · Memory and context",
+   "running_scenario": "A support agent that remembers customers",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M3·E1",
+     "concept": "context window limits",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M3·E2",
+     "concept": "short-term vs long-term memory",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M3·E3",
+     "concept": "RAG for company docs",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M3·E4",
+     "concept": "summarising long conversations",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M3·E5",
+     "concept": "what NOT to remember (privacy)",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M3 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 4,
+   "title": "Planning and reasoning",
+   "playlist": "M4 · Planning and reasoning",
+   "running_scenario": "A research assistant writing a market report",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M4·E1",
+     "concept": "ReAct (think, act, observe)",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M4·E2",
+     "concept": "plan-and-execute",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M4·E3",
+     "concept": "self-check / reflection",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M4·E4",
+     "concept": "stopping conditions and step limits",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M4 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 5,
+   "title": "Connecting to the real world (MCP)",
+   "playlist": "M5 · Connecting to the real world (MCP)",
+   "running_scenario": "Connecting an agent to a company's Drive, Slack and database",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M5·E1",
+     "concept": "what MCP solves",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M5·E2",
+     "concept": "servers, tools, resources",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M5·E3",
+     "concept": "local vs remote servers",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M5·E4",
+     "concept": "auth and permissions",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M5·E5",
+     "concept": "stateless MCP",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M5 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 6,
+   "title": "Multi-agent systems",
+   "playlist": "M6 · Multi-agent systems",
+   "running_scenario": "A hiring pipeline: screen, schedule, brief",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M6·E1",
+     "concept": "orchestrator-worker",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M6·E2",
+     "concept": "handoffs",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M6·E3",
+     "concept": "when multi-agent is overkill",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M6·E4",
+     "concept": "A2A between agents",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M6·E5",
+     "concept": "shared state",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M6 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 7,
+   "title": "Guardrails and safety",
+   "playlist": "M7 · Guardrails and safety",
+   "running_scenario": "An agent with access to email and payments",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M7·E1",
+     "concept": "prompt injection (incl. the Escrow paper)",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M7·E2",
+     "concept": "tool permissions",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M7·E3",
+     "concept": "human-in-the-loop approval",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M7·E4",
+     "concept": "sandboxing",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M7·E5",
+     "concept": "audit logs",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M7 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 8,
+   "title": "Evals and debugging",
+   "playlist": "M8 · Evals and debugging",
+   "running_scenario": "The support agent misbehaves in production",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M8·E1",
+     "concept": "why agents fail",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M8·E2",
+     "concept": "tracing a run",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M8·E3",
+     "concept": "building an eval set",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M8·E4",
+     "concept": "LLM-as-judge and its limits",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M8·E5",
+     "concept": "regression tests",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M8 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 9,
+   "title": "Production",
+   "playlist": "M9 · Production",
+   "running_scenario": "Scaling the travel assistant to 10,000 users",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M9·E1",
+     "concept": "cost per task",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "marker": "M9·E2",
+     "concept": "latency",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "marker": "M9·E3",
+     "concept": "caching",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "marker": "M9·E4",
+     "concept": "rate limits",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "marker": "M9·E5",
+     "concept": "fallbacks",
+     "date": null
+    },
+    {
+     "episode": 6,
+     "marker": "M9·E6",
+     "concept": "monitoring",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M9 case study end to end (recorded by the owner; workflow not built yet)"
+  },
+  {
+   "module": 10,
+   "title": "Capstone: AI for Earth",
+   "playlist": "M10 · Capstone: AI for Earth",
+   "running_scenario": "A wildfire-monitoring agent on NASA FIRMS data (owner's own experience)",
+   "case_study_diagram": "one diagram per module that gains one new part per episode",
+   "episodes": [
+    {
+     "episode": 1,
+     "marker": "M10·E1",
+     "concept": "end-to-end build using every module: tools, memory, planning, MCP, guardrails, evals, deployment",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build the M10 case study end to end (recorded by the owner; workflow not built yet)"
   }
  ],
- "changed": "2026-12-12: 'Agentic AI from zero' dropped (owner: audience already knows what an agent is)"
+ "recurring_formats": [
+  {
+   "id": "agent-clinic",
+   "name": "Agent Clinic",
+   "what": "a real-looking failure -> diagnose -> fix, tied to the current module"
+  },
+  {
+   "id": "design-60",
+   "name": "Design it in 60 s",
+   "what": "a business problem -> the agent architecture sketched live -> one trade-off"
+  },
+  {
+   "id": "mistake",
+   "name": "Mistake of the week",
+   "what": "one common anti-pattern and the fix"
+  },
+  {
+   "id": "lab-notes",
+   "name": "Lab notes",
+   "what": "a new paper or release, only through what it changes for a builder, linked to a module; max 1 a week"
+  }
+ ],
+ "rotation": "never two of the same recurring format in a row; at least 4 of every 7 days are module episodes",
+ "previous_version": "v2 series (Agents in production, MCP and protocols, Paper in 60 seconds, ...) in git history (commit 98ac147)"
 }

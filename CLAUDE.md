@@ -1,6 +1,7 @@
 # agentlore: guide for Claude Code and its agents
 
-agentlore researches agentic AI (and space/Earth-observation data) and teaches it through one daily Short
+agentlore is an educational channel that teaches agentic AI end to end, through real, scenario-based problems
+(content strategy v3, `docs/CURRICULUM-v3.md`: Modules 1-10, capstone on NASA Earth-observation data), through one daily Short
 (YouTube Shorts + Instagram Reels, 9:16, 45–90 s, the owner's cloned voice) and a weekly long-form video the owner
 records. Plan: `docs/PLAN.md`. Video engine: `engine/` (its own guide: `engine/CLAUDE.md`).
 
@@ -35,7 +36,7 @@ The owner is learning to code: explain each step in plain words before running i
 | `.claude/agents/` | the agents (one file each) |
 | `.claude/commands/` | `/research-daily`, `/research-weekly` (later: `/daily`, `/approve`, `/reject`) |
 | `state/content_calendar.json` | the 14-day plan: one item per day (topic, series, format, angle, hook, sources, status) |
-| `state/series.json` | the learning path: series, episode order, links between episodes and playlists |
+| `state/series.json` | the learning path: Modules 1-10 (running scenario, episodes), recurring formats, playlists |
 | `state/posting_slots.json` | posting times in IST with sources and a change log |
 | `state/posted.json` | everything published (topic, format, style, hook pattern, links); never repeat a topic |
 | `state/research/<date>/` | raw research output (trends, competitors, sources) |
@@ -47,3 +48,15 @@ The owner is learning to code: explain each step in plain words before running i
 
 India + global, beginner-friendly but technically correct; levels: beginner / builder / advanced. Tone: clear,
 curious, accurate. English only (for now). Dates in IST.
+
+## Content rules (strategy v3, 2026-12-19)
+
+- Every Short starts from a real problem someone has, never from a news item or a paper. Teaching formula: problem →
+  why the naive approach fails → one agentic concept as an animated architecture → trade-off or mistake to avoid →
+  recap + "Module X · Episode Y" + what the next episode solves.
+- One concept per Short; scenario first, jargon second; every term explained in plain words the first time.
+- Scenarios are realistic but fictional and labelled as examples. Technical claims are sourced and fact-checked.
+- Each module has one running case study whose diagram grows by one part per episode.
+- Recurring formats: Agent Clinic, Design it in 60 s, Mistake of the week, Lab notes (max 1 a week). At least 4 of
+  every 7 days are module episodes; never two of the same recurring format in a row.
+- Every video uses the owner's cloned voice and the standard dark background (no `sketch` scenes).

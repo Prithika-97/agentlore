@@ -2,6 +2,20 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Content strategy v3 (2026-12-19)
+
+- agentlore becomes an educational course in agentic AI, end to end, through real scenario-based problems
+  (`docs/CURRICULUM-v3.md`): Modules 1-10, each with a running case study, a 5-step teaching formula, and recurring
+  formats (Agent Clinic, Design it in 60 s, Mistake of the week, Lab notes max 1/week).
+- `state/series.json` v3 (modules, episodes, playlists) and `state/content_calendar.json` v3: 14 days from Sat 19 Dec,
+  opening with M1·E1 (chatbot vs workflow vs agent). Escrow moves to Lab notes / Module 7 on 26 Dec. Old v2 topics
+  mapped to modules in the backlog; the stale Claude Duet news item is dropped.
+- M1·E1 script, storyboard outline and fact-check (source: Anthropic, "Building effective agents") in
+  `drafts/2026-12-19/`, waiting for the owner's approval before anything is rendered.
+- Agents (curriculum architect, trend researcher, competitor analyst, scriptwriter, visual designer, fact-checker,
+  title & thumbnail), CLAUDE.md content rules, docs/PLAN.md and the README updated. Channel description and bio draft
+  in `docs/channel-profile.md`.
+
 ## Arrows under name tags; cloned voice and dark background for every video (2026-12-13)
 
 - `lore-map`: an arrow that leaves or enters a node through its bottom now starts or ends under the name tag and note,
