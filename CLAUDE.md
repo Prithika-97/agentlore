@@ -49,6 +49,24 @@ The owner is learning to code: explain each step in plain words before running i
 India + global, beginner-friendly but technically correct; levels: beginner / builder / advanced. Tone: clear,
 curious, accurate. English only (for now). Dates in IST.
 
+## Teaching voice (owner, 2026-12-19): every Short, every script
+
+The narration teaches like a teacher in a classroom; it never reads headlines.
+1. Complete sentences only. Headline fragments are banned ("Mistake: all workflows as agent", "The mistake? Calling
+   everything an agent.").
+2. Signpost lists out loud: "You have three options. Option one is... Option two is... Option three is...". Each
+   item gets its own sentence that says what it is AND what it does.
+3. Name things fully before using them: "A common mistake is calling every workflow an agent", not "The mistake?
+   Calling everything an agent."
+4. Explain, then give the example: what it is -> how it works -> a short example from the scenario.
+5. Bridge between ideas: "So how do you fix it?", "Here's the simple test:", "So remember:".
+6. On-screen text follows the same rule: full short sentences, or clear labels that match exactly what is said
+   ("Option 1: a chatbot answers questions").
+7. QC `teaching` (engine/pipeline/teaching_check.py) fails a sentence without a verb (narration or headline) and a
+   list that is announced but not walked through item by item. Run it on the draft before any voice is generated:
+   `engine/.venv-tts/Scripts/python.exe engine/pipeline/teaching_check.py drafts/<date>/storyboard.json`.
+8. Length: clarity beats 60 s. Up to about 90 s is fine for a Short.
+
 ## Content rules (strategy v3, 2026-12-19)
 
 - Every Short starts from a real problem someone has, never from a news item or a paper. Teaching formula: problem →

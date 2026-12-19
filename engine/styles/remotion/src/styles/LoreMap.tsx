@@ -18,6 +18,7 @@ import { F } from '../lib/fonts';
 import { Icon } from '../lib/util';
 import { cueT } from './ProtocolMap';
 import { ZONES, W as ZW, wrap, fitFont, textW, overlaps, area, union, fitBox, type Box } from '../lib/zones';
+import { World, headAt } from './LoreWorld';
 
 const FPS = 30;
 // Storyboard coordinates are in an 820 x 550 design space; nodes are laid out from them, then the whole diagram
@@ -327,9 +328,11 @@ const Stat: React.FC<{ sc: Scene; L: any; t: number; P: Pal; sketch: boolean; fi
 const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
   const t = useCurrentFrame() / FPS; const sc = scene as any as Scene; const L: any = (scene as any).lore || {};
   const sketch = !!L.sketch; const P = pal(sketch);
-  const head = String((scene as any).headline || '');
+  // lore.heads: the headline changes on a spoken word (never before it); otherwise one headline per scene
+  const ha = headAt(index, t);
+  const head = ha ? ha.text : String((scene as any).headline || '');
   const parts = head.split('*');
-  const hs = index === 0 ? 1 : ease(ramp(t, 0.05, 0.45));   // first frame of the video shows its headline
+  const hs = ha ? (ha.since < -1 ? 1 : ease(ramp(t, ha.since, 0.35))) : index === 0 ? 1 : ease(ramp(t, 0.05, 0.45));   // first frame of the video shows its headline
   const hfs = fitFont(head.replace(/\*/g, ''), HEAD.w, HEAD.h, L.head_size || 80, 50, 3, 1.12);
   const kind = L.kind || 'diagram';
   return (
@@ -340,13 +343,14 @@ const SceneC: React.FC<SceneProps> = ({ scene, index }) => {
         backgroundPosition: `${(t * 8) % 44}px ${(t * 5) % 44}px`, opacity: 0.9 }} />
       {!sketch ? <div style={{ position: 'absolute', left: 120 + 160 * Math.sin(t * 0.25), top: 500 + 120 * Math.cos(t * 0.2), width: 900, height: 900, borderRadius: 450,
         background: 'radial-gradient(circle, rgba(96,165,250,0.13), transparent 65%)' }} /> : null}
-      <div style={{ position: 'absolute', left: HEAD.x, width: HEAD.w, top: HEAD.y, height: HEAD.h, overflow: 'hidden', opacity: hs, transform: `translateY(${(1 - hs) * 18}px)`,
+      <div key={head} style={{ position: 'absolute', left: HEAD.x, width: HEAD.w, top: HEAD.y, height: HEAD.h, overflow: 'hidden', opacity: hs, transform: `translateY(${(1 - hs) * 18}px)`,
         fontFamily: sketch ? F.hand : F.ui, fontWeight: 900, fontSize: hfs, lineHeight: 1.12, letterSpacing: sketch ? 0 : -1.5, color: P.ink }}>
         {parts.map((p, i) => <span key={i} style={{ color: i % 2 ? acc(L.c || 'amber', sketch) : P.ink }}>{p}</span>)}
       </div>
       {kind === 'stat' ? <Stat sc={sc} L={L} t={t} P={P} sketch={sketch} first={index === 0} />
         : kind === 'code' ? <Code sc={sc} L={L} t={t} P={P} sketch={sketch} />
         : kind === 'split' ? <Split sc={sc} L={L} t={t} P={P} sketch={sketch} />
+        : kind === 'world' ? <World sc={sc} t={t} />
           : <Diagram sc={sc} L={L} t={t} index={index} P={P} sketch={sketch} />}
       {L.label ? <div style={{ position: 'absolute', right: 1080 - (META.x + META.w), top: META.y, height: META.h, lineHeight: `${META.h}px`, fontFamily: F.ui, fontSize: 28, fontWeight: 700,
         letterSpacing: 2, color: P.muted, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{L.label}</div> : null}

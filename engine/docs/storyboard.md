@@ -199,3 +199,24 @@ in worker panes. Never use the keys `en`, `hi` or `hl` inside `af` (they are rea
   "illustration"` marks a non-data picture (required when a scene is not real data).
 - Icons: Lucide names (brain, app-window, cloud-sun, wrench, database, server, user, globe, message-circle, repeat,
   circle-check, list-ordered, timer). Never a company logo.
+
+### lore-map `world`: one diagram for the whole video (owner's rule, 2026-12-19)
+
+Use `kind: "world"` on every scene of a Short whose story is one system. The diagram is **never cleared mid-story**:
+it grows, swaps parts and splits for the recap, always on spoken words. The voice is keyed by each scene's exact
+narration, so visual changes never cost a new voice.
+
+- First scene: `lore.world = {nodes, edges, badges}`. Node: `{id, label (1-2 words), icon, x, y, c, r?, size?, d?: {x, y}}`
+  (`d` = position in the side-by-side recap; two nodes may share x/y when one replaces the other). Edge:
+  `{from, to, c, label?, bend?, packet?}`, id `"from>to"`. Badge: `{id: "node!name", node, icon | text, c}` (a lock,
+  a step number), drawn big on the disc. No small notes under nodes: they are unreadable on a phone.
+- Every scene: `lore.steps = [{cue, show, hide, focus, band, active, dual, side, take}]`, cues are spoken words
+  (`"word#2"` for the second one). `band = {h, items: [{n | icon, label, c, text?, extra?: {text, cue}}]}` is the list
+  card row on top of the stage: show it **on the number word** ("three options") with the text already in each card,
+  and light each card (`active: k`) on the word that defines it. `take = [{text, c}]` = takeaway lines under the
+  diagram. `dual = {left, right}` (each `{title, c, nodes, edges, badges}`) = the recap: the same diagram as two copies
+  side by side; `side` lights one.
+- `lore.heads = [{cue, text}]`: the headline changes **on the word where the narration changes topic, never before**;
+  until a scene's first head cue the previous headline stays up. Its *accent* word must be spoken within 1.5 s.
+- QC `sync` (pipeline/sync_check.py) fails the render when a promised list is missing, a headline runs ahead, or the
+  stage is blank for more than 1 s.

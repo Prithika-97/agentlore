@@ -24,3 +24,16 @@ No statistics, no real company, no invented personal story. Phrase check: run be
 - Removed an alternative title "Most 'agents' are workflows": "most" is an unsourced quantity.
 - Cover text "Who picks the next step?" is a question, not a claim.
 - AI disclosure line present in both; "fictional example" stated in both; phrase check: 11 texts, 0 hits.
+
+## Round 4: v3 teaching-voice narration (owner's rewrite, 19 Dec 2026). Sources unchanged (S1).
+| # | Claim | Verdict | Evidence |
+|---|---|---|---|
+| 9 | A chatbot can only write text; it can't open the order, check the policy or press refund | supported (as round 1, rows 1-2) | S1: workflows/agents orchestrate "LLMs and tools"; without tools the model only produces text |
+| 10 | Option two: a workflow = your code runs fixed steps; the model helps with one step (e.g. reading the customer's message) | supported | S1: "Workflows are systems where LLMs and tools are orchestrated through predefined code paths." The one-step example is illustrative |
+| 11 | Option three: an agent = the model decides the next step, calls a tool, looks at the result, decides again until done | supported | S1: "Agents ... dynamically direct their own processes and tool usage"; "gain 'ground truth' from the environment at each step (such as tool call results)" |
+| 12 | "the most common mistake is calling every workflow an agent" | NOT supported as written -> changed to "a common mistake" | No source ranks it as the most common. S1 confirms the usage exists: "Others use the term to describe more prescriptive implementations that follow predefined workflows." |
+| 13 | Test: who picks the next step (code -> workflow; model -> agent) | supported | S1 definitions above (predefined code paths vs. LLM directing its own process) |
+| 14 | That freedom costs extra time and money on every request | supported (as row 4) | S1: "Agentic systems often trade latency and cost for better task performance" |
+| 15 | Fixed steps -> workflow; steps you can't predict -> agent | supported | S1: agents for "open-ended problems where it's difficult or impossible to predict the required number of steps" |
+| 16 | Next episode: why your refund bot probably shouldn't be an agent | consistent with the calendar (M1·E2, 20 Dec) and S1: "finding the simplest solution possible" | |
+Verdict round 4: PASS with the one change in row 12. Source re-checked today (HTTP 200).

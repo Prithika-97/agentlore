@@ -21,7 +21,7 @@
    "date": "2026-12-19",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "fact_checked",
+   "status": "rendered",
    "kind": "module",
    "module": 1,
    "episode": 1,
@@ -43,7 +43,8 @@
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ],
-   "note": "Opens the channel (owner, 19 Dec): M1·E1 instead of Escrow."
+   "note": "Opens the channel (owner, 19 Dec): M1·E1 instead of Escrow.",
+   "review": "review/2026-12-19/2026-12-19-m1e1.mp4"
   },
   {
    "date": "2026-12-20",

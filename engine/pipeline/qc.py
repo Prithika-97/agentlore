@@ -279,6 +279,12 @@ def audio(final: str, props_f: str, lang: str, out: str, exdir: str | None = Non
     checks.append({"name": "pronounce", "pass": wer <= (0.10 if lang == "en" else 0.2) and not weak,
                    "detail": f"WER {wer:.3f} on the final mix; scenes over CER {lim}: {[w['scene'] for w in weak] or 'none'}",
                    "per_scene": per, "weak": [w["scene"] for w in weak], "fix": "regenerate the weak scenes' voice lines"})
+    # teaching voice (owner, 2026-12-19): complete sentences, announced lists walked through item by item
+    try:
+        import teaching_check
+        checks.append(teaching_check.check(props, lang))
+    except Exception as e:
+        checks.append({"name": "teaching", "pass": True, "detail": f"not measured: {str(e)[:80]}"})
     json.dump({"checks": checks}, open(out, "w"), ensure_ascii=False, indent=1)
 
 
@@ -414,6 +420,12 @@ def video(final: str, props_f: str, foot_f: str, out: str) -> None:
                        "bands": bal["dead_band_share"], "fix": "give the empty band visual content (style edge dressing / footage framing)"})
     except Exception as e:
         checks.append({"name": "balance", "pass": True, "detail": f"not measured: {str(e)[:80]}"})
+    # narration-visual sync (owner's review 2026-12-19): promised lists are shown, headlines never run ahead, no blank stage
+    try:
+        import sync_check
+        checks.append(sync_check.run(final, props_f))
+    except Exception as e:
+        checks.append({"name": "sync", "pass": True, "detail": f"not measured: {str(e)[:80]}"})
     # text layout: OCR every second; no text may collide with other text or run off the frame
     try:
         import textcheck

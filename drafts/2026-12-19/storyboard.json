@@ -29,415 +29,6 @@
    }
   ]
  },
- "scenes": [
-  {
-   "id": "problem",
-   "role": "hook",
-   "narration": {
-    "en": "Your refund bot just told a customer: \"please contact support.\" They wanted a refund on an order that shipped yesterday."
-   },
-   "headline": {
-    "en": "Refund asked. Bot says: *contact support*"
-   },
-   "lore": {
-    "kind": "diagram",
-    "label": "example",
-    "keep": true,
-    "c": "rose",
-    "nodes": [
-     {
-      "id": "customer",
-      "label": "Customer",
-      "icon": "user",
-      "x": 120,
-      "y": 100,
-      "c": "blue",
-      "cue": 0,
-      "size": 50
-     },
-     {
-      "id": "bot",
-      "label": "Refund bot",
-      "icon": "bot",
-      "x": 700,
-      "y": 100,
-      "c": "violet",
-      "cue": 0,
-      "size": 50
-     }
-    ],
-    "edges": [
-     {
-      "from": "bot",
-      "to": "customer",
-      "cue": "please",
-      "c": "rose",
-      "label": "contact support"
-     },
-     {
-      "from": "customer",
-      "to": "bot",
-      "cue": "wanted",
-      "c": "blue",
-      "label": "refund?"
-     }
-    ],
-    "source": "M1·E1"
-   }
-  },
-  {
-   "id": "fails",
-   "role": "problem",
-   "narration": {
-    "en": "It isn't being lazy. A chatbot can only write text. It can't open the order, check your refund policy, or press the refund button."
-   },
-   "headline": {
-    "en": "A chatbot can only *write text*"
-   },
-   "lore": {
-    "kind": "diagram",
-    "label": "example",
-    "keep": true,
-    "c": "rose",
-    "nodes": [
-     {
-      "id": "order",
-      "label": "Order",
-      "icon": "package",
-      "x": 120,
-      "y": 420,
-      "c": "teal",
-      "cue": "order",
-      "size": 50,
-      "sub": "no access"
-     },
-     {
-      "id": "policy",
-      "label": "Policy",
-      "icon": "file-text",
-      "x": 410,
-      "y": 420,
-      "c": "amber",
-      "cue": "policy",
-      "size": 50,
-      "sub": "no access"
-     },
-     {
-      "id": "refund",
-      "label": "Refund",
-      "icon": "credit-card",
-      "x": 700,
-      "y": 420,
-      "c": "green",
-      "cue": "button",
-      "size": 50,
-      "sub": "no access"
-     }
-    ],
-    "edges": [],
-    "cam": [
-     {
-      "cue": "text",
-      "node": "bot"
-     }
-    ],
-    "source": "M1·E1"
-   }
-  },
-  {
-   "id": "workflow",
-   "role": "payoff",
-   "narration": {
-    "en": "So you've got three options. A chatbot answers from what it knows. A workflow is your code running fixed steps: find the order, check the policy, issue the refund, with the model helping on one step."
-   },
-   "headline": {
-    "en": "Workflow: *your code* picks the steps"
-   },
-   "lore": {
-    "kind": "diagram",
-    "label": "example",
-    "keep": true,
-    "c": "green",
-    "nodes": [
-     {
-      "id": "code",
-      "label": "Your code",
-      "icon": "code",
-      "x": 410,
-      "y": 250,
-      "c": "green",
-      "cue": "code",
-      "size": 50
-     },
-     {
-      "id": "model",
-      "label": "Model",
-      "icon": "brain",
-      "x": 120,
-      "y": 250,
-      "c": "amber",
-      "cue": "helping",
-      "size": 50
-     }
-    ],
-    "edges": [
-     {
-      "from": "code",
-      "to": "order",
-      "cue": "find",
-      "c": "green",
-      "label": "1 find"
-     },
-     {
-      "from": "code",
-      "to": "policy",
-      "cue": "check",
-      "c": "green",
-      "label": "2 check"
-     },
-     {
-      "from": "code",
-      "to": "refund",
-      "cue": "issue",
-      "c": "green",
-      "label": "3 refund"
-     },
-     {
-      "from": "model",
-      "to": "code",
-      "cue": "helping",
-      "c": "amber"
-     }
-    ],
-    "cam": [
-     {
-      "cue": "code",
-      "node": "code"
-     },
-     {
-      "cue": "helping",
-      "node": "model"
-     }
-    ],
-    "source": "M1·E1"
-   }
-  },
-  {
-   "id": "agent",
-   "role": "payoff",
-   "narration": {
-    "en": "An agent is different: the model decides the next step, calls a tool, looks at the result, and decides again until the job's done."
-   },
-   "headline": {
-    "en": "Agent: *the model* picks the steps"
-   },
-   "lore": {
-    "kind": "diagram",
-    "label": "example",
-    "c": "amber",
-    "nodes": [
-     {
-      "id": "model",
-      "label": "Model",
-      "icon": "brain",
-      "x": 410,
-      "y": 100,
-      "c": "amber",
-      "cue": "model",
-      "size": 50
-     },
-     {
-      "id": "order",
-      "label": "Order",
-      "icon": "package",
-      "x": 120,
-      "y": 420,
-      "c": "teal",
-      "cue": "calls",
-      "size": 50
-     },
-     {
-      "id": "policy",
-      "label": "Policy",
-      "icon": "file-text",
-      "x": 410,
-      "y": 420,
-      "c": "amber",
-      "cue": "calls",
-      "size": 50
-     },
-     {
-      "id": "refund",
-      "label": "Refund",
-      "icon": "credit-card",
-      "x": 700,
-      "y": 420,
-      "c": "green",
-      "cue": "again",
-      "size": 50
-     }
-    ],
-    "edges": [
-     {
-      "from": "model",
-      "to": "order",
-      "cue": "calls",
-      "c": "amber",
-      "label": "tool call"
-     },
-     {
-      "from": "order",
-      "to": "model",
-      "cue": "result",
-      "c": "teal",
-      "label": "result"
-     },
-     {
-      "from": "model",
-      "to": "refund",
-      "cue": "again",
-      "c": "green"
-     }
-    ],
-    "cam": [
-     {
-      "cue": "decides",
-      "node": "model"
-     },
-     {
-      "cue": "result",
-      "node": "order"
-     },
-     {
-      "cue": "again",
-      "node": "model"
-     }
-    ],
-    "source": "M1·E1"
-   }
-  },
-  {
-   "id": "mistake",
-   "role": "payoff",
-   "narration": {
-    "en": "The mistake? Calling everything an agent. If your code picks the steps, it's a workflow. It's only an agent when the model picks them, and that freedom costs time and money on every request."
-   },
-   "headline": {
-    "en": "Who picks the *next step*?"
-   },
-   "lore": {
-    "kind": "split",
-    "split": {
-     "left": {
-      "title": "Workflow",
-      "icon": "list-ordered",
-      "c": "green",
-      "cue": "code",
-      "points": [
-       {
-        "text": "your code picks the steps",
-        "cue": "code"
-       }
-      ]
-     },
-     "right": {
-      "title": "Agent",
-      "icon": "bot",
-      "c": "amber",
-      "cue": "only",
-      "points": [
-       {
-        "text": "the model picks the steps",
-        "cue": "model"
-       },
-       {
-        "text": "costs time + money on every request",
-        "cue": "costs"
-       }
-      ]
-     }
-    },
-    "source": "M1·E1"
-   }
-  },
-  {
-   "id": "recap",
-   "role": "cta",
-   "narration": {
-    "en": "Fixed steps: workflow. Steps you can't predict: that's where an agent earns its place. Next: should your refund bot be an agent?"
-   },
-   "headline": {
-    "en": "Fixed steps: *workflow*. Unknown: *agent*"
-   },
-   "lore": {
-    "kind": "diagram",
-    "source": "M1·E1",
-    "c": "amber",
-    "nodes": [
-     {
-      "id": "fixed",
-      "label": "Fixed steps",
-      "icon": "list-ordered",
-      "x": 120,
-      "y": 120,
-      "c": "green",
-      "cue": 0.2,
-      "size": 50
-     },
-     {
-      "id": "wf",
-      "label": "Workflow",
-      "icon": "workflow",
-      "x": 700,
-      "y": 120,
-      "c": "green",
-      "cue": "workflow",
-      "size": 50
-     },
-     {
-      "id": "unknown",
-      "label": "Unknown steps",
-      "icon": "circle-help",
-      "x": 120,
-      "y": 420,
-      "c": "amber",
-      "cue": "predict",
-      "size": 50
-     },
-     {
-      "id": "ag",
-      "label": "Agent",
-      "icon": "bot",
-      "x": 700,
-      "y": 420,
-      "c": "amber",
-      "cue": "agent",
-      "size": 50
-     }
-    ],
-    "edges": [
-     {
-      "from": "fixed",
-      "to": "wf",
-      "cue": "workflow",
-      "c": "green"
-     },
-     {
-      "from": "unknown",
-      "to": "ag",
-      "cue": "agent",
-      "c": "amber"
-     }
-    ],
-    "cam": [
-     {
-      "cue": "Next",
-      "node": "all"
-     }
-    ]
-   }
-  }
- ],
  "instagram": {
   "caption": "Your refund bot just told a customer \"please contact support\". A chatbot can only write text: it can't open the order or press refund.\n\nWorkflow: your code picks the steps. Agent: the model picks them (and that costs time and money). Fixed steps, use a workflow; steps you can't predict, that's where an agent earns its place.\n\nSource: Anthropic, Building effective agents (2024).\n\nM1·E1 · Do you even need an agent? Next: should your refund bot be an agent?\n\nCode + diagram: link in bio.\n\nFictional example. Voice: AI-generated clone of the creator's own voice.\n\n#AIAgents #AgenticAI #LLM #AIEngineering",
   "hashtags": [
@@ -446,5 +37,877 @@
    "#LLM",
    "#AIEngineering"
   ]
- }
+ },
+ "scenes": [
+  {
+   "id": "problem",
+   "role": "hook",
+   "narration": {
+    "en": "Your refund bot just told a customer: \"please contact support.\" They only wanted a refund on an order that shipped yesterday."
+   },
+   "headline": {
+    "en": "Your *refund bot* just replied"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "rose",
+    "heads": [
+     {
+      "cue": 0,
+      "text": "Your *refund bot* just replied"
+     },
+     {
+      "cue": "please",
+      "text": "It said: *“please contact support.”*"
+     },
+     {
+      "cue": "wanted",
+      "text": "The customer only wanted a *refund*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": 0,
+      "show": [
+       "customer",
+       "bot"
+      ]
+     },
+     {
+      "cue": "please",
+      "show": [
+       "bot>customer"
+      ]
+     },
+     {
+      "cue": "wanted",
+      "show": [
+       "customer>bot"
+      ]
+     },
+     {
+      "cue": "order",
+      "show": [
+       "order"
+      ],
+      "focus": [
+       "order"
+      ]
+     },
+     {
+      "cue": "yesterday",
+      "focus": null
+     }
+    ],
+    "world": {
+     "nodes": [
+      {
+       "id": "customer",
+       "label": "Customer",
+       "icon": "user",
+       "x": 60,
+       "y": 0,
+       "c": "blue",
+       "r": 85
+      },
+      {
+       "id": "bot",
+       "label": "Refund bot",
+       "icon": "bot",
+       "x": 820,
+       "y": 0,
+       "c": "violet",
+       "r": 85
+      },
+      {
+       "id": "code",
+       "label": "Your code",
+       "icon": "code",
+       "x": 440,
+       "y": 270,
+       "c": "green",
+       "d": {
+        "x": 0,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "model",
+       "label": "Model",
+       "icon": "brain",
+       "x": 440,
+       "y": 270,
+       "c": "amber",
+       "d": {
+        "x": 0,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "helper",
+       "label": "Model",
+       "icon": "brain",
+       "x": 760,
+       "y": 270,
+       "c": "amber",
+       "r": 68,
+       "size": 50
+      },
+      {
+       "id": "order",
+       "label": "Order",
+       "icon": "package",
+       "x": 90,
+       "y": 640,
+       "c": "teal",
+       "d": {
+        "x": 300,
+        "y": 0
+       },
+       "r": 85
+      },
+      {
+       "id": "policy",
+       "label": "Policy",
+       "icon": "file-text",
+       "x": 440,
+       "y": 640,
+       "c": "amber",
+       "d": {
+        "x": 300,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "refund",
+       "label": "Refund",
+       "icon": "credit-card",
+       "x": 790,
+       "y": 640,
+       "c": "green",
+       "d": {
+        "x": 300,
+        "y": 600
+       },
+       "r": 85
+      }
+     ],
+     "edges": [
+      {
+       "from": "bot",
+       "to": "customer",
+       "c": "rose",
+       "label": "contact support",
+       "bend": 0.3,
+       "packet": false
+      },
+      {
+       "from": "customer",
+       "to": "bot",
+       "c": "blue",
+       "label": "refund?",
+       "bend": 0.3,
+       "packet": false
+      },
+      {
+       "from": "bot",
+       "to": "code",
+       "c": "violet",
+       "packet": false
+      },
+      {
+       "from": "bot",
+       "to": "model",
+       "c": "violet",
+       "packet": false
+      },
+      {
+       "from": "code",
+       "to": "order",
+       "c": "green"
+      },
+      {
+       "from": "code",
+       "to": "policy",
+       "c": "green",
+       "bend": 0.0
+      },
+      {
+       "from": "code",
+       "to": "refund",
+       "c": "green"
+      },
+      {
+       "from": "helper",
+       "to": "code",
+       "c": "amber",
+       "bend": 0.0
+      },
+      {
+       "from": "model",
+       "to": "order",
+       "c": "amber",
+       "label": "tool call",
+       "bend": 0.36
+      },
+      {
+       "from": "order",
+       "to": "model",
+       "c": "teal",
+       "label": "result",
+       "bend": 0.36
+      },
+      {
+       "from": "model",
+       "to": "policy",
+       "c": "amber",
+       "bend": 0.0
+      },
+      {
+       "from": "model",
+       "to": "refund",
+       "c": "amber"
+      }
+     ],
+     "badges": [
+      {
+       "id": "order!lock",
+       "node": "order",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "policy!lock",
+       "node": "policy",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "refund!lock",
+       "node": "refund",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "order!1",
+       "node": "order",
+       "text": "1",
+       "c": "green"
+      },
+      {
+       "id": "policy!2",
+       "node": "policy",
+       "text": "2",
+       "c": "green"
+      },
+      {
+       "id": "refund!3",
+       "node": "refund",
+       "text": "3",
+       "c": "green"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fails",
+   "role": "problem",
+   "narration": {
+    "en": "Why couldn't it help? Because a chatbot can only write text. It can't open the order, check your refund policy, or press the refund button."
+   },
+   "headline": {
+    "en": "Why couldn't it *help*?"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "rose",
+    "heads": [
+     {
+      "cue": "Why",
+      "text": "Why couldn't it *help*?"
+     },
+     {
+      "cue": "chatbot",
+      "text": "A chatbot can only *write text*"
+     },
+     {
+      "cue": "open",
+      "text": "It can't open the *order*"
+     },
+     {
+      "cue": "check",
+      "text": "It can't check the *policy*"
+     },
+     {
+      "cue": "press",
+      "text": "It can't press *refund*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Because",
+      "focus": [
+       "bot"
+      ]
+     },
+     {
+      "cue": "open",
+      "show": [
+       "order!lock"
+      ],
+      "focus": [
+       "order"
+      ]
+     },
+     {
+      "cue": "check",
+      "show": [
+       "policy",
+       "policy!lock"
+      ],
+      "focus": [
+       "policy"
+      ]
+     },
+     {
+      "cue": "press",
+      "show": [
+       "refund",
+       "refund!lock"
+      ],
+      "focus": [
+       "refund"
+      ]
+     },
+     {
+      "cue": "button",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "options",
+   "role": "payoff",
+   "narration": {
+    "en": "So how do you fix it? You have three options."
+   },
+   "headline": {
+    "en": "So how do you *fix it*?"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "fix",
+      "text": "So how do you *fix it*?"
+     },
+     {
+      "cue": "three",
+      "text": "You have *three options*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "three",
+      "band": {
+       "h": 160,
+       "items": [
+        {
+         "n": 1,
+         "label": "Chatbot",
+         "c": "violet"
+        },
+        {
+         "n": 2,
+         "label": "Workflow",
+         "c": "green"
+        },
+        {
+         "n": 3,
+         "label": "Agent",
+         "c": "amber"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "chatbot",
+   "role": "payoff",
+   "narration": {
+    "en": "Option one is a chatbot. It answers questions from what it already knows, and that's all it can do."
+   },
+   "headline": {
+    "en": "Option 1 is a *chatbot*: it answers questions"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "violet",
+    "heads": [
+     {
+      "cue": "Option",
+      "text": "Option 1 is a *chatbot*: it answers questions"
+     },
+     {
+      "cue": "all",
+      "text": "That's *all* it can do"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Option",
+      "active": 0,
+      "focus": [
+       "bot"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "workflow",
+   "role": "payoff",
+   "narration": {
+    "en": "Option two is a workflow. Your code runs fixed steps: find the order, check the policy, issue the refund. The model only helps with one step, like reading the customer's message."
+   },
+   "headline": {
+    "en": "Option 2 is a *workflow*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "Option",
+      "text": "Option 2 is a *workflow*"
+     },
+     {
+      "cue": "Your",
+      "text": "Your code runs *fixed steps*"
+     },
+     {
+      "cue": "model",
+      "text": "The model helps with *one step*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Option",
+      "active": 1,
+      "focus": null
+     },
+     {
+      "cue": "code",
+      "show": [
+       "code",
+       "bot>code"
+      ],
+      "focus": [
+       "code",
+       "bot"
+      ]
+     },
+     {
+      "cue": "find",
+      "show": [
+       "code>order",
+       "order!1"
+      ],
+      "hide": [
+       "order!lock"
+      ],
+      "focus": [
+       "code",
+       "order"
+      ]
+     },
+     {
+      "cue": "check",
+      "show": [
+       "code>policy",
+       "policy!2"
+      ],
+      "hide": [
+       "policy!lock"
+      ],
+      "focus": [
+       "code",
+       "policy"
+      ]
+     },
+     {
+      "cue": "issue",
+      "show": [
+       "code>refund",
+       "refund!3"
+      ],
+      "hide": [
+       "refund!lock"
+      ],
+      "focus": [
+       "code",
+       "refund"
+      ]
+     },
+     {
+      "cue": "model",
+      "show": [
+       "helper",
+       "helper>code"
+      ],
+      "focus": [
+       "helper",
+       "code"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "role": "payoff",
+   "narration": {
+    "en": "Option three is an agent. Here, the model decides what to do next. It calls a tool, looks at the result, and decides again, until the job is done."
+   },
+   "headline": {
+    "en": "Option 3 is an *agent*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": "Option",
+      "text": "Option 3 is an *agent*"
+     },
+     {
+      "cue": "Here",
+      "text": "The *model* decides what to do next"
+     },
+     {
+      "cue": "calls",
+      "text": "It calls a *tool* and looks at the result"
+     },
+     {
+      "cue": "decides#2",
+      "text": "Then it *decides again*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Option",
+      "active": 2,
+      "focus": null
+     },
+     {
+      "cue": "model",
+      "show": [
+       "model",
+       "bot>model"
+      ],
+      "hide": [
+       "code",
+       "helper",
+       "helper>code",
+       "bot>code",
+       "code>order",
+       "code>policy",
+       "code>refund",
+       "order!1",
+       "policy!2",
+       "refund!3"
+      ],
+      "focus": [
+       "model"
+      ]
+     },
+     {
+      "cue": "calls",
+      "show": [
+       "model>order"
+      ],
+      "focus": [
+       "model",
+       "order"
+      ]
+     },
+     {
+      "cue": "result",
+      "show": [
+       "order>model"
+      ],
+      "focus": [
+       "model",
+       "order"
+      ]
+     },
+     {
+      "cue": "decides#2",
+      "show": [
+       "model>policy",
+       "model>refund"
+      ],
+      "focus": [
+       "model",
+       "policy",
+       "refund"
+      ]
+     },
+     {
+      "cue": "done",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "mistake",
+   "role": "payoff",
+   "narration": {
+    "en": "Now, a common mistake is calling every workflow an agent. Here's the simple test: ask who picks the next step. If your code picks it, it's a workflow. If the model picks it, it's an agent. And that freedom costs extra time and money on every request."
+   },
+   "headline": {
+    "en": "A common *mistake* is calling every workflow an agent"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": "common",
+      "text": "A common *mistake* is calling every workflow an agent"
+     },
+     {
+      "cue": "Here's",
+      "text": "Here's the simple *test*: who picks the next step?"
+     },
+     {
+      "cue": "If",
+      "text": "If your code picks it, it's a *workflow*"
+     },
+     {
+      "cue": "If#2",
+      "text": "If the *model* picks it, it's an agent"
+     },
+     {
+      "cue": "costs",
+      "text": "That freedom costs *time and money*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Here's",
+      "band": {
+       "h": 240,
+       "items": [
+        {
+         "label": "Workflow",
+         "icon": "list-ordered",
+         "c": "green",
+         "text": "your code picks the next step"
+        },
+        {
+         "label": "Agent",
+         "icon": "brain",
+         "c": "amber",
+         "text": "the model picks the next step",
+         "extra": {
+          "text": "costs time + money",
+          "cue": "costs"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cue": "If",
+      "active": 0,
+      "show": [
+       "code",
+       "bot>code",
+       "code>order",
+       "code>policy",
+       "code>refund",
+       "order!1",
+       "policy!2",
+       "refund!3"
+      ],
+      "hide": [
+       "model",
+       "bot>model",
+       "model>order",
+       "order>model",
+       "model>policy",
+       "model>refund"
+      ],
+      "focus": [
+       "code"
+      ]
+     },
+     {
+      "cue": "If#2",
+      "active": 1,
+      "show": [
+       "model",
+       "bot>model",
+       "model>order",
+       "order>model",
+       "model>policy",
+       "model>refund"
+      ],
+      "hide": [
+       "code",
+       "bot>code",
+       "code>order",
+       "code>policy",
+       "code>refund",
+       "order!1",
+       "policy!2",
+       "refund!3"
+      ],
+      "focus": [
+       "model"
+      ]
+     },
+     {
+      "cue": "freedom",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "role": "cta",
+   "narration": {
+    "en": "So remember: if the steps are fixed, use a workflow. If you can't predict the steps, that's when an agent earns its place. Next episode: why your refund bot probably shouldn't be an agent."
+   },
+   "headline": {
+    "en": "So *remember*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E1",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "So",
+      "text": "So *remember*"
+     },
+     {
+      "cue": "if",
+      "text": "If the steps are *fixed*, use a workflow"
+     },
+     {
+      "cue": "If#2",
+      "text": "If you can't *predict* the steps, an agent earns its place"
+     },
+     {
+      "cue": "Next",
+      "text": "*Next episode:* why your refund bot probably shouldn't be an agent"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "if",
+      "band": null,
+      "dual": {
+       "left": {
+        "title": "Workflow",
+        "c": "green",
+        "nodes": [
+         "code",
+         "order",
+         "policy",
+         "refund"
+        ],
+        "edges": [
+         "code>order",
+         "code>policy",
+         "code>refund"
+        ],
+        "badges": [
+         "order!1",
+         "policy!2",
+         "refund!3"
+        ]
+       },
+       "right": {
+        "title": "Agent",
+        "c": "amber",
+        "nodes": [
+         "model",
+         "order",
+         "policy",
+         "refund"
+        ],
+        "edges": [
+         "model>order",
+         "order>model",
+         "model>policy",
+         "model>refund"
+        ]
+       }
+      },
+      "side": "left",
+      "take": [
+       {
+        "text": "Fixed steps → use a *workflow*",
+        "c": "green"
+       }
+      ]
+     },
+     {
+      "cue": "If#2",
+      "side": "right",
+      "take": [
+       {
+        "text": "Fixed steps → use a *workflow*",
+        "c": "green"
+       },
+       {
+        "text": "Unpredictable steps → use an *agent*",
+        "c": "amber"
+       }
+      ]
+     },
+     {
+      "cue": "Next",
+      "side": null
+     }
+    ]
+   }
+  }
+ ]
 }

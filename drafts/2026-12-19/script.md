@@ -49,3 +49,19 @@ Layout rules: ≤7 nodes, 1–2-word names, so text stays 44 px+; nothing in the
 - The spoken "Module 1, episode 1" is cut; "M1·E1" is only a small corner tag on screen. The Short stands alone.
 - "Next: should your refund bot be an agent?" is the last ~2.5 s only.
 - Caption: "Code + diagram: link in bio" (agentlore-examples repo, once the owner says yes).
+
+## v3 narration: teaching voice (owner's rewrite, 19 Dec 2026). This replaces the narration above.
+
+One change from the owner's text, from the fact-check: "the most common mistake" became "a common mistake" (no source
+measures which mistake is most common; S1 confirms people use "agent" for predefined workflows).
+
+[S1 problem] Your refund bot just told a customer: "please contact support." They only wanted a refund on an order that shipped yesterday.
+[S2 fails] Why couldn't it help? Because a chatbot can only write text. It can't open the order, check your refund policy, or press the refund button.
+[S3 options] So how do you fix it? You have three options.
+[S4 chatbot] Option one is a chatbot. It answers questions from what it already knows, and that's all it can do.
+[S5 workflow] Option two is a workflow. Your code runs fixed steps: find the order, check the policy, issue the refund. The model only helps with one step, like reading the customer's message.
+[S6 agent] Option three is an agent. Here, the model decides what to do next. It calls a tool, looks at the result, and decides again, until the job is done.
+[S7 mistake] Now, a common mistake is calling every workflow an agent. Here's the simple test: ask who picks the next step. If your code picks it, it's a workflow. If the model picks it, it's an agent. And that freedom costs extra time and money on every request.
+[S8 recap] So remember: if the steps are fixed, use a workflow. If you can't predict the steps, that's when an agent earns its place. Next episode: why your refund bot probably shouldn't be an agent.
+
+216 words, about 79-86 s at the cloned voice's pace. Teaching check: pass. Phrase check: see factcheck.md round 4.

@@ -2,6 +2,21 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Teaching voice + one continuous diagram (2026-12-19)
+
+- Teaching-voice rules for every Short (owner): complete sentences, lists signposted out loud ("Option one is..."),
+  things named in full before use, explain then example, bridges ("So how do you fix it?"), on-screen text in the same
+  full sentences, up to ~90 s. In CLAUDE.md and the Scriptwriter agent (overrides the old 60 s formula).
+- QC `teaching` (`engine/pipeline/teaching_check.py`, spaCy): fails a narration sentence or headline without a verb, and
+  a list that is announced but not walked through item by item. Runs in audio QC and on drafts before any voice.
+- QC `sync` (`engine/pipeline/sync_check.py`): a promised list must appear on the word that promises it, headlines must
+  land on their topic word, and the stage is never blank for more than 1 s. Runs in video QC.
+- lore-map `world` scenes (`LoreWorld.tsx`): one diagram for the whole video that transforms on spoken cue words
+  (show/hide/focus, option band, compare cards, side-by-side recap with takeaway lines), and cue-timed headlines.
+  Documented in `engine/docs/storyboard.md`; continuity rules added to the Visual Designer agent.
+- M1·E1 v3 (approved): the owner's teaching rewrite, 80 s, 8 scenes, cloned voice. Fact-check round 4: "the most common
+  mistake" voiced as "a common mistake" (no source ranks it). QC 19/20 (only the known lore-map `balance` fail).
+
 ## Viewer-test changes (2026-12-19)
 
 - Module 1 shrinks to 2 episodes; the agent loop moves into M2·E1, step limits into M2·E5 and an Agent Clinic; the
