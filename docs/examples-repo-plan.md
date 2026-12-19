@@ -1,6 +1,6 @@
 # Takeaways, real runs and "Start here" (viewer-test changes, 19 Dec 2026)
 
-## 1. Public repo `agentlore-examples` (plan: needs the owner's yes before it's created)
+## 1. Public repo `agentlore-examples` (created 19 Dec 2026: https://github.com/Prithika-97/agentlore-examples)
 
 Why: the main repo is private, so "link in bio" must point to a separate public repo that holds only the examples.
 
