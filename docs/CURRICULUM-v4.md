@@ -60,6 +60,8 @@ Rotation: never two of the same format in a row; at least 4 of every 7 days are 
 
 ## 5. Repo changes (agentlore-examples, public)
 
+> 2026-12-20: mission folders are added when their code exists. Today that is m1 and m2.
+
 ```
 agentlore-examples/
   README.md                  # the map: 11 missions, field, concept, status

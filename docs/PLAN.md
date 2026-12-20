@@ -1,40 +1,32 @@
-# agentlore: plan (content strategy v4 since 2026-12-20)
+# Plan
 
-**Content strategy v4 (owner, 2026-12-20):** the same end-to-end agentic AI course, but each module is a mission in a different
-field whose real constraint forces the concept. See `docs/CURRICULUM-v4.md`, `state/series_map.json` (Modules 1-11 and the formats) and
-`state/content_calendar.json`. M1·E1 and M1·E2 stay as they are; M1·E3 closes Module 1, then Module 2 (The Monsoon Farmer) starts. The
-Escrow Short is a Lab note (31 Dec). Each module also gets a weekly long-form video where the owner builds its project. The architecture
-and stages below still hold; the older topic rules (v2, v3 modules) do not.
+- curriculum: `docs/CURRICULUM-v4.md`
+- modules and formats: `state/series_map.json`
+- next 14 days: `state/content_calendar.json`
+- architecture approved 2026-12-12, content strategy v4 approved 2026-12-20
 
-### v2 history
+## Owner decisions (2026-12-12)
 
-Status: **approved by the owner on 2026-12-12**, with the changes below. Stage 1 is done; Stage 2 is next.
+| topic | decision |
+|---|---|
+| AI label | `is_ai_generated` on Instagram media containers, `true` for cloned-voice Shorts. Reported by the owner (Instagram changelog, Sep 2026); confirm in the official docs before building the publisher |
+| daily load | keep it lean for Claude Pro limits. Heavy research Monday to Wednesday |
+| connectors | the owner logs in to alphaXiv and vidIQ through `/mcp` |
+| approval | Telegram bot, see below. `/approve` and `/reject` in Claude Code as backup |
+| scheduling | the owner switches the PC on each morning. Task Scheduler catches up missed starts. If the PC is off at posting time, an approved Short goes out at the next run. An unapproved Short is never posted |
+| voice | cloned voice (Chatterbox, about 17 min per 60 s of speech). Kokoro as automatic fallback, 30 min limit |
 
-## Owner's changes on approval (2026-12-12)
+### Telegram approval
 
-1. **Instagram AI label:** the owner reports that Meta's Content Publishing API has an `is_ai_generated` parameter on
-   media containers (Instagram Platform changelog, Sep 2026). Stage 5 confirms it in the official docs and sets it to
-   `true` for cloned-voice Shorts.
-2. **Lean daily run** for the Claude Pro usage limits; heavy research runs Monday to Wednesday.
-3. **Connector log-ins:** the owner logs into alphaXiv and vidIQ via `/mcp` when a step needs them.
-4. **Approval from the phone (Telegram, free)** replaces approving at the PC:
-   - The owner creates the bot with @BotFather and pastes its token into `.env`; the bot answers only the owner's chat ID.
-   - After the render, the bot sends the Short with caption, title, sources and fact-check summary, and buttons
-     ✅ Approve / ❌ Reject / ✏️ Changes. Reject and Changes ask for a short reason, which goes to the Scriptwriter.
-   - At posting time the system reads the owner's taps and publishes **only** after ✅ Approve. No reply = no post that day.
-   - After publishing, the bot sends the live YouTube and Instagram links, or the error if publishing failed.
-   - The same flow covers the weekly video and its repurposed Shorts.
-   - `/approve` and `/reject` in Claude Code stay as a backup.
-   - Never sent through Telegram: the owner's voice recording, or any key, token or secret.
-5. **Scheduling:** the owner switches the PC on each morning (no wake-from-sleep). Task Scheduler jobs use "run as soon
-   as possible after a scheduled start is missed". If the PC is off at posting time, an approved Short is published at
-   the next run; **an unapproved Short is never posted.**
-6. **Voice:** daily Shorts use the owner's cloned voice (Chatterbox, about 17 min per 60 s on this PC), with Kokoro
-   as the automatic fallback and a 30-minute limit on the voice step.
+1. The owner creates the bot with @BotFather and puts the token in `.env`. The bot answers only the owner's chat ID.
+2. After a render the bot sends the Short, caption, title, sources and fact-check summary with three buttons: ✅ Approve, ❌ Reject,
+   ✏️ Changes. Reject and Changes ask for a reason, which goes to the scriptwriter.
+3. At posting time the system publishes only after ✅. No reply = no post that day.
+4. After publishing, the bot sends the live links, or the error.
+5. Same flow for the weekly video and its cut-downs.
+6. Never sent through Telegram: the voice recording, keys, tokens.
 
 ## 1. Architecture
-
-Two loops share one research layer, one quality layer and one human approval gate.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 260}}}%%
@@ -87,12 +79,10 @@ flowchart LR
   class PUB,AN,CM publish
 ```
 
-**Variety enforcer** (inside the Orchestrator): no two Shorts in a row share a style, format, structure, opening line or
-hook pattern (history in `state/posted.json`). Formats rotate: explainer, mini build, paper breakdown, myth vs fact,
-news + "what it means for you".
+Variety check: no two Shorts in a row share a style, format, structure, opening line or hook pattern (`state/posted.json`).
 
-**Quality bar for every Short**: one clear idea, one concrete example (real code, tool, dataset or paper), one original
-diagram, every claim sourced (sources in the description), a one-line takeaway, and AI disclosure (cloned voice).
+Every Short has: one idea, one concrete example, one original diagram, a source for every claim (listed in the description),
+a one-line takeaway, the AI label.
 
 ## 2. Weekly calendar (IST)
 
@@ -108,29 +98,17 @@ diagram, every claim sourced (sources in the description), a one-line takeaway, 
 | Sunday 21:00 (or on drop) | Captions, chapters, title/description with sources, 3 thumbnails, 3–5 repurposed Shorts, then review | |
 | Monday | | Approve the long video and the repurposed Shorts (they replace some daily Shorts that week) |
 
-## 3. Build plan
+## 3. Stages
 
-1. **Stage 1 (finishing):** engine + Kokoro + Chatterbox, test video (done), voice benchmark, first GitHub push.
-2. **Stage 2 (research layer):** Trend Researcher, Competitor & Gap Analyst, Curriculum Architect, Timing Strategist
-   (starting slots with sources). Connector setup (vidIQ, alphaXiv log-ins by the owner), `state/budget.json` +
-   `state/costs.csv`. Deliverable: ranked topic list, series map, 14-day calendar, posting slots.
-   **Done 2026-12-12 (owner's request): redesigned the architecture diagrams.**
-   - Two diagrams instead of one: (1) a simple overview at the top of the README (research → daily Shorts loop /
-     weekly video loop → owner's approval on Telegram → publish → analytics feeding back), at most ~10 boxes;
-     (2) the detailed agent diagram here in docs/PLAN.md.
-   - Mermaid with subgraphs for Research, Daily loop, Weekly loop, Approval, Publish & learn; left-to-right flow,
-     short labels, one consistent colour per section, the owner's approval step clearly highlighted.
-   - Check both render well on GitHub in light and dark mode before pushing; show the owner a screenshot or a
-     description of how they look.
-3. **Stage 3 (writing layer):** Scriptwriter (format rotation), Fact-Checker, Visual Designer, Title & Thumbnail.
-   Deliverable: 3 drafts with diagrams, titles/thumbnails and fact-check reports.
-4. **Stage 4 (production):** Producer turns the 3 drafts into videos (own voice or Kokoro), variety enforcer, review
-   folders. Deliverable: 3 videos that pass QC.
-5. **Stage 5 (publishing):** walkthrough of the Google Cloud project + Meta app; Publisher with AI-disclosure flags;
-   vidIQ-publishing comparison. Deliverable: one private test upload to YouTube.
-6. **Stage 6 (automation):** Orchestrator, `/daily`, `/approve`, `/reject`, Telegram approval bot (phone),
-   Windows Task Scheduler (07:00 + posting slot, catch-up after a missed start).
-7. **Stage 7 (weekly loop):** weekly brief, post-production, Repurposer (16:9 → 9:16), long-form approval + publish.
-8. **Stage 8 (feedback):** Analyst, weekly Timing retune, Community Agent (reply drafts + question harvesting).
+| stage | scope | status |
+|---|---|---|
+| 1 | engine, Kokoro, Chatterbox, benchmark, first push | done |
+| 2 | research agents, series map, calendar, posting slots, budgets | done |
+| 3 | scriptwriter, fact-checker, visual designer, title and thumbnail | done |
+| 4 | producer, variety check, review folders | done |
+| 5 | publishing: Google Cloud project, Meta app, publisher with AI label. First result: one private YouTube test upload | next |
+| 6 | automation: orchestrator, `/daily`, `/approve`, `/reject`, Telegram bot, Task Scheduler (07:00 and posting slot) | next |
+| 7 | weekly loop: brief, post-production, 16:9 to 9:16 cut-downs, approval, publish | |
+| 8 | feedback: analyst, weekly posting-time update, community agent (reply drafts, viewer questions) | |
 
 Each stage ends with a commit, a push and a CHANGELOG entry.

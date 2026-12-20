@@ -1,16 +1,9 @@
 # Before making this repo public
 
-The repo is **private**. Do all of these before switching it to public (owner's decisions, 2026-12-12):
+The repo is private. Checklist from 2026-12-12; run the scans again on the day.
 
-- [x] **Remove third-party branding**: delete `engine/projects/dexity-promo/` and every sample that shows the Dexity
-      logo or name (at least `engine/samples/dexity-promo.mp4`; check the other `engine/samples/` videos and posters).
-      Remember that deleted files stay in git history: rewrite history or start the public repo from a clean commit.
-- [x] **Choose a licence for this project's own code**: likely MIT. Add `LICENSE` at the repo root and update the
-      README line that says "all rights reserved".
-- [x] **Keep the engine's original LICENSE file** (`engine/LICENSE`) exactly as it is.
-- [x] Run the secret scans again (`gitleaks git .` and the checks in the pre-commit hook) over the full history.
-- [x] Confirm no voice recording, raw weekly recording, `.env`, `secrets/` or token file was ever committed.
-
-Status 2026-12-12: branding removed from all history (31 files), MIT licence added, engine licence and credit kept.
-Scans re-run on all 7 rewritten commits: gitleaks no leaks; personal email 0; audio/.env/secrets/tokens 0; files over 50 MB 0;
-branded objects left in git storage 0.
+- [x] third-party branding removed, from history too (31 files). Deleted files stay in git history, so check history as well
+- [x] MIT `LICENSE` at the root, README updated
+- [x] `engine/LICENSE` unchanged
+- [x] `gitleaks git .` and the pre-commit checks over the full history: no leaks
+- [x] no voice recording, raw recording, `.env`, `secrets/` or token ever committed. Personal email: 0 hits. Files over 50 MB: 0
