@@ -1,6 +1,12 @@
 # Changelog
 
-One entry per build stage (and per meaningful fix). Newest first.
+Newest first.
+
+## Repo style pass (2026-12-20)
+
+- README, CLAUDE.md, agents, docs and our docstrings rewritten as developer docs. Style rules in CLAUDE.md.
+- README lists the 21 real QC checks and the real `.env` defaults.
+- `agentlore-examples`: CI on Python 3.9 and 3.12, mission folders only where there is code (m1, m2).
 
 ## Content strategy v4 (2026-12-20)
 
