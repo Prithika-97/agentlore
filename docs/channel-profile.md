@@ -1,6 +1,7 @@
 # Channel profile (strategy v3 + viewer-test changes, 19 Dec 2026)
 
-Name and handle: **agentlore** (@agentlore), if free on both apps. The owner checks availability.
+Names and handles (owner, 2026-12-20; source of truth: `config/brand.yaml`): Instagram **Agentic Bytes** (@agentic.bytes,
+live); YouTube **Tech with Prithi** (channel not created yet). `agentlore` stays the name of the project and repo.
 Link in bio / channel links: the public **agentlore-examples** repo on GitHub (once the owner approves creating it).
 
 ## YouTube channel description

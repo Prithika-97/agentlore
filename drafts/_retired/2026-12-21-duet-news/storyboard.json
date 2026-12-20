@@ -1,0 +1,57 @@
+{
+  "title": "The agent that asks you less: what still needs your yes",
+  "slug": "agents-news-1-duet-approvals",
+  "topic": "Claude Duet leaves research preview: what still needs your yes (announced 2026-12-10)",
+  "hook_pattern": "news-claim",
+  "region": "global",
+  "hook_candidates": { "en": [
+    { "hook": "Anthropic's Duet agent now asks permission less. What still needs your yes?", "format": "news-claim", "fit": 9 },
+    { "hook": "On 10 December, Anthropic said its new agent asks a third less. Is that safe?", "format": "news-question", "fit": 8 },
+    { "hook": "Three kinds of 'are you sure' decide whether a background agent is safe.", "format": "framework", "fit": 7 },
+    { "hook": "Pay, delete, post. Which one may an agent do without asking?", "format": "contrast-question", "fit": 7 },
+    { "hook": "Fewer approvals sounds risky. Here is how Duet keeps the risky ones.", "format": "myth-check", "fit": 6 }
+  ] },
+  "scenes": [
+    {
+      "id": "hook", "role": "hook",
+      "narration": { "en": "Anthropic's Duet agent now asks permission less. What still needs your yes?" },
+      "headline": { "en": "Asks *less*. Still asks *what*?" },
+      "emoji": "🙋", "icon": "shield-question"
+    },
+    {
+      "id": "news", "role": "problem",
+      "narration": { "en": "On 10 December, Anthropic took Claude Duet out of research preview. Duet is an agent that checks your email and calendar, and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work." },
+      "headline": { "en": "10 Dec: Duet leaves *preview*" },
+      "emoji": "📅", "icon": "calendar-check",
+      "stat": { "value": 10, "prefix": "", "suffix": { "en": " Dec 2026" }, "label": { "en": "Anthropic: asks about a third less often (vendor claim)" }, "decimals": 0 }
+    },
+    {
+      "id": "rules", "role": "payoff",
+      "narration": { "en": "Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking." },
+      "headline": { "en": "Layer 1: *standing rules*" },
+      "emoji": "📋", "icon": "list-checks",
+      "items": [ { "en": "You allow it once" }, { "en": "e.g. post in one Slack channel" } ]
+    },
+    {
+      "id": "check", "role": "payoff",
+      "narration": { "en": "Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something." },
+      "headline": { "en": "Layer 2: a *second checker*" },
+      "emoji": "🔍", "icon": "scan-search",
+      "items": [ { "en": "Separate from the agent" }, { "en": "Does it match your request?" }, { "en": "One safeguard of several" } ]
+    },
+    {
+      "id": "always", "role": "payoff",
+      "narration": { "en": "Third, limits on those rules. Saying \"don't ask me again\" does not cover paying or sending money, or deleting an order. And Duet won't always ask first, for example in scheduled tasks." },
+      "headline": { "en": "Layer 3: *limits* on rules" },
+      "emoji": "🛑", "icon": "hand",
+      "items": [ { "en": "\"Don't ask again\" skips: paying, sending money" }, { "en": "Also: deleting an order" }, { "en": "Not always asked first: scheduled tasks" } ]
+    },
+    {
+      "id": "takeaway", "role": "cta",
+      "narration": { "en": "So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait." },
+      "headline": { "en": "Ask these *three* things" },
+      "emoji": "✅", "icon": "circle-check",
+      "steps": [ { "date": "1", "label": { "en": "What runs without asking?" } }, { "date": "2", "label": { "en": "What checks it?" } }, { "date": "3", "label": { "en": "What still waits?" } } ]
+    }
+  ]
+}

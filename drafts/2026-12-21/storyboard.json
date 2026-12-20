@@ -1,57 +1,818 @@
 {
-  "title": "The agent that asks you less: what still needs your yes",
-  "slug": "agents-news-1-duet-approvals",
-  "topic": "Claude Duet leaves research preview: what still needs your yes (announced 2026-12-10)",
-  "hook_pattern": "news-claim",
-  "region": "global",
-  "hook_candidates": { "en": [
-    { "hook": "Anthropic's Duet agent now asks permission less. What still needs your yes?", "format": "news-claim", "fit": 9 },
-    { "hook": "On 10 December, Anthropic said its new agent asks a third less. Is that safe?", "format": "news-question", "fit": 8 },
-    { "hook": "Three kinds of 'are you sure' decide whether a background agent is safe.", "format": "framework", "fit": 7 },
-    { "hook": "Pay, delete, post. Which one may an agent do without asking?", "format": "contrast-question", "fit": 7 },
-    { "hook": "Fewer approvals sounds risky. Here is how Duet keeps the risky ones.", "format": "myth-check", "fit": 6 }
-  ] },
-  "scenes": [
-    {
-      "id": "hook", "role": "hook",
-      "narration": { "en": "Anthropic's Duet agent now asks permission less. What still needs your yes?" },
-      "headline": { "en": "Asks *less*. Still asks *what*?" },
-      "emoji": "🙋", "icon": "shield-question"
-    },
-    {
-      "id": "news", "role": "problem",
-      "narration": { "en": "On 10 December, Anthropic took Claude Duet out of research preview. Duet is an agent that checks your email and calendar, and starts tasks on its own. Anthropic says it now asks about a third less often before email, calendar and document work." },
-      "headline": { "en": "10 Dec: Duet leaves *preview*" },
-      "emoji": "📅", "icon": "calendar-check",
-      "stat": { "value": 10, "prefix": "", "suffix": { "en": " Dec 2026" }, "label": { "en": "Anthropic: asks about a third less often (vendor claim)" }, "decimals": 0 }
-    },
-    {
-      "id": "rules", "role": "payoff",
-      "narration": { "en": "Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking." },
-      "headline": { "en": "Layer 1: *standing rules*" },
-      "emoji": "📋", "icon": "list-checks",
-      "items": [ { "en": "You allow it once" }, { "en": "e.g. post in one Slack channel" } ]
-    },
-    {
-      "id": "check", "role": "payoff",
-      "narration": { "en": "Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something." },
-      "headline": { "en": "Layer 2: a *second checker*" },
-      "emoji": "🔍", "icon": "scan-search",
-      "items": [ { "en": "Separate from the agent" }, { "en": "Does it match your request?" }, { "en": "One safeguard of several" } ]
-    },
-    {
-      "id": "always", "role": "payoff",
-      "narration": { "en": "Third, limits on those rules. Saying \"don't ask me again\" does not cover paying or sending money, or deleting an order. And Duet won't always ask first, for example in scheduled tasks." },
-      "headline": { "en": "Layer 3: *limits* on rules" },
-      "emoji": "🛑", "icon": "hand",
-      "items": [ { "en": "\"Don't ask again\" skips: paying, sending money" }, { "en": "Also: deleting an order" }, { "en": "Not always asked first: scheduled tasks" } ]
-    },
-    {
-      "id": "takeaway", "role": "cta",
-      "narration": { "en": "So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait." },
-      "headline": { "en": "Ask these *three* things" },
-      "emoji": "✅", "icon": "circle-check",
-      "steps": [ { "date": "1", "label": { "en": "What runs without asking?" } }, { "date": "2", "label": { "en": "What checks it?" } }, { "date": "3", "label": { "en": "What still waits?" } } ]
-    }
+ "title": "When a fixed workflow beats an agent",
+ "slug": "2026-12-21-m1e2",
+ "topic": "When a fixed workflow beats an agent: are the steps the same every time? (M1·E2, refund scenario)",
+ "hook_pattern": "question",
+ "region": "global",
+ "style_hint": "lore-map",
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "Should your refund bot be an agent?",
+    "format": "question",
+    "fit": 9
+   }
   ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "narration": {
+    "en": "Should your refund bot be an agent? For most refunds, a fixed workflow does the job better."
+   },
+   "headline": {
+    "en": "Should your refund bot be an *agent*?"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "violet",
+    "heads": [
+     {
+      "cue": 0,
+      "text": "Should your refund bot be an *agent*?"
+     },
+     {
+      "cue": "fixed",
+      "text": "A fixed *workflow* does the job better"
+     }
+    ],
+    "steps": [
+     {
+      "cue": 0,
+      "show": [
+       "customer",
+       "bot",
+       "customer>bot"
+      ]
+     },
+     {
+      "cue": "fixed",
+      "focus": [
+       "bot"
+      ]
+     }
+    ],
+    "world": {
+     "nodes": [
+      {
+       "id": "customer",
+       "label": "Customer",
+       "icon": "user",
+       "x": 60,
+       "y": 0,
+       "c": "blue",
+       "r": 85
+      },
+      {
+       "id": "bot",
+       "label": "Refund bot",
+       "icon": "bot",
+       "x": 820,
+       "y": 0,
+       "c": "violet",
+       "r": 85
+      },
+      {
+       "id": "code",
+       "label": "Your code",
+       "icon": "code",
+       "x": 440,
+       "y": 270,
+       "c": "green",
+       "d": {
+        "x": 0,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "model",
+       "label": "Model",
+       "icon": "brain",
+       "x": 440,
+       "y": 270,
+       "c": "amber",
+       "d": {
+        "x": 0,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "helper",
+       "label": "Model",
+       "icon": "brain",
+       "x": 760,
+       "y": 270,
+       "c": "amber",
+       "r": 68,
+       "size": 50
+      },
+      {
+       "id": "order",
+       "label": "Order",
+       "icon": "package",
+       "x": 90,
+       "y": 640,
+       "c": "teal",
+       "d": {
+        "x": 300,
+        "y": 0
+       },
+       "r": 85
+      },
+      {
+       "id": "policy",
+       "label": "Policy",
+       "icon": "file-text",
+       "x": 440,
+       "y": 640,
+       "c": "amber",
+       "d": {
+        "x": 300,
+        "y": 300
+       },
+       "r": 85
+      },
+      {
+       "id": "refund",
+       "label": "Refund",
+       "icon": "credit-card",
+       "x": 790,
+       "y": 640,
+       "c": "green",
+       "d": {
+        "x": 300,
+        "y": 600
+       },
+       "r": 85
+      },
+      {
+       "id": "messy",
+       "label": "Messy request",
+       "icon": "package-x",
+       "x": 60,
+       "y": 300,
+       "c": "rose",
+       "r": 85
+      }
+     ],
+     "edges": [
+      {
+       "from": "bot",
+       "to": "customer",
+       "c": "rose",
+       "label": "contact support",
+       "bend": 0.3,
+       "packet": false
+      },
+      {
+       "from": "customer",
+       "to": "bot",
+       "c": "blue",
+       "label": "refund?",
+       "bend": 0.3,
+       "packet": false
+      },
+      {
+       "from": "bot",
+       "to": "code",
+       "c": "violet",
+       "packet": false
+      },
+      {
+       "from": "bot",
+       "to": "model",
+       "c": "violet",
+       "packet": false
+      },
+      {
+       "from": "code",
+       "to": "order",
+       "c": "green"
+      },
+      {
+       "from": "code",
+       "to": "policy",
+       "c": "green",
+       "bend": 0.0
+      },
+      {
+       "from": "code",
+       "to": "refund",
+       "c": "green"
+      },
+      {
+       "from": "helper",
+       "to": "code",
+       "c": "amber",
+       "bend": 0.0
+      },
+      {
+       "from": "model",
+       "to": "order",
+       "c": "amber",
+       "label": "tool call",
+       "bend": 0.36
+      },
+      {
+       "from": "order",
+       "to": "model",
+       "c": "teal",
+       "label": "result",
+       "bend": 0.36
+      },
+      {
+       "from": "model",
+       "to": "policy",
+       "c": "amber",
+       "bend": 0.0
+      },
+      {
+       "from": "model",
+       "to": "refund",
+       "c": "amber"
+      },
+      {
+       "from": "messy",
+       "to": "model",
+       "c": "rose",
+       "bend": 0.0,
+       "packet": false
+      }
+     ],
+     "badges": [
+      {
+       "id": "order!lock",
+       "node": "order",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "policy!lock",
+       "node": "policy",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "refund!lock",
+       "node": "refund",
+       "icon": "lock",
+       "c": "rose"
+      },
+      {
+       "id": "order!1",
+       "node": "order",
+       "text": "1",
+       "c": "green"
+      },
+      {
+       "id": "policy!2",
+       "node": "policy",
+       "text": "2",
+       "c": "green"
+      },
+      {
+       "id": "refund!3",
+       "node": "refund",
+       "text": "3",
+       "c": "green"
+      },
+      {
+       "id": "policy!warn",
+       "node": "policy",
+       "icon": "triangle-alert",
+       "c": "rose"
+      },
+      {
+       "id": "refund!warn",
+       "node": "refund",
+       "icon": "triangle-alert",
+       "c": "rose"
+      },
+      {
+       "id": "model!cost",
+       "node": "model",
+       "icon": "coins",
+       "c": "amber"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "role": "problem",
+   "narration": {
+    "en": "Think about what a refund needs. The bot finds the order. Then it checks your refund policy. Then it issues the refund, or it says no."
+   },
+   "headline": {
+    "en": "Think about what a *refund* needs"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "teal",
+    "heads": [
+     {
+      "cue": "Think",
+      "text": "Think about what a *refund* needs"
+     },
+     {
+      "cue": "finds",
+      "text": "The bot finds the *order*"
+     },
+     {
+      "cue": "checks",
+      "text": "Then it checks the *policy*"
+     },
+     {
+      "cue": "issues",
+      "text": "Then it issues the *refund*, or says no"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Think",
+      "focus": null
+     },
+     {
+      "cue": "finds",
+      "show": [
+       "order",
+       "order!1"
+      ],
+      "focus": [
+       "order"
+      ]
+     },
+     {
+      "cue": "checks",
+      "show": [
+       "policy",
+       "policy!2"
+      ],
+      "focus": [
+       "policy"
+      ]
+     },
+     {
+      "cue": "issues",
+      "show": [
+       "refund",
+       "refund!3"
+      ],
+      "focus": [
+       "refund"
+      ]
+     },
+     {
+      "cue": "no",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "workflow",
+   "role": "payoff",
+   "narration": {
+    "en": "When the steps never change, you can write them in code. That's a workflow, and it gives you three things. First, it's predictable: the same request gets the same answer. Second, it's cheaper and faster, because the model does only one small step. Third, it's easy to test: you can check every path before a customer sees it."
+   },
+   "headline": {
+    "en": "The steps never *change*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "When",
+      "text": "The steps never *change*"
+     },
+     {
+      "cue": "code",
+      "text": "You can write them in *code*"
+     },
+     {
+      "cue": "That's",
+      "text": "That's a *workflow*"
+     },
+     {
+      "cue": "three",
+      "text": "It gives you *three things*"
+     },
+     {
+      "cue": "First",
+      "text": "First, it's *predictable*"
+     },
+     {
+      "cue": "Second",
+      "text": "Second, it's *cheaper and faster*"
+     },
+     {
+      "cue": "Third",
+      "text": "Third, it's *easy to test*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "code",
+      "show": [
+       "code",
+       "bot>code",
+       "code>order",
+       "code>policy",
+       "code>refund"
+      ],
+      "focus": [
+       "code"
+      ]
+     },
+     {
+      "cue": "That's",
+      "focus": null
+     },
+     {
+      "cue": "three",
+      "band": {
+       "h": 160,
+       "items": [
+        {
+         "n": 1,
+         "label": "Predictable",
+         "c": "green"
+        },
+        {
+         "n": 2,
+         "label": "Cheaper + faster",
+         "c": "green"
+        },
+        {
+         "n": 3,
+         "label": "Easy to test",
+         "c": "green"
+        }
+       ]
+      }
+     },
+     {
+      "cue": "First",
+      "active": 0
+     },
+     {
+      "cue": "Second",
+      "active": 1
+     },
+     {
+      "cue": "model",
+      "show": [
+       "helper",
+       "helper>code"
+      ],
+      "focus": [
+       "helper",
+       "code"
+      ]
+     },
+     {
+      "cue": "Third",
+      "active": 2,
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "role": "payoff",
+   "narration": {
+    "en": "Now picture the same job as an agent. The model picks every step, so every step is another model call. That adds time and money to every request. And if the model makes one wrong choice early, the next steps build on that mistake. Anthropic calls this the risk of compounding errors."
+   },
+   "headline": {
+    "en": "Picture the same job as an *agent*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": "picture",
+      "text": "Picture the same job as an *agent*"
+     },
+     {
+      "cue": "model",
+      "text": "The model picks *every step*"
+     },
+     {
+      "cue": "every#2",
+      "text": "Every step is another *model call*"
+     },
+     {
+      "cue": "adds",
+      "text": "That adds *time and money*"
+     },
+     {
+      "cue": "if",
+      "text": "If the model makes one wrong *choice*"
+     },
+     {
+      "cue": "next",
+      "text": "The next steps build on that *mistake*"
+     },
+     {
+      "cue": "Anthropic",
+      "text": "Anthropic calls this the risk of *compounding errors*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Now",
+      "band": null,
+      "focus": null
+     },
+     {
+      "cue": "model",
+      "show": [
+       "model",
+       "bot>model"
+      ],
+      "hide": [
+       "code",
+       "bot>code",
+       "helper",
+       "helper>code",
+       "code>order",
+       "code>policy",
+       "code>refund",
+       "order!1",
+       "policy!2",
+       "refund!3"
+      ],
+      "focus": [
+       "model"
+      ]
+     },
+     {
+      "cue": "every#2",
+      "show": [
+       "model>order",
+       "order>model",
+       "model>policy",
+       "model>refund"
+      ],
+      "focus": [
+       "model",
+       "order",
+       "policy",
+       "refund"
+      ]
+     },
+     {
+      "cue": "adds",
+      "show": [
+       "model!cost"
+      ],
+      "focus": [
+       "model"
+      ]
+     },
+     {
+      "cue": "wrong",
+      "show": [
+       "policy!warn"
+      ],
+      "focus": [
+       "policy"
+      ]
+     },
+     {
+      "cue": "build",
+      "show": [
+       "refund!warn"
+      ],
+      "focus": [
+       "policy",
+       "refund"
+      ]
+     },
+     {
+      "cue": "Anthropic",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "when",
+   "role": "payoff",
+   "narration": {
+    "en": "So when does an agent earn its place? When you can't predict the steps. Say a customer writes: half my order is broken, and the rest never came. The bot has to look, decide, and look again. There's no fixed path, so that's a job for an agent."
+   },
+   "headline": {
+    "en": "So when does an agent *earn its place*?"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": "So",
+      "text": "So when does an agent *earn its place*?"
+     },
+     {
+      "cue": "When#2",
+      "text": "When you can't *predict* the steps"
+     },
+     {
+      "cue": "half",
+      "text": "Half my order is *broken*, the rest never came"
+     },
+     {
+      "cue": "bot",
+      "text": "The bot has to *look, decide*, and look again"
+     },
+     {
+      "cue": "There's",
+      "text": "There's no *fixed path*"
+     },
+     {
+      "cue": "so#2",
+      "text": "That's a job for an *agent*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "So",
+      "hide": [
+       "policy!warn",
+       "refund!warn",
+       "model!cost"
+      ],
+      "focus": null
+     },
+     {
+      "cue": "Say",
+      "show": [
+       "messy",
+       "messy>model"
+      ],
+      "focus": [
+       "messy"
+      ]
+     },
+     {
+      "cue": "look",
+      "focus": [
+       "model",
+       "order"
+      ]
+     },
+     {
+      "cue": "decide",
+      "focus": [
+       "model"
+      ]
+     },
+     {
+      "cue": "again",
+      "focus": [
+       "model",
+       "policy"
+      ]
+     },
+     {
+      "cue": "There's",
+      "focus": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "role": "cta",
+   "narration": {
+    "en": "So here's the simple test: are the steps the same every time? If they are, build a workflow. If you can't predict them, consider an agent. Next episode: how a model actually uses a tool."
+   },
+   "headline": {
+    "en": "Here's the simple *test*"
+   },
+   "icon": "bot",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E2",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "here's",
+      "text": "Here's the simple *test*"
+     },
+     {
+      "cue": "are",
+      "text": "Are the steps the *same* every time?"
+     },
+     {
+      "cue": "If",
+      "text": "If they are, build a *workflow*"
+     },
+     {
+      "cue": "If#2",
+      "text": "If you can't predict them, consider an *agent*"
+     },
+     {
+      "cue": "Next",
+      "text": "*Next episode:* how a model actually uses a tool"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "If",
+      "hide": [
+       "messy",
+       "messy>model"
+      ],
+      "dual": {
+       "left": {
+        "title": "Workflow",
+        "c": "green",
+        "nodes": [
+         "code",
+         "order",
+         "policy",
+         "refund"
+        ],
+        "edges": [
+         "code>order",
+         "code>policy",
+         "code>refund"
+        ],
+        "badges": [
+         "order!1",
+         "policy!2",
+         "refund!3"
+        ]
+       },
+       "right": {
+        "title": "Agent",
+        "c": "amber",
+        "nodes": [
+         "model",
+         "order",
+         "policy",
+         "refund"
+        ],
+        "edges": [
+         "model>order",
+         "order>model",
+         "model>policy",
+         "model>refund"
+        ]
+       }
+      },
+      "side": "left",
+      "take": [
+       {
+        "text": "Same steps every time → build a *workflow*",
+        "c": "green"
+       }
+      ]
+     },
+     {
+      "cue": "If#2",
+      "side": "right",
+      "take": [
+       {
+        "text": "Same steps every time → build a *workflow*",
+        "c": "green"
+       },
+       {
+        "text": "Steps you can't predict → consider an *agent*",
+        "c": "amber"
+       }
+      ]
+     },
+     {
+      "cue": "Next",
+      "side": null
+     }
+    ]
+   }
+  }
+ ]
 }

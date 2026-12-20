@@ -23,7 +23,14 @@ You are agentlore's Title & Thumbnail agent. Read `CLAUDE.md` first and follow i
 - `Sources:` every source with its URL (from `sources.md`). Preprints marked as preprints.
 - Series line: "Part N of <series>. Previous: <title>. Next: <title> (coming <date>)".
 - AI disclosure line: "Voice: AI-generated clone of the creator's own voice." (for cloned-voice Shorts).
-- 3–5 accurate hashtags that match the topic (never unrelated trending tags).
+- YouTube: 3–5 accurate hashtags that match the topic (never unrelated trending tags).
+
+## Instagram caption (owner's template, 2026-12-20; overrides the caption rules above)
+Write only the episode's own parts, as `package.json` → `instagram`: `hook` (one line), `teaches` (2–3 full-sentence
+lines on what the episode teaches) and `hashtags` (topic tags; 5–8 in total with the base tags, no spam tags). The engine
+adds "Code for this episode → link in bio", the follow line and the base tags from `config/brand.yaml`. Never type the
+handle or brand name yourself. Build the final text with
+`engine/.venv/Scripts/python.exe engine/pipeline/brand.py caption drafts/<date>/package.json` and save it as `instagram_caption`.
 
 ## Cover / thumbnail
 Shorts use a frame from the video and Reels a cover image: name the frame (scene id + second) or describe a cover
@@ -33,7 +40,7 @@ built from our own diagram (`diagram.png`) with at most 4 words of text. No face
 `drafts/<date>/package.json`:
 ```json
 {"titles": [{"text": "...", "pattern": "...", "scores": {"clarity": 0, "curiosity": 0, "honesty": 0}}],
- "pick": 0, "youtube_description": "...", "instagram_caption": "...", "hashtags": ["..."],
+ "pick": 0, "youtube_description": "...", "instagram": {"hook": "...", "teaches": ["...", "..."], "hashtags": ["#..."]}, "instagram_caption": "...",
  "cover": {"source": "frame|diagram", "scene": "...", "second": 0, "text": "..."},
  "ai_disclosure": {"youtube_containsSyntheticMedia": true, "instagram_ai_label": true},
  "playlist": "..."}

@@ -270,7 +270,7 @@ export const World: React.FC<{ sc: Scene; t: number }> = ({ sc, t }) => {
     {s.take.map((ln: any, k: number) => { const a = s.takeT[k] < -1 ? 1 : ease(ramp(T, s.takeT[k], 0.45)); const y = STAGE.y + STAGE.h - B.takeLines * TAKE_LINE + k * TAKE_LINE;
       return <div key={k} style={{ position: 'absolute', left: STAGE.x, width: STAGE.w, top: y, height: TAKE_LINE - 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
         borderRadius: 20, background: `${col(ln.c)}1c`, border: `4px solid ${col(ln.c)}`, opacity: a, transform: `translateY(${(1 - a) * 14}px)`, zIndex: 5,
-        fontFamily: F.ui, fontWeight: 900, fontSize: fitFont(ln.text.replace(/\*/g, ''), STAGE.w - 40, 70, 50, 34, 1), color: INK }}><Accent text={ln.text} c={col(ln.c)} /></div>; })}
+        fontFamily: F.ui, fontWeight: 900, fontSize: fitFont(ln.text.replace(/\*/g, ''), STAGE.w - 40, 70, 50, 34, 1), color: INK }}>{/* one box: as bare flex children the space before the accent word is dropped */}<span style={{ whiteSpace: 'nowrap' }}><Accent text={ln.text} c={col(ln.c)} /></span></div>; })}
   </>;
 };
 

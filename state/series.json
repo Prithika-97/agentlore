@@ -15,13 +15,13 @@
      "episode": 1,
      "marker": "M1·E1",
      "concept": "chatbot vs workflow vs agent",
-     "date": "2026-12-19"
+     "date": "2026-12-20"
     },
     {
      "episode": 2,
      "marker": "M1·E2",
      "concept": "when a fixed workflow beats an agent",
-     "date": "2026-12-20"
+     "date": "2026-12-21"
     }
    ],
    "weekly_video": "I build the M1 case study end to end (recorded by the owner; workflow not built yet)"
@@ -37,37 +37,37 @@
      "episode": 1,
      "marker": "M2·E1",
      "concept": "tool calling: the model asks, your code acts (and the loop)",
-     "date": "2026-12-21"
+     "date": "2026-12-22"
     },
     {
      "episode": 2,
      "marker": "M2·E2",
      "concept": "tool descriptions",
-     "date": "2026-12-23"
+     "date": "2026-12-24"
     },
     {
      "episode": 3,
      "marker": "M2·E3",
      "concept": "several tool calls in one reply",
-     "date": "2026-12-24"
+     "date": "2026-12-25"
     },
     {
      "episode": 4,
      "marker": "M2·E4",
      "concept": "tool errors and retries",
-     "date": "2026-12-27"
+     "date": "2026-12-28"
     },
     {
      "episode": 5,
      "marker": "M2·E5",
      "concept": "step limits and the cost of autonomy",
-     "date": "2026-12-28"
+     "date": "2026-12-29"
     },
     {
      "episode": 6,
      "marker": "M2·E6",
      "concept": "too many tools",
-     "date": "2026-12-30"
+     "date": "2026-12-31"
     }
    ],
    "weekly_video": "I build the M2 case study end to end (recorded by the owner; workflow not built yet)"
@@ -83,7 +83,7 @@
      "episode": 1,
      "marker": "M3·E1",
      "concept": "context window limits",
-     "date": "2026-12-31"
+     "date": "2027-01-01"
     },
     {
      "episode": 2,

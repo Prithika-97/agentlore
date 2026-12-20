@@ -18,10 +18,10 @@
  },
  "items": [
   {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "rendered",
+   "status": "approved",
    "kind": "module",
    "module": 1,
    "episode": 1,
@@ -43,13 +43,13 @@
      "url": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ],
-   "note": "Opens the channel (owner, 19 Dec): M1·E1 instead of Escrow.",
-   "review": "review/2026-12-19/2026-12-19-m1e1.mp4"
+   "note": "Opens the channel (owner, 19 Dec): M1·E1 instead of Escrow. Posting moved to Sun 20 Dec (owner, 19 Dec); everything after it moved one day. End card added and approved 20 Dec; Instagram only until the YouTube channel exists.",
+   "review": "review/2026-12-20/instagram/2026-12-20-m1e1.mp4"
   },
   {
-   "date": "2026-12-20",
-   "slot_ist": "17:00",
-   "slot_instagram_ist": "18:00",
+   "date": "2026-12-21",
+   "slot_ist": "18:30",
+   "slot_instagram_ist": "19:30",
    "status": "planned",
    "kind": "module",
    "module": 1,
@@ -64,7 +64,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-20-m1e2/",
+   "example_folder": "examples/2026-12-21-m1e2/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -74,7 +74,7 @@
    ]
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -91,7 +91,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-21-m2e1/",
+   "example_folder": "examples/2026-12-22-m2e1/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -101,7 +101,7 @@
    ]
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -118,7 +118,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-22-agent-clinic-m2/",
+   "example_folder": "examples/2026-12-23-agent-clinic-m2/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -145,7 +145,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-23-m2e2/",
+   "example_folder": "examples/2026-12-24-m2e2/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -155,7 +155,7 @@
    ]
   },
   {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -172,14 +172,14 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-24-m2e3/",
+   "example_folder": "examples/2026-12-25-m2e3/",
    "illustrative_scenario": true,
    "sources": []
   },
   {
-   "date": "2026-12-25",
-   "slot_ist": "18:30",
-   "slot_instagram_ist": "19:30",
+   "date": "2026-12-26",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
    "status": "planned",
    "kind": "design-60",
    "module": 1,
@@ -194,7 +194,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": false,
-   "example_folder": "examples/2026-12-25-design-it-in-60-s-m1/",
+   "example_folder": "examples/2026-12-26-design-it-in-60-s-m1/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -204,7 +204,7 @@
    ]
   },
   {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
    "status": "rendered",
@@ -221,7 +221,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": false,
-   "example_folder": "examples/2026-12-26-lab-notes-m7/",
+   "example_folder": "examples/2026-12-27-lab-notes-m7/",
    "illustrative_scenario": true,
    "sources": [
     {
@@ -233,9 +233,9 @@
    "draft": "drafts/2026-12-14/"
   },
   {
-   "date": "2026-12-27",
-   "slot_ist": "17:00",
-   "slot_instagram_ist": "18:00",
+   "date": "2026-12-28",
+   "slot_ist": "18:30",
+   "slot_instagram_ist": "19:30",
    "status": "planned",
    "kind": "module",
    "module": 2,
@@ -250,12 +250,12 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-27-m2e4/",
+   "example_folder": "examples/2026-12-28-m2e4/",
    "illustrative_scenario": true,
    "sources": []
   },
   {
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -272,12 +272,12 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-28-m2e5/",
+   "example_folder": "examples/2026-12-29-m2e5/",
    "illustrative_scenario": true,
    "sources": []
   },
   {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -294,13 +294,13 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-29-mistake-of-the-week-m2/",
+   "example_folder": "examples/2026-12-30-mistake-of-the-week-m2/",
    "illustrative_scenario": true,
    "sources": [],
    "note": "Reuses the old 16 Dec idea (one reply can hold several tool_use blocks); re-open the tool-use docs on the day."
   },
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -317,12 +317,12 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-30-m2e6/",
+   "example_folder": "examples/2026-12-31-m2e6/",
    "illustrative_scenario": true,
    "sources": []
   },
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
    "status": "planned",
@@ -339,14 +339,14 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2026-12-31-m3e1/",
+   "example_folder": "examples/2027-01-01-m3e1/",
    "illustrative_scenario": true,
    "sources": []
   },
   {
-   "date": "2027-01-01",
-   "slot_ist": "18:30",
-   "slot_instagram_ist": "19:30",
+   "date": "2027-01-02",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
    "status": "planned",
    "kind": "agent-clinic",
    "module": 2,
@@ -361,7 +361,7 @@
    "style_hint": "lore-map",
    "standalone": true,
    "real_run": true,
-   "example_folder": "examples/2027-01-01-agent-clinic-m2/",
+   "example_folder": "examples/2027-01-02-agent-clinic-m2/",
    "illustrative_scenario": true,
    "sources": []
   }
@@ -381,5 +381,12 @@
  "viewer_test_changes": {
   "on": "2026-12-19",
   "what": "Module 1 shrunk to 2 episodes (loop folded into M2·E1, step limits into M2·E5 + an Agent Clinic); 'booked twice' Agent Clinic moved into week 1; standalone Shorts; examples repo; real runs"
- }
+ },
+ "shifts": [
+  {
+   "date": "2026-12-19",
+   "by_days": 1,
+   "why": "M1·E1 v3 re-render; owner moved posting to Sun 20 Dec"
+  }
+ ]
 }

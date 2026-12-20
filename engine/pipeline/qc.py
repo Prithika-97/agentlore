@@ -553,6 +553,13 @@ def video(final: str, props_f: str, foot_f: str, out: str) -> None:
     checks.append({"name": "captions", "pass": con >= 4.5 and len(words) > 0 and not outside,
                    "detail": f"karaoke captions {where}; outside the Reels safe zone at: {outside or 'never'}; highlight contrast {con:.1f}:1; {len(words)} timed words",
                    "fix": "move the caption layer into the safe zone / raise contrast"})
+    try:
+        import end_card
+        ec = end_card.check(final, props)
+        if ec:
+            checks.append(ec)
+    except Exception as e:
+        checks.append({"name": "end-card", "pass": False, "detail": f"not measured: {str(e)[:120]}"})
     json.dump({"checks": checks}, open(out, "w"), ensure_ascii=False, indent=1)
 
 

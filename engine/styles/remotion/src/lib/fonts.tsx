@@ -13,6 +13,7 @@ const FILES: [string, string, number | string][] = [
   ['Inter', 'fonts/Inter-400-latin.woff2', 400],
   // variable fonts (100-900): real bold/medium weights for UI chrome and code instead of synthesised bold
   ['Inter Var', 'fonts/Inter-var.ttf', '100 900'],
+  ['Sora', 'fonts/Sora-var.ttf', '100 800'],
   ['JetBrains Mono Var', 'fonts/JetBrainsMono-var.ttf', '100 800'],
 ];
 let loading: Promise<void> | null = null;

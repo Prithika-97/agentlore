@@ -1,0 +1,40 @@
+# Brand facts: the one place they live. The end card (engine/pipeline/end_card.py) and the caption writer
+# (engine/pipeline/post_kit.py) read this file through engine/pipeline/brand.py. Nothing here is secret.
+# (engine/config/brand.json is a different thing: the engine's optional corner-logo overlay, switched off.)
+
+instagram:
+  name: Agentic Bytes
+  handle: "@agentic.bytes"
+youtube:
+  name: Tech with Prithi
+  handle: ""            # TODO: the channel is not created yet; fill in the handle once it exists
+
+assets:                 # paths from the repo root
+  icon: assets/brand/instagram/profile-picture.png        # bitten block on a plain background (cut out for the end card)
+  logo: assets/brand/instagram/logo-with-name.png
+  highlights:
+    start_here: assets/brand/instagram/highlight-start-here.png
+    agents_101: assets/brand/instagram/highlight-agents-101.png
+    agent_clinic: assets/brand/instagram/highlight-agent-clinic.png
+    lab_notes: assets/brand/instagram/highlight-lab-notes.png
+
+colors:
+  navy: "#181F38"
+  cyan: "#06AAC8"
+  amber: "#F59E0B"
+fonts:
+  heading: Sora
+  code: JetBrains Mono
+
+end_card:
+  enabled: true
+  seconds: 2            # added after the last spoken word, so it never covers the lesson
+  follow: "Follow {instagram_handle}"
+  code: "Code: link in bio"
+
+instagram_caption:      # order: hook, teaches (2-3 lines), code, follow, hashtags
+  code: "Code for this episode → link in bio"
+  follow: "Follow {instagram_handle} for daily agentic AI"
+  base_hashtags: ["#agenticai", "#aiagents", "#llm"]
+  min_hashtags: 5
+  max_hashtags: 8

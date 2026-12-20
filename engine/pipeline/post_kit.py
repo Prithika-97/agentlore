@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brand  # noqa: E402
 import humanize  # noqa: E402
 
 NICHE = {
@@ -65,6 +66,10 @@ def _proper_tags(board: dict, lang: str, text: str) -> list[str]:
 
 def build(board: dict, lang: str) -> dict:
     ig = board.get("instagram") or {}
+    if ig.get("hook") and ig.get("teaches"):           # the owner's template; brand lines come from config/brand.yaml
+        b = brand.load()
+        if b:
+            return {**brand.instagram_caption(b, ig["hook"], ig["teaches"], ig.get("hashtags") or []), "source": "brand caption template (config/brand.yaml)"}
     if isinstance(ig.get("caption"), dict):
         ig = {"caption": ig["caption"].get(lang), "hashtags": ig.get("hashtags", {}).get(lang) if isinstance(ig.get("hashtags"), dict) else ig.get("hashtags")}
     if ig.get("caption"):
@@ -107,7 +112,7 @@ def write(board: dict, lang: str, out_base: Path) -> dict:
     lines = [l.split(": ", 1)[-1] for l in (cr.read_text(encoding="utf-8").split("\n\n")[0].splitlines()[1:] if cr.exists() else []) if l.strip()]   # footage section only
     kit["credits"] = lines
     credit_block = ("\n\n" + {"en": "Visuals: ", "hl": "Visuals: "}.get(lang, "चित्र: ") + " | ".join(lines)) if lines else ""
-    (out_base.parent / (out_base.name + ".caption.txt")).write_text(kit["caption"] + credit_block + "\n\n" + " ".join(kit["hashtags"]) + "\n")
+    (out_base.parent / (out_base.name + ".caption.txt")).write_text(kit["caption"] + credit_block + "\n\n" + " ".join(kit["hashtags"]) + "\n", encoding="utf-8")
     return kit
 
 

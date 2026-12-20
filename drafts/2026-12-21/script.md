@@ -1,34 +1,29 @@
-# Draft 2026-12-21: Agents in the news #1 (Claude Duet leaves preview)
+# M1·E2 draft (Mon 21 Dec 2026, 18:30 IST): When a fixed workflow beats an agent
 
-Style: edtech | Format: news-what-it-means | Level: beginner | Region: global
-Hook pattern: news-claim (previous Short 2026-12-13 used a question hook and an explainer loop structure; this one is news + three layers + checklist)
-Words: 189 | Estimated length: about 65 s (2.9 words/s)
-
-## Hook candidates (under 3 s spoken, ranked)
-1. "Anthropic's Duet agent now asks permission less. What still needs your yes?" (news-claim) - chosen
-2. "On 10 December, Anthropic said its new agent asks a third less. Is that safe?" (news-question)
-3. "Three kinds of 'are you sure' decide whether a background agent is safe." (framework)
-4. "Pay, delete, post. Which one may an agent do without asking?" (contrast-question)
-5. "Fewer approvals sounds risky. Here is how Duet keeps the risky ones." (myth-check)
-
-Note: the planned hook ("a new agent started working while its owner was away") was dropped: vague, no date, no named product.
+Teaching voice (CLAUDE.md). Scenario: online store refund requests (fictional). Learning objective: decide whether a
+task needs an agent or a fixed workflow, using how predictable the steps are. Source S1: Anthropic, Building effective agents.
+236 words, about 88 s at M1·E1's measured pace (216 words in 80.3 s). Teaching check: pass. Phrase check: pass.
 
 ## Narration
-**hook** - Anthropic's Duet agent now asks permission less. What still needs your yes? [S1]
 
-**news** - On 10 December, Anthropic took Claude Duet out of research preview. [S1][S3] Duet is an agent that checks your email and calendar, and starts tasks on its own. [S3] Anthropic says it now asks about a third less often before email, calendar and document work. [S1]
+[S1 hook] Should your refund bot be an agent? For most refunds, a fixed workflow does the job better.
 
-**rules** - Fewer questions does not mean no questions. Here's how I'd sum it up: three layers. First, standing rules. You say once what it may do, for example posting in one Slack channel without asking. [S1]
+[S2 steps] Think about what a refund needs. The bot finds the order. Then it checks your refund policy. Then it issues the refund, or it says no.
 
-**check** - Second, a separate safety check, called a classifier. It looks at important actions and asks: does this match what you requested? [S1][S2] Anthropic says it is one safeguard among several, and these safeguards will occasionally miss something. [S2]
+[S3 workflow] When the steps never change, you can write them in code. That's a workflow, and it gives you three things. First, it's predictable: the same request gets the same answer. Second, it's cheaper and faster, because the model does only one small step. Third, it's easy to test: you can check every path before a customer sees it.
 
-**always** - Third, limits on those rules. Saying "don't ask me again" does not cover paying or sending money, or deleting an order. [S2] And Duet won't always ask first, for example in scheduled tasks. [S3]
+[S4 agent] Now picture the same job as an agent. The model picks every step, so every step is another model call. That adds time and money to every request. And if the model makes one wrong choice early, the next steps build on that mistake. Anthropic calls this the risk of compounding errors.
 
-**takeaway** - So with any agent, ask three things. What can it do without asking? What checks it? What must still wait for you? Fewer questions is fine, if the risky steps still wait. (our own conclusion, no claim)
+[S5 when] So when does an agent earn its place? When you can't predict the steps. Say a customer writes: half my order is broken, and the rest never came. The bot has to look, decide, and look again. There's no fixed path, so that's a job for an agent.
 
-## Hype check / what we left out
-- No connector count: Anthropic's post says "over 15,000", other coverage conflicts; not quoted.
-- "A third less" is Anthropic's own figure, attributed, not independently measured.
-- Countries, plans, Team default date (17 Dec), Opus model, 1Password: cut (not the teachable idea).
-- "Asks less" is not "safer": the video says Anthropic says the safeguards will occasionally miss something and hidden page text can try to sway it [S2].
-- Reverify on production day (calendar flag): re-open S1-S3.
+[S6 recap] So here's the simple test: are the steps the same every time? If they are, build a workflow. If you can't predict them, consider an agent. Next episode: how a model actually uses a tool.
+
+## Visual plan (same refund diagram as M1·E1, one continuous world)
+- S1: customer + refund bot; headline "Should your refund bot be an *agent*?", then "A fixed workflow usually does it *better*".
+- S2: order, policy, refund appear on "finds", "checks", "issues", with step badges 1-2-3 from Your code.
+- S3: band of 3 cards on "three things" (Predictable / Cheaper + faster / Easy to test); each lights on First / Second / Third.
+- S4: Your code swaps to Model; every step gets a model-call loop; on "wrong choice" a warning badge on Policy, then on Refund ("build on").
+- S5: a "messy request" node; the model loops order → decide → policy → order.
+- S6: side-by-side recap (workflow left, agent right) + takeaways "Same steps every time → build a workflow" / "Steps you can't predict → consider an agent".
+
+Owner approved with two cuts (19 Dec, 23:xx): S2's last sentence and S6's 'Start simple...' line removed.

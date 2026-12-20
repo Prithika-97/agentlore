@@ -67,6 +67,15 @@ The narration teaches like a teacher in a classroom; it never reads headlines.
    `engine/.venv-tts/Scripts/python.exe engine/pipeline/teaching_check.py drafts/<date>/storyboard.json`.
 8. Length: clarity beats 60 s. Up to about 90 s is fine for a Short.
 
+## Brand (owner, 2026-12-20)
+
+- Every brand fact (names, handles, colours, fonts, assets, end-card and caption wording) lives in `config/brand.yaml`.
+  Code and agents read it from there (`engine/pipeline/brand.py`); never hard-code a handle or a brand name.
+- Every Short/Reel ends with the 2 s brand end card, added after the last spoken word (`engine/pipeline/end_card.py`).
+  The top 250 px and bottom 350 px stay clear; QC `end-card` checks it.
+- Instagram captions follow the template in `config/brand.yaml`: hook, 2-3 lines on what the episode teaches, code line,
+  follow line, 5-8 relevant hashtags.
+
 ## Content rules (strategy v3, 2026-12-19)
 
 - Every Short starts from a real problem someone has, never from a news item or a paper. Teaching formula: problem →

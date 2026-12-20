@@ -2,6 +2,19 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Agentic Bytes brand: config, end card, Instagram caption (2026-12-20)
+
+- `config/brand.yaml`: names, handles, colours, fonts, asset paths, end-card and caption wording, read through
+  `engine/pipeline/brand.py`. Instagram is live (@agentic.bytes); the YouTube handle is an empty TODO.
+- Brand assets in `assets/brand/instagram/`; Sora (SIL OFL) added to the engine's fonts.
+- End card on every Short (`end_card.py`, `EndCard.tsx`): 2 s after the last spoken word, icon cut out of the profile
+  picture, follow line, code line. New QC check `end-card` measures the top 250 px / bottom 350 px safe zones.
+- Instagram caption template (hook, 2-3 teaching lines, code line, follow line, 5-8 hashtags); the Title & Thumbnail and
+  Producer agents write only the episode's own parts.
+- lore-map takeaways: the space before the coloured word was dropped ("use aworkflow"); fixed.
+- M1·E1 re-exported with the end card and the takeaway fix. Calendar moved one day (M1·E1 posts Sun 20 Dec); M1·E2 script
+  and storyboard (owner approved) in `drafts/2026-12-21/`.
+
 ## Teaching voice + one continuous diagram (2026-12-19)
 
 - Teaching-voice rules for every Short (owner): complete sentences, lists signposted out loud ("Option one is..."),

@@ -141,6 +141,7 @@ def main() -> None:
     ap.add_argument("--allow-lint-fail", action="store_true")
     ap.add_argument("--skip-qc", action="store_true", help="style samples only: no QC pass")
     ap.add_argument("--brand", action="store_true", help="add the company logo (config/brand.json)")
+    ap.add_argument("--no-end-card", action="store_true", help="leave out the brand end card (config/brand.yaml)")
     ap.add_argument("--no-brand", action="store_true", help="leave the company logo (config/brand.json) off this video")
     ap.add_argument("--voice-only", action="store_true", help="generate + check the voice, then stop (to render 3D shots to the voice's length)")
     a = ap.parse_args()
@@ -409,6 +410,12 @@ def main() -> None:
         mix = sound_design.mix_audio(base_mp4, proj / mj["file"] if mj else None, sfx_wav, mix_wav, work, board.get("_music_lu", 8.0 if a.style == "documentary-history" else 10.0))   # documentary: fuller bed (reference ~6.6 dB under the voice)
         report["audio"] = {"music_mood": mj.get("mood"), "niche": mj.get("niche"), "sfx_cues": cues, **mix}
         step_time("music_sfx_mix", t_mix)
+        if not a.no_end_card:
+            import end_card
+            card = end_card.attach(comp, mix_wav, work, job, log)
+            if card:
+                comp, mix_wav, props["endCard"] = card
+                (work / f"props-{lang}.json").write_text(json.dumps(props, ensure_ascii=False))      # QC checks the card too
         engines.finish(comp, mix_wav, final, log, sharpen=a.style != "pixel-art", denoise=clean, mode=mode, resolution=a.resolution, size=out_size)
         P("export", "done", str(final)); step_time("export", t)
         return props
@@ -437,6 +444,9 @@ def main() -> None:
     if a.skip_qc:
         report.update(qc=[], qc_pass=True, output={"file": str(final), "duration_s": props["duration"]}, note="preview: half resolution, QC skipped" if mode == "preview" else "sample render, QC skipped")
         (root / "final" / f"{base_name}.report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+        if (board.get("instagram") or {}).get("hook"):      # QC may run separately: the brand caption is still written
+            import post_kit
+            post_kit.write(board, lang, root / "final" / base_name)
         P("done", "done", str(final)); return
     checks = qc(props)
     report["qc_first"] = [{"name": c["name"], "pass": c["pass"], "detail": c["detail"]} for c in checks]
