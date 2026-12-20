@@ -2,6 +2,20 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## Content strategy v4 (2026-12-20)
+
+- Approved by the owner: `docs/CURRICULUM-v4.md`. Same end-to-end course, but each of the 11 modules is a mission in a different
+  field, and the field's real constraint forces the concept. Formats: Agent or Not?, Steal This Agent, Agent vs Agent, Agent Clinic, Lab notes.
+- `state/series_map.json` replaces `state/series.json`: field, mission, constraint, visual world, episodes and repo folder per module.
+- New 14-day calendar (21 Dec to 3 Jan): M1·E3, Module 2 (The Monsoon Farmer, 6 episodes), the start of Module 3, 5 format episodes.
+  9 of 14 days are module episodes. M1·E1 and M1·E2 unchanged. Escrow moves to 31 Dec (Lab notes).
+- CLAUDE.md, all nine agents and the research commands follow v4: field-specific research, sourced field facts, scenarios marked as
+  examples, a visual world per module, no medical/legal/financial advice to viewers.
+- M1·E3 "Agent or Not? 5 jobs, 5 fields": script, storyboard, fact-check and diagram in `drafts/2026-12-21-m1e3/`, waiting for approval.
+- QC: "five jobs" now counts as an announced list in the `teaching` and `sync` checks.
+- Public repo `agentlore-examples` restructured: `m1-` to `m11-` folders, `formats/`, `episodes/` (was `examples/`). Code for m1 and m2.
+  `tools/sync_examples.py` writes to `episodes/` and stops if the public repo has uncommitted changes.
+
 ## M1·E2 approved + lore-map layout fixes (2026-12-20)
 
 - M1·E2 (when a fixed workflow beats an agent) rendered in the cloned voice and approved by the owner. QC 20/21; only

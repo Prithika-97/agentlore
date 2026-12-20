@@ -15,25 +15,27 @@ kept the parts that need judgement for myself: picking the angle, and approving 
 agentlore is a course in agentic AI, end to end, taught through real problems. Every Short starts from a situation
 someone actually has (a refund bot that can't refund, an agent that books the same flight twice), shows why the
 naive fix fails, teaches one idea as an animated architecture, and ends with the trade-off or mistake to avoid.
-Each module follows one running case study, so the system grows episode by episode:
+Each module is a mission in a different field, and that field's real constraint is what makes the concept matter:
 
-| # | Module | Running case study |
-|---|---|---|
-| 1 | Do you even need an agent? | an online store's refund requests |
-| 2 | Tools: letting the model act | a travel assistant booking a flight |
-| 3 | Memory and context | a support agent that remembers customers |
-| 4 | Planning and reasoning | a research assistant writing a market report |
-| 5 | Connecting to the real world (MCP) | an agent connected to a company's Drive, Slack and database |
-| 6 | Multi-agent systems | a hiring pipeline: screen, schedule, brief |
-| 7 | Guardrails and safety | an agent with access to email and payments |
-| 8 | Evals and debugging | the support agent misbehaving in production |
-| 9 | Production | scaling the travel assistant to 10,000 users |
-| 10 | **Capstone: AI for Earth** | a wildfire-monitoring agent on NASA FIRMS data |
+| # | Mission | Field | What it teaches |
+|---|---|---|---|
+| 1 | Agent or not? | Retail, then 5 fields | chatbot vs workflow vs agent, cost of autonomy, the agent loop |
+| 2 | The Monsoon Farmer | Agriculture | tool calling, schemas, errors and retries, voice and language, offline use |
+| 3 | The Archaeologist's Notebook | History and archaeology | context limits, RAG, memory, knowledge graphs, citing sources, forgetting |
+| 4 | Mission Control | Space and Earth observation | plan-and-execute, re-planning, constraints, step limits |
+| 5 | 8 PM Rush | Cloud kitchen and food delivery | orchestrator-workers, handoffs, shared state, disagreement, overkill |
+| 6 | The Indie Artist's Manager | Music and the creator economy | MCP servers, tools, resources, auth, local vs remote |
+| 7 | Grandma's Home Assistant | Elder care at home (non-medical) | prompt injection, permissions, approval, refusing, audit logs |
+| 8 | Objection, Your Honour | Law | hallucination, source checks, eval sets, LLM-as-judge, tracing |
+| 9 | Flood Night | Disaster response | queues, cost, latency, rate limits, fallbacks, monitoring |
+| 10 | The Tea-Estate Drone | Physical world and robotics | perceive-decide-act, safety envelopes, simulation, human takeover |
+| 11 | Capstone: AI for Earth | Climate and wildfire | tools, memory, planning, MCP, multi-agent, guardrails, evals, production |
 
-Between module episodes run four recurring formats: **Agent Clinic** (a failure, diagnosed and fixed), **Design it in
-60 s** (a business problem, sketched as an architecture), **Mistake of the week**, and **Lab notes** (at most one new
-paper or release a week, explained by what it changes for a builder). Scenarios are fictional examples; technical
-claims are sourced. Once a week I'll also record a long-form video that builds the module's case study end to end.
+Between module episodes run five recurring formats: **Agent or Not?**, **Steal This Agent** (a business idea and its
+architecture), **Agent vs Agent** (two agents negotiate), **Agent Clinic** (a failure, diagnosed and fixed) and **Lab notes** (at most one
+new paper or release a week). Scenarios are fictional examples; technical and field claims are sourced. Once a week I'll also record a
+long-form video that builds the module's project end to end. The code is in
+[agentlore-examples](https://github.com/Prithika-97/agentlore-examples).
 
 ## How it works
 
@@ -57,11 +59,11 @@ flowchart LR
 
 Dashed boxes are planned and not built yet (see [Status](#status-and-roadmap)).
 
-1. **Research.** `trend-researcher` finds what's new in agentic AI (papers, framework releases, protocol changes) and
-   in space and Earth-observation data, and ranks it as Short topics with sources. Once a week,
+1. **Research.** `trend-researcher` finds real-world examples and trusted sources for the current module's field
+   and concept, plus new papers or releases for Lab notes. Once a week,
    `competitor-gap-analyst` studies other AI-education channels to find what nobody explains well, and
    `timing-strategist` sets the posting times.
-2. **Plan.** `curriculum-architect` turns the topics into series and a 14-day calendar
+2. **Plan.** `curriculum-architect` plans the missions and formats into a 14-day calendar
    (`state/content_calendar.json`). It rotates format and hook so no two Shorts in a row look alike.
 3. **Script.** `scriptwriter` writes one Short (45–90 s) around one idea and one concrete example, with an engine
    storyboard. `tools/phrase_check.py` blocks stock AI phrasing.

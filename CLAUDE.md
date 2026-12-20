@@ -1,7 +1,7 @@
 # agentlore: guide for Claude Code and its agents
 
-agentlore is an educational channel that teaches agentic AI end to end, through real, scenario-based problems
-(content strategy v3, `docs/CURRICULUM-v3.md`: Modules 1-10, capstone on NASA Earth-observation data), through one daily Short
+agentlore is an educational channel that teaches agentic AI end to end, through missions in different fields
+(content strategy v4, `docs/CURRICULUM-v4.md`: Modules 1-11, from a monsoon farmer to a wildfire capstone), through one daily Short
 (YouTube Shorts + Instagram Reels, 9:16, 45–90 s, the owner's cloned voice) and a weekly long-form video the owner
 records. Plan: `docs/PLAN.md`. Video engine: `engine/` (its own guide: `engine/CLAUDE.md`).
 
@@ -35,8 +35,8 @@ The owner is learning to code: explain each step in plain words before running i
 |---|---|
 | `.claude/agents/` | the agents (one file each) |
 | `.claude/commands/` | `/research-daily`, `/research-weekly` (later: `/daily`, `/approve`, `/reject`) |
-| `state/content_calendar.json` | the 14-day plan: one item per day (topic, series, format, angle, hook, sources, status) |
-| `state/series.json` | the learning path: Modules 1-10 (running scenario, episodes), recurring formats, playlists |
+| `state/content_calendar.json` | the 14-day plan: one item per day (field, mission, concept, objective, format, sources, status) |
+| `state/series_map.json` | the learning path: Modules 1-11 (field, mission, constraint, visual world, episodes), formats, playlists |
 | `state/posting_slots.json` | posting times in IST with sources and a change log |
 | `state/posted.json` | everything published (topic, format, style, hook pattern, links); never repeat a topic |
 | `state/research/<date>/` | raw research output (trends, competitors, sources) |
@@ -76,14 +76,24 @@ The narration teaches like a teacher in a classroom; it never reads headlines.
 - Instagram captions follow the template in `config/brand.yaml`: hook, 2-3 lines on what the episode teaches, code line,
   follow line, 5-8 relevant hashtags.
 
-## Content rules (strategy v3, 2026-12-19)
+## Content rules (strategy v4, 2026-12-20)
 
-- Every Short starts from a real problem someone has, never from a news item or a paper. Teaching formula: problem →
-  why the naive approach fails → one agentic concept as an animated architecture → trade-off or mistake to avoid →
-  recap + "Module X · Episode Y" + what the next episode solves.
-- One concept per Short; scenario first, jargon second; every term explained in plain words the first time.
-- Scenarios are realistic but fictional and labelled as examples. Technical claims are sourced and fact-checked.
-- Each module has one running case study whose diagram grows by one part per episode.
-- Recurring formats: Agent Clinic, Design it in 60 s, Mistake of the week, Lab notes (max 1 a week). At least 4 of
-  every 7 days are module episodes; never two of the same recurring format in a row.
+- **The field creates the problem, the problem demands the concept.** Each module is a mission in one field, and that field's real
+  constraint is what forces the concept. If a generic example would teach it just as well, change the scenario.
+- Teaching formula: problem in the field → why the naive approach fails → one agentic concept as an animated architecture →
+  trade-off or mistake to avoid → recap + what the next episode solves. One concept per Short; scenario first, jargon second;
+  every term (technical or from the field) explained in plain words the first time.
+- **Research is field-specific:** facts about a field need a source from that field, like any technical claim.
+- **Scenarios are fictional and labelled "example".** No real farmer, artist, court, family or company is shown as doing something.
+- **No advice to viewers** on medical, legal or financial topics: teach how the agent is built. Module 7 is home help, not health
+  care. Farming output is an example, not farm advice.
+- **Each module has its own visual world** (`visual_world` in the series map: field icons and colours) on the shared brand base; its
+  mission diagram grows by one part per episode.
+- Recurring formats: Agent or Not?, Steal This Agent, Agent vs Agent, Agent Clinic, Lab notes (max 1 a week). At least 4 of every
+  7 days are module episodes; never two of the same format in a row; a format episode borrows a field not used yet (Agent Clinic
+  uses the current module's field).
+- Agent or Not? may ask viewers for their answers or score: an honest quiz question. Rule 2 still bans engagement bait ("comment X
+  to get Y", begging for likes, holding back the answer).
+- Public code (`agentlore-examples`): `m1-…` to `m11-…`, `formats/`, `episodes/`. Free or mock data only, no paid keys, fictional data in
+  `data/`; never .env, secrets or voice files.
 - Every video uses the owner's cloned voice and the standard dark background (no `sketch` scenes).

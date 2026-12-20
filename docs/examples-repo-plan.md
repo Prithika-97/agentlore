@@ -1,3 +1,6 @@
+> Updated 20 Dec 2026 (strategy v4): the public repo is now `m1-…` to `m11-…`, `formats/` and `episodes/` (see `docs/CURRICULUM-v4.md` §5). The v3
+> schedule table below is history.
+
 # Takeaways, real runs and "Start here" (viewer-test changes, 19 Dec 2026)
 
 ## 1. Public repo `agentlore-examples` (created 19 Dec 2026: https://github.com/Prithika-97/agentlore-examples)

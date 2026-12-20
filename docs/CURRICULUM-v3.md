@@ -1,3 +1,5 @@
+> Replaced by `docs/CURRICULUM-v4.md` on 20 Dec 2026 (modules and formats). The teaching formula below still applies.
+
 # agentlore content strategy v3: agentic AI, end to end, through real problems
 
 Owner's decision (19 Dec 2026): agentlore is an **educational channel**. It teaches agentic AI **end to end**, from "why an agent at all" to running one in production, through **scenario-based, real-world problem solving**. Every episode starts from a real problem someone has, not from a news item or a paper.

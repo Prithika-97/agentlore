@@ -1,0 +1,17 @@
+flowchart TB
+  Q{"Can you write down every step in advance?"}
+  J1["1 Water a field at 6 am"] --> Q
+  J2["2 Cricket score updates"] --> Q
+  J3["3 Spot wildfires"] --> Q
+  J4["4 Book a table"] --> Q
+  J5["5 Plan a wedding"] --> Q
+  Q -->|"yes: 1, 2, 3, 4"| W["Fixed steps<br/>a timer or a workflow"]
+  Q -->|"no: 5"| A["Agent"]
+  classDef job fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef test fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef fixed fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef agent fill:#fbbf24,stroke:#b45309,color:#0f172a
+  class J1,J2,J3,J4,J5 job
+  class Q test
+  class W fixed
+  class A agent

@@ -1,0 +1,767 @@
+{
+ "_about": "Series map (content strategy v4, docs/CURRICULUM-v4.md): Modules 1-11, each a mission in a different field, plus the recurring formats. Written by the Curriculum Architect. Replaces state/series.json (v3).",
+ "version": 4,
+ "updated": "2026-12-20",
+ "principle": "The field creates the problem, the problem demands the concept.",
+ "modules": [
+  {
+   "module": 1,
+   "title": "Agent or not?",
+   "field": "Retail, then 5 fields",
+   "playlist": "M1 · Agent or not?",
+   "mission": "Decide whether an online store's refund bot needs an agent at all",
+   "constraint": "Most 'agents' should be workflows",
+   "twist": "E3 is a rapid quiz: 5 jobs from 5 fields",
+   "concepts": "chatbot vs workflow vs agent, cost of autonomy, the agent loop",
+   "repo_folder": "m1-agent-or-not",
+   "visual_world": {
+    "icons": [
+     "bot",
+     "package",
+     "credit-card",
+     "code",
+     "brain"
+    ],
+    "colours": {
+     "main": "green",
+     "accent": "amber",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "chatbot vs workflow vs agent",
+     "adds_to_diagram": "customer, bot, order, policy, refund",
+     "marker": "M1·E1",
+     "date": "2026-12-20"
+    },
+    {
+     "episode": 2,
+     "concept": "when a fixed workflow beats an agent",
+     "adds_to_diagram": "your code vs the model, side by side",
+     "marker": "M1·E2",
+     "date": "2026-12-20"
+    },
+    {
+     "episode": 3,
+     "concept": "the predictable-steps test, applied to 5 jobs",
+     "adds_to_diagram": "5 jobs sorted into 'fixed steps' or 'agent'",
+     "marker": "M1·E3",
+     "date": "2026-12-21"
+    }
+   ],
+   "weekly_video": "I build m1-agent-or-not end to end (recorded by the owner)"
+  },
+  {
+   "module": 2,
+   "title": "The Monsoon Farmer",
+   "field": "Agriculture",
+   "playlist": "M2 · The Monsoon Farmer",
+   "mission": "A farmer asks by voice, in Tamil, on a cheap phone: should I irrigate tomorrow?",
+   "constraint": "Sensors go offline and networks drop",
+   "twist": "The agent says: don't irrigate, rain is coming",
+   "concepts": "tool calling, schemas, errors and retries, voice and language, offline use",
+   "repo_folder": "m2-monsoon-farmer",
+   "visual_world": {
+    "icons": [
+     "sprout",
+     "cloud-rain",
+     "droplets",
+     "radio-tower",
+     "smartphone",
+     "mic",
+     "indian-rupee"
+    ],
+    "colours": {
+     "main": "green",
+     "accent": "blue",
+     "alert": "amber"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "tool calling: the model asks, your code acts",
+     "adds_to_diagram": "farmer, phone, model, weather tool",
+     "marker": "M2·E1",
+     "date": "2026-12-22"
+    },
+    {
+     "episode": 2,
+     "concept": "tool schemas: the model only sees what you describe",
+     "adds_to_diagram": "soil sensor and market price, each with a description",
+     "marker": "M2·E2",
+     "date": "2026-12-24"
+    },
+    {
+     "episode": 3,
+     "concept": "voice and regional-language input and output",
+     "adds_to_diagram": "mic and speaker around the same agent",
+     "marker": "M2·E3",
+     "date": "2026-12-25"
+    },
+    {
+     "episode": 4,
+     "concept": "tool errors and retries",
+     "adds_to_diagram": "the soil sensor goes offline; retry, then tell the model",
+     "marker": "M2·E4",
+     "date": "2026-12-27"
+    },
+    {
+     "episode": 5,
+     "concept": "working offline and on low bandwidth",
+     "adds_to_diagram": "saved forecast with its time, short text reply",
+     "marker": "M2·E5",
+     "date": "2026-12-29"
+    },
+    {
+     "episode": 6,
+     "concept": "combining tool results into one honest answer",
+     "adds_to_diagram": "the full loop, ending in 'don't irrigate'",
+     "marker": "M2·E6",
+     "date": "2026-12-30"
+    }
+   ],
+   "weekly_video": "I build m2-monsoon-farmer end to end (recorded by the owner)"
+  },
+  {
+   "module": 3,
+   "title": "The Archaeologist's Notebook",
+   "field": "History and archaeology",
+   "playlist": "M3 · The Archaeologist's Notebook",
+   "mission": "Answer questions over thousands of field notes, photos and inscriptions",
+   "constraint": "No context window holds the whole archive",
+   "twist": "The agent links two finds recorded 3 years apart",
+   "concepts": "context limits, RAG, memory, knowledge graphs, citing sources, forgetting",
+   "repo_folder": "m3-dig-notebook",
+   "visual_world": {
+    "icons": [
+     "notebook-pen",
+     "pickaxe",
+     "landmark",
+     "scroll-text",
+     "map-pin",
+     "share-2"
+    ],
+    "colours": {
+     "main": "amber",
+     "accent": "violet",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "context window limits",
+     "adds_to_diagram": "a pile of notes that doesn't fit",
+     "marker": "M3·E1",
+     "date": "2027-01-01"
+    },
+    {
+     "episode": 2,
+     "concept": "RAG: fetch only the notes that matter",
+     "adds_to_diagram": "search between the question and the model",
+     "marker": "M3·E2",
+     "date": "2027-01-03"
+    },
+    {
+     "episode": 3,
+     "concept": "long-term memory across seasons",
+     "adds_to_diagram": "a memory store the agent writes to",
+     "marker": "M3·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "knowledge graphs: connecting finds",
+     "adds_to_diagram": "links between finds, places and dates",
+     "marker": "M3·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "always cite the source note",
+     "adds_to_diagram": "every answer points at its note",
+     "marker": "M3·E5",
+     "date": null
+    },
+    {
+     "episode": 6,
+     "concept": "deciding what to forget",
+     "adds_to_diagram": "old and wrong notes retired",
+     "marker": "M3·E6",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m3-dig-notebook end to end (recorded by the owner)"
+  },
+  {
+   "module": 4,
+   "title": "Mission Control",
+   "field": "Space and Earth observation",
+   "playlist": "M4 · Mission Control",
+   "mission": "Plan imaging for one satellite while the world changes",
+   "constraint": "Limited passes, clouds, and a flood that starts mid-plan",
+   "twist": "The plan breaks on screen and the agent rebuilds it",
+   "concepts": "plan-and-execute, re-planning, constraints, step limits",
+   "repo_folder": "m4-mission-control",
+   "visual_world": {
+    "icons": [
+     "satellite",
+     "orbit",
+     "cloud",
+     "waves",
+     "map-pin",
+     "timer"
+    ],
+    "colours": {
+     "main": "blue",
+     "accent": "violet",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "plan-and-execute",
+     "adds_to_diagram": "targets, passes, a plan",
+     "marker": "M4·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "planning inside constraints",
+     "adds_to_diagram": "cloud cover and pass limits",
+     "marker": "M4·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "re-planning when the world changes",
+     "adds_to_diagram": "the flood arrives, the plan is rebuilt",
+     "marker": "M4·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "step limits",
+     "adds_to_diagram": "a counter that stops endless planning",
+     "marker": "M4·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "knowing when to stop",
+     "adds_to_diagram": "a 'good enough' check",
+     "marker": "M4·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m4-mission-control end to end (recorded by the owner)"
+  },
+  {
+   "module": 5,
+   "title": "8 PM Rush",
+   "field": "Cloud kitchen and food delivery",
+   "playlist": "M5 · 8 PM Rush",
+   "mission": "Run a rush hour with several small agents",
+   "constraint": "60 orders, 3 cooks, 2 riders, one ingredient running out",
+   "twist": "The order agent and the inventory agent argue over the last paneer",
+   "concepts": "orchestrator-workers, handoffs, shared state, disagreement, overkill",
+   "repo_folder": "m5-kitchen-brigade",
+   "visual_world": {
+    "icons": [
+     "chef-hat",
+     "soup",
+     "bike",
+     "clipboard-list",
+     "box",
+     "timer"
+    ],
+    "colours": {
+     "main": "amber",
+     "accent": "teal",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "orchestrator and workers",
+     "adds_to_diagram": "a head agent and 4 helpers",
+     "marker": "M5·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "handoffs between agents",
+     "adds_to_diagram": "an order passed from agent to agent",
+     "marker": "M5·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "shared state",
+     "adds_to_diagram": "one stock board everybody reads",
+     "marker": "M5·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "when agents disagree",
+     "adds_to_diagram": "two agents want the last paneer",
+     "marker": "M5·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "when multi-agent is overkill",
+     "adds_to_diagram": "the same job with one agent",
+     "marker": "M5·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m5-kitchen-brigade end to end (recorded by the owner)"
+  },
+  {
+   "module": 6,
+   "title": "The Indie Artist's Manager",
+   "field": "Music and the creator economy",
+   "playlist": "M6 · The Indie Artist's Manager",
+   "mission": "Connect an agent to an artist's scattered tools",
+   "constraint": "The artist's work is split across 6 apps",
+   "twist": "We build a tiny MCP server and the agent uses it at once",
+   "concepts": "MCP servers, tools, resources, auth, local vs remote",
+   "repo_folder": "m6-artist-manager-mcp",
+   "visual_world": {
+    "icons": [
+     "guitar",
+     "music",
+     "calendar-check",
+     "mail",
+     "wallet",
+     "plug"
+    ],
+    "colours": {
+     "main": "violet",
+     "accent": "teal",
+     "alert": "amber"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "what MCP solves",
+     "adds_to_diagram": "6 apps, one connector",
+     "marker": "M6·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "servers, tools and resources",
+     "adds_to_diagram": "the inside of one server",
+     "marker": "M6·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "build your own MCP server",
+     "adds_to_diagram": "the calendar and gig-list server",
+     "marker": "M6·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "auth and permissions",
+     "adds_to_diagram": "a key on each connection",
+     "marker": "M6·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "local vs remote servers",
+     "adds_to_diagram": "the same server in two places",
+     "marker": "M6·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m6-artist-manager-mcp end to end (recorded by the owner)"
+  },
+  {
+   "module": 7,
+   "title": "Grandma's Home Assistant",
+   "field": "Elder care at home (non-medical)",
+   "playlist": "M7 · Grandma's Home Assistant",
+   "mission": "Help at home without being tricked into harm",
+   "constraint": "It can lock doors, call family and order groceries, and a spam SMS tries to trick it",
+   "twist": "The scam message almost works, then the guardrail catches it",
+   "concepts": "prompt injection, permissions, approval, refusing, audit logs",
+   "repo_folder": "m7-safe-home",
+   "visual_world": {
+    "icons": [
+     "house",
+     "lock",
+     "phone",
+     "shopping-cart",
+     "shield-check",
+     "message-square-warning"
+    ],
+    "colours": {
+     "main": "teal",
+     "accent": "blue",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "prompt injection",
+     "adds_to_diagram": "a spam SMS enters the agent's view",
+     "marker": "M7·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "permission tiers",
+     "adds_to_diagram": "safe, ask-first and never actions",
+     "marker": "M7·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "human-in-the-loop approval",
+     "adds_to_diagram": "family approves risky steps",
+     "marker": "M7·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "refusing when unsure",
+     "adds_to_diagram": "an 'I'm not sure' path",
+     "marker": "M7·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "audit logs",
+     "adds_to_diagram": "a record of every action",
+     "marker": "M7·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m7-safe-home end to end (recorded by the owner)"
+  },
+  {
+   "module": 8,
+   "title": "Objection, Your Honour",
+   "field": "Law",
+   "playlist": "M8 · Objection, Your Honour",
+   "mission": "Check every case citation before it reaches the judge",
+   "constraint": "AI tools have invented case citations",
+   "twist": "The agent catches its own fake citation",
+   "concepts": "hallucination, source checks, eval sets, LLM-as-judge, tracing",
+   "repo_folder": "m8-citation-checker",
+   "visual_world": {
+    "icons": [
+     "scale",
+     "gavel",
+     "book-open",
+     "search",
+     "badge-check",
+     "scroll-text"
+    ],
+    "colours": {
+     "main": "slate",
+     "accent": "amber",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "why models invent citations",
+     "adds_to_diagram": "a draft with one case that doesn't exist",
+     "marker": "M8·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "checking claims against a source",
+     "adds_to_diagram": "a case-law lookup",
+     "marker": "M8·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "building an eval set",
+     "adds_to_diagram": "20 known-good and known-bad citations",
+     "marker": "M8·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "LLM-as-judge and its limits",
+     "adds_to_diagram": "a second model grades, a human spot-checks",
+     "marker": "M8·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "tracing a run",
+     "adds_to_diagram": "every step on a timeline",
+     "marker": "M8·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m8-citation-checker end to end (recorded by the owner)"
+  },
+  {
+   "module": 9,
+   "title": "Flood Night",
+   "field": "Disaster response",
+   "playlist": "M9 · Flood Night",
+   "mission": "Triage a flood of SOS messages without falling over",
+   "constraint": "10,000 messages in 3 hours, duplicates, and the internet dropping",
+   "twist": "The agent stays calm when traffic spikes 50 times",
+   "concepts": "queues, cost, latency, rate limits, fallbacks, monitoring",
+   "repo_folder": "m9-flood-desk",
+   "visual_world": {
+    "icons": [
+     "siren",
+     "life-buoy",
+     "waves",
+     "activity",
+     "server",
+     "gauge"
+    ],
+    "colours": {
+     "main": "blue",
+     "accent": "amber",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "queues",
+     "adds_to_diagram": "messages wait their turn",
+     "marker": "M9·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "removing duplicates and triage",
+     "adds_to_diagram": "many messages, one incident",
+     "marker": "M9·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "cost and time per task",
+     "adds_to_diagram": "a meter on every message",
+     "marker": "M9·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "rate limits and fallbacks",
+     "adds_to_diagram": "a second path when the first is full",
+     "marker": "M9·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "monitoring",
+     "adds_to_diagram": "a dashboard and an alarm",
+     "marker": "M9·E5",
+     "date": null
+    },
+    {
+     "episode": 6,
+     "concept": "degrading gracefully",
+     "adds_to_diagram": "a simpler mode that keeps working",
+     "marker": "M9·E6",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m9-flood-desk end to end (recorded by the owner)"
+  },
+  {
+   "module": 10,
+   "title": "The Tea-Estate Drone",
+   "field": "Physical world and robotics",
+   "playlist": "M10 · The Tea-Estate Drone",
+   "mission": "Plan a pest survey with a drone, inside safety limits",
+   "constraint": "A real-world action can't be undone",
+   "twist": "The simulation fails in a way that would have crashed the drone",
+   "concepts": "perceive-decide-act, safety envelopes, simulation, human takeover",
+   "repo_folder": "m10-drone-sim",
+   "visual_world": {
+    "icons": [
+     "navigation",
+     "leaf",
+     "trees",
+     "route",
+     "shield-check",
+     "radio-tower"
+    ],
+    "colours": {
+     "main": "teal",
+     "accent": "green",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "perceive, decide, act",
+     "adds_to_diagram": "drone, camera, model",
+     "marker": "M10·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "safety envelopes",
+     "adds_to_diagram": "limits the model can't cross",
+     "marker": "M10·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "simulate before you fly",
+     "adds_to_diagram": "a copy of the estate",
+     "marker": "M10·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "when a human must take over",
+     "adds_to_diagram": "a takeover switch",
+     "marker": "M10·E4",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m10-drone-sim end to end (recorded by the owner)"
+  },
+  {
+   "module": 11,
+   "title": "Capstone: AI for Earth",
+   "field": "Climate and wildfire",
+   "playlist": "M11 · Capstone: AI for Earth",
+   "mission": "Detect, explain and alert on wildfires from satellite data",
+   "constraint": "Live data and real stakes",
+   "twist": "Built on the owner's own NASA Space Apps work (MODIS/VIIRS fires)",
+   "concepts": "tools, memory, planning, MCP, multi-agent, guardrails, evals, production",
+   "repo_folder": "m11-wildfire-watch",
+   "visual_world": {
+    "icons": [
+     "flame",
+     "satellite",
+     "earth",
+     "bell",
+     "search",
+     "shield-check"
+    ],
+    "colours": {
+     "main": "rose",
+     "accent": "amber",
+     "alert": "rose"
+    },
+    "base": "shared dark background, fonts and end card (config/brand.yaml)"
+   },
+   "episodes": [
+    {
+     "episode": 1,
+     "concept": "the whole system on one page",
+     "adds_to_diagram": "every module's part, connected",
+     "marker": "M11·E1",
+     "date": null
+    },
+    {
+     "episode": 2,
+     "concept": "tools and planning on live fire data",
+     "adds_to_diagram": "NASA FIRMS feeding a plan",
+     "marker": "M11·E2",
+     "date": null
+    },
+    {
+     "episode": 3,
+     "concept": "memory: is this fire new?",
+     "adds_to_diagram": "past detections",
+     "marker": "M11·E3",
+     "date": null
+    },
+    {
+     "episode": 4,
+     "concept": "guardrails before an alert",
+     "adds_to_diagram": "a person approves the alert",
+     "marker": "M11·E4",
+     "date": null
+    },
+    {
+     "episode": 5,
+     "concept": "evals and running it for real",
+     "adds_to_diagram": "tests, cost and monitoring",
+     "marker": "M11·E5",
+     "date": null
+    }
+   ],
+   "weekly_video": "I build m11-wildfire-watch end to end (recorded by the owner)"
+  }
+ ],
+ "recurring_formats": [
+  {
+   "id": "agent-or-not",
+   "name": "Agent or Not?",
+   "what": "a job from any field; viewers decide before the answer",
+   "playlist": "Agent or Not?"
+  },
+  {
+   "id": "steal-this-agent",
+   "name": "Steal This Agent",
+   "what": "a business idea in one field, the architecture in 60 s, and the one hard part",
+   "playlist": "Steal This Agent"
+  },
+  {
+   "id": "agent-vs-agent",
+   "name": "Agent vs Agent",
+   "what": "two agents negotiate or compete; teaches A2A and incentives",
+   "playlist": "Agent vs Agent"
+  },
+  {
+   "id": "agent-clinic",
+   "name": "Agent Clinic",
+   "what": "a failure from the current module's field, diagnosed and fixed",
+   "playlist": "Agent Clinic"
+  },
+  {
+   "id": "lab-notes",
+   "name": "Lab notes",
+   "what": "a new paper or release, only through what it changes for a builder; max 1 a week",
+   "playlist": "Lab notes"
+  }
+ ],
+ "rotation": [
+  "never two of the same recurring format in a row",
+  "at least 4 of every 7 days are module episodes",
+  "Lab notes at most once a week",
+  "a recurring episode borrows a field not used yet (Agent Clinic uses the current module's field)"
+ ],
+ "fields_used_by_formats": [
+  "Property management",
+  "Second-hand vehicles",
+  "Workplace email",
+  "School administration"
+ ]
+}

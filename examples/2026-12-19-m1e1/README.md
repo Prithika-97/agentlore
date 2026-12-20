@@ -1,37 +1,45 @@
-# M1·E1 · Chatbot, workflow or agent? (the refund case)
+# M1·E1: refund as workflow vs agent
 
-**The problem.** Your refund bot tells a customer "please contact support". They wanted a refund on an order that
-shipped yesterday. A chatbot can only write text: it can't open the order, check the policy or issue the refund.
-
-**The fix.** Give the system access to the store's tools, and decide **who picks the next step**:
-
-- **Workflow:** your code runs fixed steps (find the order → check the policy → issue the refund).
-- **Agent:** the model decides the next step, calls a tool, looks at the result, and decides again until it's done.
-
-**Takeaway.** Fixed steps: use a workflow. Steps you can't predict: that's where an agent earns its place, and that
-freedom costs time and money on every request.
-
-![workflow vs agent](diagram.png)
-
-## Run it
+A chatbot can only reply with text. To actually refund, the system needs three tools:
+`find_order`, `check_policy`, `issue_refund`. The difference between a workflow and an agent is
+**who decides which tool runs next**.
 
 ```
-python refund.py
+workflow:  code   -> find_order -> check_policy -> issue_refund
+agent:     model  -> pick tool -> run -> look at result -> pick again ... -> answer
 ```
 
-Python 3.9+ only. No API key and no network: the "model" is a small rule-based stand-in (`MockModel`), so this runs
-for free. In a real agent, `MockModel.next_step` would be one LLM call with the three tools described to it.
+![diagram](diagram.png)
 
-What you'll see: the workflow and the agent reach the same answer for order A100, because the steps are fixed.
-That's the point. When you can write the steps down in advance, a workflow is simpler, cheaper and easier to test.
+## Run
+
+```bash
+python refund.py                 # both modes, all demo orders
+python refund.py --mode agent -v # agent with step trace
+python -m unittest -v
+```
+
+```
+workflow A100: Refunded 59.00 for the headphones.
+agent    A100: Refunded 59.00 for the headphones.
+workflow A101: Outside the 30-day window (45 days).
+agent    A101: Outside the refund window, passing you to a human.
+```
+
+Same result for both, because the steps never change. That's the case for a workflow.
+
+## Code
+
+- `Store` holds the three tools. Both paths call the same functions.
+- `refund_workflow` hard-codes the order of calls.
+- `refund_agent` is the loop: ask the model for a `Step`, run it, append to `history`, repeat.
+  Guards: `max_steps`, and the model can't call a tool that isn't registered.
+- `RuleModel` is a fake LLM. Anything with `next_step(order_id, history) -> Step` plugs in.
 
 ## Files
 
-| File | What |
+| file | |
 |---|---|
-| `refund.py` | workflow vs agent for the same refund request (teaching example, fictional store) |
-| `diagram.mmd` | the diagram's Mermaid source |
-| `diagram.png` | the diagram |
-
-Source for the definitions: Anthropic, "Building effective agents" (Dec 2024),
-https://www.anthropic.com/engineering/building-effective-agents. The store is a fictional example.
+| `refund.py` | workflow, agent loop, CLI |
+| `test_refund.py` | both paths + step limit + unknown tool |
+| `diagram.mmd` / `.png` | the diagram from the video |

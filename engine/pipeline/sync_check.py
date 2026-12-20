@@ -18,7 +18,7 @@ import sys
 import numpy as np
 
 NUM = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7}
-LISTY = r"(options|reasons|ways|steps|things|types|kinds|mistakes|rules|questions|parts|layers|patterns|choices|levels|tools|signs|problems|fixes)"
+LISTY = r"(options|reasons|ways|steps|things|types|kinds|mistakes|rules|questions|parts|layers|patterns|choices|levels|tools|signs|problems|fixes|jobs)"
 STOP = set("a an the of to in on at for and or but is are be it its it's this that your you my our their with from by as if so not no can can't "
            "just only what who how why when where which then than too very do does did has have had will would should could".split())
 

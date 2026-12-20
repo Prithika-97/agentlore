@@ -1,0 +1,8 @@
+flowchart TB
+  Q{"Are the steps the same every time?"}
+  Q -->|"yes"| W["Build a workflow"]
+  Q -->|"no, you can't predict them"| A["Consider an agent"]
+  W --> W1["Your code: find order → check policy → refund"]
+  W1 --> W2["Predictable · cheaper and faster · easy to test"]
+  A --> A1["Model: look → decide → look again"]
+  A1 --> A2["Handles messy requests · more model calls · errors can compound"]

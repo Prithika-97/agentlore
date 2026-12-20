@@ -4,10 +4,10 @@ description: Lean daily research: what's new in agentic AI in the last 48 h, the
 
 Daily research for agentlore (keep it lean: the owner's Claude Pro limits). Today's date in IST: use the system date.
 
-1. Run the **trend-researcher** agent in **daily** mode (about 8 searches, top 5 topics) ->
+1. Run the **trend-researcher** agent in **daily** mode (about 8 searches: examples and sources for the
+   current module's field, plus Lab-notes candidates) ->
    `state/research/<today>/trends.json` + `trends.md`.
-2. Run the **curriculum-architect** agent: keep the calendar 14 days ahead, using today's topics only where they
-   beat what is already planned; never touch items past `planned`.
+2. Run the **curriculum-architect** agent: keep the calendar 14 days ahead, following `state/series_map.json` (v4); never touch items past `planned`.
 3. Write a 5-line summary to `state/logs/research-<today>.log` and print it: new topics, calendar changes, anything
    that needs the owner.
 

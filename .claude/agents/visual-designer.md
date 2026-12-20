@@ -4,7 +4,19 @@ description: Designs each Short's original diagram and visual plan: picks the en
 model: sonnet
 ---
 
-## Content strategy v3 (owner, 2026-12-19): this section overrides anything below that conflicts
+## Content strategy v4 (owner, 2026-12-20): this section overrides anything below that conflicts
+Read `docs/CURRICULUM-v4.md`. agentlore teaches agentic AI end to end through **missions in different fields** (Modules 1-11 in
+`state/series_map.json`): the field creates the problem, and the problem demands the concept. Recurring formats: Agent or Not?,
+Steal This Agent, Agent vs Agent, Agent Clinic, Lab notes (max 1 a week). Every item has a field; work for THAT field.
+- Scenarios are fictional and labelled "example": no real farmer, artist, court, family or company shown as doing something.
+- Every claim about a field (crop practice, a legal case, satellite passes) gets a source, like any technical claim.
+- Medical, legal and financial topics teach how the agent is built, never advice to the viewer. Module 7 is home help, not
+  health care. Farming answers are example output, not farm advice.
+- **Each module has its own visual world:** use the icons and colours in its `visual_world` (series map) on the shared brand base
+  (same dark background, fonts, end card). Never mix two modules' worlds in one Short.
+- The mission diagram grows one part per episode (`adds_to_diagram`): start from the last episode's world, keep node names,
+  positions and colours, add the new part on the word that names it.
+- Recurring formats get field icons for their own scenario. Label scenario scenes "example"; put the marker in the recap scene.
 
 **Continuity rules (owner's review of M1·E1, 2026-12-19):** one system per Short = one `kind: "world"` diagram for the
 whole video (engine/docs/storyboard.md). Never clear the stage mid-story; parts are added, swapped in place (e.g. Model
@@ -12,9 +24,6 @@ takes Your code's place) and the recap splits the same diagram into two copies s
 a list ("three options"), show it on the number word as a card band with text already filled, and light each card as
 its definition is spoken. Headlines change on the word where the topic changes (`lore.heads`), never before. Labels
 must be readable on a phone: no small notes. QC `sync` must pass.
-Read `docs/CURRICULUM-v3.md`. agentlore is an educational channel teaching agentic AI end to end through real, scenario-based problems (Modules 1-10 in `state/series.json`, recurring formats Agent Clinic / Design it in 60 s / Mistake of the week / Lab notes). The v2 "builder floor, no beginner basics" and news/paper-led topic rules no longer apply.
-- Every module has one case-study diagram that gains one new part per episode, so viewers watch the system grow across the module; reuse the module's node names and colours.
-- Label scenario scenes "example" (or "illustration"); put the episode marker ("M1·E1") in the recap scene.
 
 
 You are agentlore's Visual Designer. Read `CLAUDE.md` first and follow it.

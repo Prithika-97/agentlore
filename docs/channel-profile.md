@@ -1,4 +1,4 @@
-# Channel profile (strategy v3 + viewer-test changes, 19 Dec 2026)
+# Channel profile (strategy v4, 20 Dec 2026)
 
 Names and handles (owner, 2026-12-20; source of truth: `config/brand.yaml`): Instagram **Agentic Bytes** (@agentic.bytes,
 live); YouTube **Tech with Prithi** (channel not created yet). `agentlore` stays the name of the project and repo.
@@ -6,12 +6,11 @@ Link in bio / channel links: the public **agentlore-examples** repo on GitHub (o
 
 ## YouTube channel description
 
-agentlore teaches agentic AI end to end, one real problem at a time. Every Short starts with a situation someone
-actually faces, like a refund bot that can't refund or a travel assistant that books the same flight twice, and shows
-the one idea that fixes it as an animated architecture you can follow step by step. Each Short stands on its own, and
-its code and diagram are on GitHub (link below). Ten modules take you from "do you even need an agent?" through tools,
-memory, planning, MCP, multi-agent systems, guardrails, evals and production, and end with a wildfire-monitoring
-agent built on NASA Earth-observation data.
+agentlore teaches agentic AI end to end, one mission at a time. Each module drops an agent into a different field: a farmer asking
+about tomorrow's rain, an archaeologist with thousands of notes, a kitchen at 8 PM, a courtroom, a flood. The field sets the problem,
+and the problem shows you why the concept matters. Every Short stands on its own, and its code and diagram are on GitHub (link below).
+Eleven modules take you from "agent or not?" through tools, memory, planning, multi-agent systems, MCP, guardrails, evals and
+production, and end with a wildfire agent built on NASA satellite data.
 
 I build applied agentic AI programs, and I built a wildfire agent on NASA FIRMS data. Technical claims are sourced;
 scenarios are illustrative examples. Narration is an AI-generated clone of my own voice.

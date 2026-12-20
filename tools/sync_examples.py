@@ -1,7 +1,9 @@
 """Copy approved examples from this (private) repo into the public agentlore-examples repo, then commit and push.
 
 Usage:  python tools/sync_examples.py 2026-12-19-m1e1 [more folders...] [--push]
-Only folders under examples/ are copied. Nothing else from this repo ever goes to the public repo.
+Only folders under examples/ are copied, into episodes/ of the public repo. Nothing else from this repo ever goes there.
+Stops if the public repo has uncommitted changes, so edits made there are never overwritten. Add the episode's row to the
+public README.md and the module's EPISODES.md by hand.
 Before pushing: the pre-commit hook runs on the commit, and gitleaks scans the whole public repo; any hit stops the push.
 Commits use the owner's GitHub noreply email, never a personal address.
 """
@@ -22,18 +24,9 @@ def git(*a):
     return subprocess.run(["git", "-C", str(PUBLIC), *a], check=True, capture_output=True, text=True).stdout
 
 
-def index():
-    rows = []
-    for d in sorted((PUBLIC / "examples").iterdir()):
-        readme = d / "README.md"
-        if readme.exists():
-            title = readme.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
-            rows.append(f"| [{d.name}](examples/{d.name}/) | {title} |")
-    head = (PUBLIC / "README.md").read_text(encoding="utf-8").split("<!-- episodes -->")[0]
-    (PUBLIC / "README.md").write_text(head + "<!-- episodes -->\n\n| Folder | Episode |\n|---|---|\n" + "\n".join(rows) + "\n", encoding="utf-8")
-
-
 def main(names, push):
+    if git("status", "--porcelain").strip():
+        sys.exit("the public repo has uncommitted changes; commit or review them first")
     for name in names:
         src = MAIN / "examples" / name
         if not src.is_dir():
@@ -41,11 +34,14 @@ def main(names, push):
         bad = [p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file() and BLOCK.search(p.relative_to(src).as_posix())]
         if bad:
             sys.exit(f"blocked files in {name}: {bad}")
-        dst = PUBLIC / "examples" / name
+        dst = PUBLIC / "episodes" / name
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    index()
+    readme = (PUBLIC / "README.md").read_text(encoding="utf-8")
+    missing = [n for n in names if f"episodes/{n}/" not in readme]
+    if missing:
+        print("not listed in the public README yet:", missing)
     git("add", "-A")
     if not git("status", "--porcelain").strip():
         print("nothing new"); return

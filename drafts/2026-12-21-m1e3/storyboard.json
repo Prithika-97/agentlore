@@ -1,0 +1,658 @@
+{
+ "title": "Agent or Not? 5 jobs, 5 fields",
+ "slug": "2026-12-21-m1e3",
+ "topic": "Agent or Not? Five jobs from five fields, one test (M1·E3)",
+ "hook_pattern": "challenge",
+ "region": "global",
+ "style_hint": "lore-map",
+ "hook_candidates": {
+  "en": [
+   {
+    "hook": "Here are five jobs, and only one of them really needs an AI agent.",
+    "format": "challenge",
+    "fit": 9
+   },
+   {
+    "hook": "Would you build an agent to water a field?",
+    "format": "question",
+    "fit": 8
+   },
+   {
+    "hook": "Most of the agents people want to build are really workflows.",
+    "format": "contrarian",
+    "fit": 6
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "narration": {
+    "en": "Here are five jobs, and only one of them really needs an AI agent. Can you spot it?"
+   },
+   "headline": {
+    "en": "Here are *five jobs*"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": 0,
+      "text": "Here are *five jobs*"
+     },
+     {
+      "cue": "only",
+      "text": "Only *one* needs an AI agent"
+     },
+     {
+      "cue": "Can",
+      "text": "Can you *spot* it?"
+     }
+    ],
+    "steps": [
+     {
+      "cue": 0,
+      "show": [
+       "fixed",
+       "agent"
+      ]
+     },
+     {
+      "cue": "five",
+      "band": {
+       "h": 160,
+       "items": [
+        {
+         "n": 1,
+         "label": "Water",
+         "c": "blue"
+        },
+        {
+         "n": 2,
+         "label": "Cricket",
+         "c": "teal"
+        },
+        {
+         "n": 3,
+         "label": "Fires",
+         "c": "rose"
+        },
+        {
+         "n": 4,
+         "label": "Table",
+         "c": "violet"
+        },
+        {
+         "n": 5,
+         "label": "Wedding",
+         "c": "amber"
+        }
+       ]
+      }
+     },
+     {
+      "cue": "only",
+      "focus": [
+       "agent"
+      ]
+     },
+     {
+      "cue": "Can",
+      "focus": null
+     }
+    ],
+    "world": {
+     "nodes": [
+      {
+       "id": "water",
+       "label": "Field timer",
+       "icon": "timer",
+       "x": 0,
+       "y": 0,
+       "c": "blue",
+       "r": 85
+      },
+      {
+       "id": "cricket",
+       "label": "Cricket",
+       "icon": "trophy",
+       "x": 310,
+       "y": 0,
+       "c": "teal",
+       "r": 85
+      },
+      {
+       "id": "fire",
+       "label": "Wildfire",
+       "icon": "flame",
+       "x": 620,
+       "y": 0,
+       "c": "rose",
+       "r": 85
+      },
+      {
+       "id": "table",
+       "label": "Table",
+       "icon": "utensils",
+       "x": 0,
+       "y": 330,
+       "c": "violet",
+       "r": 85
+      },
+      {
+       "id": "wedding",
+       "label": "Wedding",
+       "icon": "gem",
+       "x": 880,
+       "y": 330,
+       "c": "amber",
+       "r": 85
+      },
+      {
+       "id": "fixed",
+       "label": "Fixed steps",
+       "icon": "list-ordered",
+       "x": 310,
+       "y": 660,
+       "c": "green",
+       "r": 95
+      },
+      {
+       "id": "agent",
+       "label": "Agent",
+       "icon": "brain",
+       "x": 800,
+       "y": 660,
+       "c": "amber",
+       "r": 95
+      }
+     ],
+     "edges": [
+      {
+       "from": "water",
+       "to": "fixed",
+       "c": "green",
+       "bend": 0.12
+      },
+      {
+       "from": "cricket",
+       "to": "fixed",
+       "c": "green",
+       "bend": 0.0
+      },
+      {
+       "from": "fire",
+       "to": "fixed",
+       "c": "green",
+       "bend": 0.12
+      },
+      {
+       "from": "table",
+       "to": "fixed",
+       "c": "green",
+       "bend": 0.12
+      },
+      {
+       "from": "wedding",
+       "to": "agent",
+       "c": "amber",
+       "bend": 0.0
+      }
+     ],
+     "badges": [
+      {
+       "id": "water!v",
+       "node": "water",
+       "icon": "x",
+       "c": "rose"
+      },
+      {
+       "id": "cricket!v",
+       "node": "cricket",
+       "icon": "x",
+       "c": "rose"
+      },
+      {
+       "id": "fire!v",
+       "node": "fire",
+       "icon": "x",
+       "c": "rose"
+      },
+      {
+       "id": "table!v",
+       "node": "table",
+       "icon": "x",
+       "c": "rose"
+      },
+      {
+       "id": "wedding!v",
+       "node": "wedding",
+       "icon": "check",
+       "c": "amber"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "test",
+   "role": "problem",
+   "narration": {
+    "en": "Use this test for each job: can you write down every step in advance? If you can, you don't need an agent."
+   },
+   "headline": {
+    "en": "Use this *test* for each job"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "test",
+      "text": "Use this *test* for each job"
+     },
+     {
+      "cue": "can",
+      "text": "Can you *write down* every step?"
+     },
+     {
+      "cue": "don't",
+      "text": "You don't *need* an agent"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "write",
+      "focus": [
+       "fixed"
+      ]
+     },
+     {
+      "cue": "If",
+      "focus": [
+       "fixed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "water",
+   "role": "payoff",
+   "narration": {
+    "en": "Job one is watering a field at six every morning. The time never changes, so a simple timer can do it, without any AI."
+   },
+   "headline": {
+    "en": "Job 1 is *watering* a field at six"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "blue",
+    "heads": [
+     {
+      "cue": "Job",
+      "text": "Job 1 is *watering* a field at six"
+     },
+     {
+      "cue": "simple",
+      "text": "A simple *timer* can do it"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Job",
+      "active": 0,
+      "show": [
+       "water"
+      ],
+      "focus": [
+       "water"
+      ]
+     },
+     {
+      "cue": "timer",
+      "show": [
+       "water>fixed",
+       "water!v"
+      ],
+      "focus": [
+       "water",
+       "fixed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cricket",
+   "role": "payoff",
+   "narration": {
+    "en": "Job two is sending cricket score updates. When a wicket falls, the bot sends you a message. The steps are always the same, so that's a workflow."
+   },
+   "headline": {
+    "en": "Job 2 is sending *cricket* updates"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "teal",
+    "heads": [
+     {
+      "cue": "Job",
+      "text": "Job 2 is sending *cricket* updates"
+     },
+     {
+      "cue": "wicket",
+      "text": "A *wicket* falls, the bot sends a message"
+     },
+     {
+      "cue": "steps",
+      "text": "The steps are always the *same*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Job",
+      "active": 1,
+      "show": [
+       "cricket"
+      ],
+      "focus": [
+       "cricket"
+      ]
+     },
+     {
+      "cue": "workflow",
+      "show": [
+       "cricket>fixed",
+       "cricket!v"
+      ],
+      "focus": [
+       "cricket",
+       "fixed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fire",
+   "role": "payoff",
+   "narration": {
+    "en": "Job three is spotting wildfires from space. A satellite passes over, an algorithm checks the data for heat, and an alert goes out. It sounds like an agent, but the steps are fixed, so it's a workflow too."
+   },
+   "headline": {
+    "en": "Job 3 is spotting *wildfires* from space"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "rose",
+    "heads": [
+     {
+      "cue": "Job",
+      "text": "Job 3 is spotting *wildfires* from space"
+     },
+     {
+      "cue": "satellite",
+      "text": "A *satellite* passes over"
+     },
+     {
+      "cue": "checks",
+      "text": "Then it *checks* the data for heat"
+     },
+     {
+      "cue": "sounds",
+      "text": "It *sounds* like an agent"
+     },
+     {
+      "cue": "but",
+      "text": "The steps are *fixed*"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Job",
+      "active": 2,
+      "show": [
+       "fire"
+      ],
+      "focus": [
+       "fire"
+      ]
+     },
+     {
+      "cue": "fixed",
+      "show": [
+       "fire>fixed",
+       "fire!v"
+      ],
+      "focus": [
+       "fire",
+       "fixed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "table",
+   "role": "payoff",
+   "narration": {
+    "en": "Job four is booking a restaurant table. The bot checks for a free table, then it confirms yours or offers another time. That's a workflow again."
+   },
+   "headline": {
+    "en": "Job 4 is booking a *restaurant* table"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "violet",
+    "heads": [
+     {
+      "cue": "Job",
+      "text": "Job 4 is booking a *restaurant* table"
+     },
+     {
+      "cue": "checks",
+      "text": "First it *checks* for a free table"
+     },
+     {
+      "cue": "That's",
+      "text": "That's a *workflow* again"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Job",
+      "active": 3,
+      "show": [
+       "table"
+      ],
+      "focus": [
+       "table"
+      ]
+     },
+     {
+      "cue": "workflow",
+      "show": [
+       "table>fixed",
+       "table!v"
+      ],
+      "focus": [
+       "table",
+       "fixed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wedding",
+   "role": "payoff",
+   "narration": {
+    "en": "Job five is planning a wedding. The caterer cancels, the guest list grows, and the budget changes. You can't write those steps down in advance, so this is the one that needs an agent."
+   },
+   "headline": {
+    "en": "Job 5 is planning a *wedding*"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "amber",
+    "heads": [
+     {
+      "cue": "Job",
+      "text": "Job 5 is planning a *wedding*"
+     },
+     {
+      "cue": "caterer",
+      "text": "The *caterer* cancels"
+     },
+     {
+      "cue": "guest",
+      "text": "The *guest* list grows"
+     },
+     {
+      "cue": "budget",
+      "text": "The *budget* changes"
+     },
+     {
+      "cue": "can't",
+      "text": "You can't *write* those steps down"
+     },
+     {
+      "cue": "one",
+      "text": "This is the *one* that needs an agent"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "Job",
+      "active": 4,
+      "show": [
+       "wedding"
+      ],
+      "focus": [
+       "wedding"
+      ]
+     },
+     {
+      "cue": "needs",
+      "show": [
+       "wedding>agent",
+       "wedding!v"
+      ],
+      "focus": [
+       "wedding",
+       "agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "role": "cta",
+   "narration": {
+    "en": "A common mistake is building an agent because the job sounds clever. So remember: look at the steps, not at how clever the job sounds. How many did you get right? Next episode: a farmer asks an agent, should I water my field tomorrow?"
+   },
+   "headline": {
+    "en": "A common *mistake*"
+   },
+   "icon": "brain",
+   "lore": {
+    "kind": "world",
+    "label": "example",
+    "source": "M1·E3",
+    "c": "green",
+    "heads": [
+     {
+      "cue": "common",
+      "text": "A common *mistake*"
+     },
+     {
+      "cue": "remember",
+      "text": "So *remember*"
+     },
+     {
+      "cue": "look",
+      "text": "Look at the *steps*, not at how clever it sounds"
+     },
+     {
+      "cue": "many",
+      "text": "How *many* did you get right?"
+     },
+     {
+      "cue": "Next",
+      "text": "*Next episode:* a farmer asks, should I water my field?"
+     }
+    ],
+    "steps": [
+     {
+      "cue": "A",
+      "band": null,
+      "focus": null
+     },
+     {
+      "cue": "look",
+      "take": [
+       {
+        "text": "You can write every step → *workflow*",
+        "c": "green"
+       }
+      ]
+     },
+     {
+      "cue": "not",
+      "take": [
+       {
+        "text": "You can write every step → *workflow*",
+        "c": "green"
+       },
+       {
+        "text": "You can't → consider an *agent*",
+        "c": "amber"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "instagram": {
+  "hook": "Here are five jobs from five fields. Only one of them really needs an AI agent.",
+  "teaches": [
+   "You'll learn one test for any job: can you write down every step in advance? If you can, you don't need an agent.",
+   "The five jobs: watering a field, cricket score updates, spotting wildfires, booking a table and planning a wedding.",
+   "How many did you get right? Tell me in the comments."
+  ],
+  "hashtags": [
+   "#agenticai",
+   "#aiagents",
+   "#llm",
+   "#aiengineering",
+   "#workflowautomation",
+   "#learnai"
+  ]
+ }
+}
