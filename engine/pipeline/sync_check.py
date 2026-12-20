@@ -1,14 +1,10 @@
-"""Narration-visual sync check (owner's review of M1·E1, 2026-12-19: "It's discontinuous").
+"""QC "sync": the picture follows the voice.
 
-Three rules, measured on the composite props (spoken word times) and the final video:
-  1. list promise: when the narration promises a list ("three options", "two reasons"), the visuals show a list of that
-     many items within 1 s of the number word (a world band, a split, a stat or a notes card), and every item of a
-     world band is lit at some point.
-  2. headline timing: a headline must not run ahead of the narration. When it appears, its first content word that the
-     scene speaks must be spoken within 0.6 s, and its *accent* words (if the scene speaks them) within 1.5 s.
-  3. blank stage: the stage (y 500-1270) is never empty for more than 1 s.
+    python pipeline/sync_check.py <final.mp4> <composite props.json>     # JSON
 
-Usage: python pipeline/sync_check.py <final.mp4> <composite props.json>  -> prints JSON
+  - list: a promised list shows on screen within 1 s of its number word, and every item lights up.
+  - headline: its first content word is spoken within 0.6 s, accent words within 1.5 s.
+  - blank: the stage (y 500-1270) is never empty for more than 1 s.
 """
 import json
 import re

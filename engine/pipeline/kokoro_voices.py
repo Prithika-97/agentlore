@@ -1,9 +1,8 @@
-"""Kokoro voices (local TTS): listen and choose the narrator. Runs in .venv-tts.
+"""List, test and choose the Kokoro narrator.
 
-  video.py kokoro-voices list                         voices in config/voices.json ("kokoro"), * = narrator
-  video.py kokoro-voices test [ID ...] [--text T]     render the same line in each voice -> output/voice-test/<ID>.wav,
-                                                      Whisper-check it like a real take (default: af_heart af_bella am_michael)
-  video.py kokoro-voices use ID                       make ID the narrator (config/voices.json kokoro.final)
+  video.py kokoro-voices list
+  video.py kokoro-voices test [ID ...] [--text T]     one line per voice, Whisper-checked, to output/voice-test/
+  video.py kokoro-voices use ID                       sets kokoro.final in config/voices.json
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import plat; plat.ensure_utf8()  # noqa: E401,E702
 import argparse

@@ -1,10 +1,8 @@
-"""The channel's brand facts, read from config/brand.yaml at the repo root (never hard-coded elsewhere).
+"""Brand facts from config/brand.yaml.
 
-load()                          the whole file as a dict ({} if it is missing: the engine then works unbranded)
-end_card(b)                     what the end card shows, or None when it is switched off
-instagram_caption(b, hook, teaches, hashtags)   the owner's caption template (2026-12-20)
+    brand.py caption <package.json>     # prints the Instagram caption
 
-CLI: brand.py caption <package.json>      prints the Instagram caption built from package["instagram"]
+load() returns {} when the file is missing, so the engine also runs unbranded.
 """
 from __future__ import annotations
 

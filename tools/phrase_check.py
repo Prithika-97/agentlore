@@ -1,8 +1,9 @@
-"""Banned-phrase check: flags AI-sounding wording in a Short's narration, titles, description and caption.
+"""Block AI-sounding phrases in a draft.
 
-Usage: python tools/phrase_check.py drafts/<date>          (reads storyboard.json and package.json if present)
-Exit 0 = clean, 1 = banned phrase found, 2 = nothing to check.
-The owner's list (docs/next-visuals.md, 2026-12-12) plus close variants. Add phrases to BANNED, never remove the owner's.
+    python tools/phrase_check.py drafts/<date>      # reads storyboard.json and package.json
+
+Exit 0 = clean, 1 = banned phrase, 2 = nothing to check.
+BANNED starts with the owner's list (docs/next-visuals.md). Add to it, never remove the owner's entries.
 """
 import json
 import re

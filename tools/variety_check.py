@@ -1,6 +1,10 @@
-"""Variety enforcer: a Short may not share style, format, hook pattern or opening line with the Short before it
-(posted or planned), nor repeat a posted topic.  Usage: python tools/variety_check.py <YYYY-MM-DD> [draft folder]
-Exit 0 = ok, 1 = repeat found (printed), 2 = draft missing."""
+"""Check that a Short differs from the one before it.
+
+    python tools/variety_check.py <YYYY-MM-DD> [draft folder]
+
+Compares style, format, hook pattern and opening line, posted or planned. Also flags a topic that was already posted.
+Exit 0 = ok, 1 = repeat, 2 = draft missing.
+"""
 import json, re, sys
 from pathlib import Path
 

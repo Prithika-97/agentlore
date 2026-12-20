@@ -1,11 +1,9 @@
-"""Copy approved examples from this (private) repo into the public agentlore-examples repo, then commit and push.
+"""Copy examples/<folder> to episodes/<folder> in the public agentlore-examples repo and commit.
 
-Usage:  python tools/sync_examples.py 2026-12-19-m1e1 [more folders...] [--push]
-Only folders under examples/ are copied, into episodes/ of the public repo. Nothing else from this repo ever goes there.
-Stops if the public repo has uncommitted changes, so edits made there are never overwritten. Add the episode's row to the
-public README.md and the module's EPISODES.md by hand.
-Before pushing: the pre-commit hook runs on the commit, and gitleaks scans the whole public repo; any hit stops the push.
-Commits use the owner's GitHub noreply email, never a personal address.
+    python tools/sync_examples.py 2026-12-19-m1e1 [more folders...] [--push]
+
+Stops if the public repo has uncommitted changes, so edits made there survive. Add the README and EPISODES.md rows by hand.
+The pre-commit hook and a gitleaks scan run before any push. Commits use the GitHub noreply email.
 """
 import re
 import shutil

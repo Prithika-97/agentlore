@@ -1,13 +1,12 @@
-"""Teaching-voice check (owner's rules, 2026-12-19: "it still sounds like it's reading headlines, not teaching").
+"""QC "teaching": the narration sounds like a teacher, not a list of headlines.
 
-Flags, in the narration and in the on-screen headlines (lore.heads / headline):
-  1. a sentence without a finite verb: headline fragments such as "The mistake? Calling everything an agent." fail;
-     a command ("Use a workflow.") counts as a sentence.
-  2. a list the script announces ("You have three options") but does not walk through item by item, each item opening
-     its own sentence with a signpost: "Option one is...", "Option two is..." (or "First, ... Second, ...").
+    python pipeline/teaching_check.py <storyboard.json | props.json>     # JSON, exit 1 on problems
 
-Runs with spaCy (en_core_web_sm, in .venv-tts). English only; other languages are skipped.
-Usage: python pipeline/teaching_check.py <storyboard.json | props.json>   -> prints JSON, exit 1 on problems
+Fails on:
+  - a sentence without a finite verb, in the narration or a headline. Commands ("Use a workflow.") pass.
+  - an announced list ("three options") that isn't walked through with one signposted sentence per item.
+
+Needs spaCy (.venv-tts). English only.
 """
 import json
 import re

@@ -1,8 +1,8 @@
-"""Time a TTS backend on one line: wall time (model load + speech) and peak RAM of the process doing the work.
-Runs in .venv-tts. Uses a fresh seed so the on-disk take cache is never hit.
+"""Time a TTS backend on one line: load, speech, peak RAM.
 
-  video.py tts-bench [--backends kokoro,chatterbox] [--text T]
-Writes output/voice-test/bench-<backend>.wav and output/voice-test/bench.json; Whisper-checks each take.
+    video.py tts-bench [--backends kokoro,chatterbox] [--text T]
+
+Uses a fresh seed so the take cache is never hit. Writes output/voice-test/bench.json.
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import plat; plat.ensure_utf8()  # noqa: E401,E702
 import argparse

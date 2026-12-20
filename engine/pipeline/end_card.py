@@ -1,10 +1,9 @@
-"""Brand end card: the last 2 s of every Short (config/brand.yaml). Rendered on its own and joined after the last spoken
-word, so it never covers the lesson and the scenes are not rendered again.
+"""Add the 2 s brand end card after the last spoken word.
 
-attach(comp, mix, work, job, log)  -> (comp+card, mix+card, {"start", "dur"}) or None when the card is switched off
+    end_card.py <output/name> <name> [lang] [mode]     # work/ must still hold the composite and mix
 
-CLI (add the card to a video whose composite and mix are still in work/):
-  end_card.py <output/name> <name> [lang] [mode]
+Rendered separately and joined on, so the scenes don't render again.
+attach() returns (comp, mix, {"start", "dur"}), or None when the card is off.
 """
 from __future__ import annotations
 

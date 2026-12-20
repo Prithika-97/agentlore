@@ -1,10 +1,9 @@
-"""Expressiveness samples: one line in the owner's cloned voice at 2-3 Chatterbox settings, same seed, so the owner can
-pick the setting by ear (owner request 2026-12-12). Heavy job (Chatterbox, ~3.5 GB): never run it beside a render.
+"""Render one line in the cloned voice at several Chatterbox settings, to pick one by ear.
 
-  .venv-tts/Scripts/python pipeline/voice_samples.py "<line>" [out_dir]
+    .venv-tts/Scripts/python pipeline/voice_samples.py "<line>" [out_dir]
 
-Writes <out_dir>/expr-<exaggeration>-<cfg>.wav (default out_dir output/voice-samples, git-ignored) and prints timings.
-The samples stay on this PC; the reference recording is never copied.
+Writes expr-<exaggeration>-<cfg>.wav to output/voice-samples (git-ignored).
+Needs about 3.5 GB of RAM, so don't run it next to a render.
 """
 import json
 import subprocess
