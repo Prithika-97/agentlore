@@ -22,7 +22,7 @@
     "en": "Should your refund bot be an agent? For most refunds, a fixed workflow does the job better."
    },
    "headline": {
-    "en": "Should your refund bot be an *agent*?"
+    "en": "Should your *refund bot* be an agent?"
    },
    "icon": "bot",
    "lore": {
@@ -33,7 +33,7 @@
     "heads": [
      {
       "cue": 0,
-      "text": "Should your refund bot be an *agent*?"
+      "text": "Should your *refund bot* be an agent?"
      },
      {
       "cue": "fixed",
@@ -155,7 +155,7 @@
        "id": "messy",
        "label": "Messy request",
        "icon": "package-x",
-       "x": 60,
+       "x": 820,
        "y": 300,
        "c": "rose",
        "r": 85
@@ -417,7 +417,7 @@
      },
      {
       "cue": "Second",
-      "text": "Second, it's *cheaper and faster*"
+      "text": "Second, it's *cheaper* and faster"
      },
      {
       "cue": "Third",
@@ -445,7 +445,7 @@
      {
       "cue": "three",
       "band": {
-       "h": 160,
+       "h": 200,
        "items": [
         {
          "n": 1,
@@ -499,7 +499,7 @@
     "en": "Now picture the same job as an agent. The model picks every step, so every step is another model call. That adds time and money to every request. And if the model makes one wrong choice early, the next steps build on that mistake. Anthropic calls this the risk of compounding errors."
    },
    "headline": {
-    "en": "Picture the same job as an *agent*"
+    "en": "Picture the *same job* as an agent"
    },
    "icon": "bot",
    "lore": {
@@ -510,7 +510,7 @@
     "heads": [
      {
       "cue": "picture",
-      "text": "Picture the same job as an *agent*"
+      "text": "Picture the *same job* as an agent"
      },
      {
       "cue": "model",
@@ -534,7 +534,7 @@
      },
      {
       "cue": "Anthropic",
-      "text": "Anthropic calls this the risk of *compounding errors*"
+      "text": "Anthropic calls this the *risk* of compounding errors"
      }
     ],
     "steps": [
@@ -632,7 +632,7 @@
     "c": "amber",
     "heads": [
      {
-      "cue": "So",
+      "cue": "agent",
       "text": "So when does an agent *earn its place*?"
      },
      {
@@ -733,7 +733,7 @@
      },
      {
       "cue": "If#2",
-      "text": "If you can't predict them, consider an *agent*"
+      "text": "If you can't *predict* them, consider an agent"
      },
      {
       "cue": "Next",
@@ -785,7 +785,10 @@
         ]
        }
       },
-      "side": "left",
+      "side": "left"
+     },
+     {
+      "cue": "workflow",
       "take": [
        {
         "text": "Same steps every time → build a *workflow*",
@@ -814,5 +817,21 @@
     ]
    }
   }
- ]
+ ],
+ "instagram": {
+  "hook": "Should your refund bot be an agent? For most refunds, a fixed workflow does the job better.",
+  "teaches": [
+   "You'll learn what a workflow gives you: it's predictable, it's cheaper and faster, and it's easy to test.",
+   "You'll also see the risk with agents: one wrong choice early, and the next steps build on that mistake.",
+   "The simple test: are the steps the same every time? If they are, build a workflow. If you can't predict them, consider an agent."
+  ],
+  "hashtags": [
+   "#agenticai",
+   "#aiagents",
+   "#llm",
+   "#aiengineering",
+   "#workflowautomation",
+   "#learnai"
+  ]
+ }
 }

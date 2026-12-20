@@ -2,6 +2,14 @@
 
 One entry per build stage (and per meaningful fix). Newest first.
 
+## M1·E2 approved + lore-map layout fixes (2026-12-20)
+
+- M1·E2 (when a fixed workflow beats an agent) rendered in the cloned voice and approved by the owner. QC 20/21; only
+  `balance` fails, as on M1·E1.
+- lore-map list cards: all cards in a band share one text size and long labels wrap, so a label can't spill out of its card.
+- M1·E2 storyboard: highlights moved to words spoken at that moment (8 timing faults), the first recap takeaway waits for
+  "workflow" (text overlap), the "Messy request" node moved to the empty side. Instagram caption fields added.
+
 ## Agentic Bytes brand: config, end card, Instagram caption (2026-12-20)
 
 - `config/brand.yaml`: names, handles, colours, fonts, asset paths, end-card and caption wording, read through

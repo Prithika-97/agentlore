@@ -196,11 +196,14 @@ const fade = (t: number | undefined, T: number) => (t === undefined ? 0 : 1 - ra
 function Band({ band, t0, T, active, activeT, alpha, scene }: any) {
   const items: any[] = band.items || []; const n = Math.max(1, items.length); const gap = 18; const w = (STAGE.w - gap * (n - 1)) / n; const h = band.h || 200;
   const a = t0 < -1 ? 1 : ease(ramp(T, t0, 0.5));
+  // list cards share one size: the longest word must fit the card width, and the longest label at most 2 lines
+  const word = Math.max(1, ...items.map((it) => Math.max(...String(it.label).split(' ').map((x) => x.length))));
+  const listFs = Math.min(54, (w - 50) / (word * 0.57), ...items.map((it) => fitFont(it.label, w - 50, h - 96, 54, 28, 2, 1.1, 0.57)));
   return <>{items.map((it, k) => {
     const c = col(it.c); const on = active === k; const any = active >= 0; const p = ease(ramp(T, activeT, 0.35));
     const op = any ? (on ? 1 : lerp(1, 0.45, p)) : 1; const sc = on ? lerp(1, 1.04, p) : 1;
     const stack = !it.text;   // a list card: number on top, name below, as large as the card allows
-    const lfs = stack ? fitFont(it.label, w - 50, 60, 54, 28, 1, 1.1, 0.64) : fitFont(it.label, w - 50 - (it.n || it.icon ? 70 : 0), 60, 50, 28, 1, 1.1, 0.64);
+    const lfs = stack ? listFs : fitFont(it.label, w - 50 - (it.n || it.icon ? 70 : 0), 60, 50, 28, 1, 1.1, 0.64);
     const xt = it.extra ? scene.start + cueT(scene as Scene, it.extra.cue, 1) : 1e9; const xa = ease(ramp(T, xt, 0.4));
     const lines = it.text ? wrap(it.text, 38, w - 40) : [];
     return <div key={k} style={{ position: 'absolute', left: STAGE.x + k * (w + gap), top: STAGE.y + (1 - a) * -20, width: w, height: h, boxSizing: 'border-box',
@@ -209,7 +212,7 @@ function Band({ band, t0, T, active, activeT, alpha, scene }: any) {
       <div style={{ display: 'flex', flexDirection: stack ? 'column' : 'row', alignItems: 'center', gap: stack ? 8 : 14 }}>
         {it.n ? <div style={{ minWidth: 56, height: 56, borderRadius: 28, background: c, color: BG, fontFamily: F.ui, fontWeight: 900, fontSize: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{it.n}</div>
           : it.icon ? <Icon name={it.icon} size={54} color={c} /> : null}
-        <div style={{ fontFamily: F.ui, fontWeight: 900, fontSize: lfs, color: c, lineHeight: 1.1, whiteSpace: 'nowrap' }}>{it.label}</div>
+        <div style={{ fontFamily: F.ui, fontWeight: 900, fontSize: lfs, color: c, lineHeight: 1.1, textAlign: stack ? 'center' : undefined, whiteSpace: stack ? 'normal' : 'nowrap' }}>{it.label}</div>
       </div>
       {lines.map((l, i) => <div key={i} style={{ marginTop: i ? 0 : 10, fontFamily: F.ui, fontWeight: 700, fontSize: 38, lineHeight: 1.18, color: INK }}>{l}</div>)}
       {it.extra ? <div style={{ marginTop: 8, fontFamily: F.ui, fontWeight: 800, fontSize: 36, lineHeight: 1.15, color: c, opacity: xa, transform: `translateY(${(1 - xa) * 10}px)` }}>{it.extra.text}</div> : null}
