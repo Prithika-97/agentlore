@@ -1,176 +1,176 @@
 # agentlore
 
-A multi-agent system that researches and makes a daily Short (posting coming soon) teaching agentic AI in depth,
-including how agents work with real space and Earth-observation data.
+Pipeline that researches, scripts, fact-checks, voices and renders one short video a day about agentic AI.
+Claude Code subagents plus a Remotion/ffmpeg engine, running locally on a 7 GB Windows laptop.
 
-## Why I built it
+Output: [@agentic.bytes](https://instagram.com/agentic.bytes) (Reels) and Tech with Prithi (YouTube Shorts).
+Example code: [agentlore-examples](https://github.com/Prithika-97/agentlore-examples).
 
-Most AI content stops at "what is an agent". I want to teach how agents actually work (the loop, the protocols,
-the failure modes, the papers behind them) in more depth than most creators go, and do it every single day. Making
-a well-researched, fact-checked, animated Short by hand every day isn't sustainable, so I automated the daily grind and
-kept the parts that need judgement for myself: picking the angle, and approving every video before it goes out.
+```
+research -> calendar -> script -> fact-check -> visuals -> voice -> render + QC -> review/ -> (approve) -> post
+                          ^            |                                 |
+                          +-- blocked -+                                 +-- report.json
+```
 
-## What the channel teaches
+Posting and phone approval aren't built yet. Everything up to `review/<date>/` works.
 
-agentlore is a course in agentic AI, end to end, taught through real problems. Every Short starts from a situation
-someone actually has (a refund bot that can't refund, an agent that books the same flight twice), shows why the
-naive fix fails, teaches one idea as an animated architecture, and ends with the trade-off or mistake to avoid.
-Each module is a mission in a different field, and that field's real constraint is what makes the concept matter:
+## Content
 
-| # | Mission | Field | What it teaches |
+An agentic AI course, taught through one system per field. The field's constraint forces the concept.
+Full plan: `docs/CURRICULUM-v4.md`.
+
+| # | mission | field | covers |
 |---|---|---|---|
-| 1 | Agent or not? | Retail, then 5 fields | chatbot vs workflow vs agent, cost of autonomy, the agent loop |
-| 2 | The Monsoon Farmer | Agriculture | tool calling, schemas, errors and retries, voice and language, offline use |
-| 3 | The Archaeologist's Notebook | History and archaeology | context limits, RAG, memory, knowledge graphs, citing sources, forgetting |
-| 4 | Mission Control | Space and Earth observation | plan-and-execute, re-planning, constraints, step limits |
-| 5 | 8 PM Rush | Cloud kitchen and food delivery | orchestrator-workers, handoffs, shared state, disagreement, overkill |
-| 6 | The Indie Artist's Manager | Music and the creator economy | MCP servers, tools, resources, auth, local vs remote |
-| 7 | Grandma's Home Assistant | Elder care at home (non-medical) | prompt injection, permissions, approval, refusing, audit logs |
-| 8 | Objection, Your Honour | Law | hallucination, source checks, eval sets, LLM-as-judge, tracing |
-| 9 | Flood Night | Disaster response | queues, cost, latency, rate limits, fallbacks, monitoring |
-| 10 | The Tea-Estate Drone | Physical world and robotics | perceive-decide-act, safety envelopes, simulation, human takeover |
-| 11 | Capstone: AI for Earth | Climate and wildfire | tools, memory, planning, MCP, multi-agent, guardrails, evals, production |
+| 1 | Agent or not? | retail, then 5 fields | chatbot vs workflow vs agent, cost of autonomy, the agent loop |
+| 2 | The Monsoon Farmer | agriculture | tool calling, schemas, errors and retries, voice and language, offline use |
+| 3 | The Archaeologist's Notebook | history, archaeology | context limits, RAG, memory, knowledge graphs, citing sources, forgetting |
+| 4 | Mission Control | space, Earth observation | plan-and-execute, re-planning, constraints, step limits |
+| 5 | 8 PM Rush | cloud kitchen, food delivery | orchestrator-workers, handoffs, shared state, disagreement, overkill |
+| 6 | The Indie Artist's Manager | music, creator economy | MCP servers, tools, resources, auth, local vs remote |
+| 7 | Grandma's Home Assistant | elder care at home (non-medical) | prompt injection, permissions, approval, refusing, audit logs |
+| 8 | Objection, Your Honour | law | hallucination, source checks, eval sets, LLM-as-judge, tracing |
+| 9 | Flood Night | disaster response | queues, cost, latency, rate limits, fallbacks, monitoring |
+| 10 | The Tea-Estate Drone | robotics | perceive-decide-act, safety envelopes, simulation, human takeover |
+| 11 | Capstone: AI for Earth | climate, wildfire | all of the above, end to end |
 
-Between module episodes run five recurring formats: **Agent or Not?**, **Steal This Agent** (a business idea and its
-architecture), **Agent vs Agent** (two agents negotiate), **Agent Clinic** (a failure, diagnosed and fixed) and **Lab notes** (at most one
-new paper or release a week). Scenarios are fictional examples; technical and field claims are sourced. Once a week I'll also record a
-long-form video that builds the module's project end to end. The code is in
-[agentlore-examples](https://github.com/Prithika-97/agentlore-examples).
+Formats between modules: Agent or Not?, Steal This Agent, Agent vs Agent, Agent Clinic, Lab notes (max 1 a week).
+Scenarios are fictional. Technical and field claims are sourced.
 
-## How it works
+## Stack
 
-Each stage is an agent (a Claude Code subagent in `.claude/agents/`) or a step of the video engine in `engine/`. They
-hand work to each other through files in `state/` and `drafts/`.
-
-```mermaid
-flowchart LR
-  A["Trend & topic research<br/>new papers, releases, gaps"] --> B["14-day content calendar"]
-  B --> C["Script"]
-  C --> D["Fact-check<br/>every claim needs a source"]
-  D --> E["Diagram & visuals"]
-  E --> F["Voice<br/>my cloned voice"]
-  F --> G["Video render + QC"]
-  G --> H{"My approval<br/>on Telegram"}
-  H -->|approve| I["Post at the best time<br/>YouTube Shorts + Instagram Reels"]
-  H -.->|changes| C
-  classDef planned stroke-dasharray: 6 4
-  class H,I planned
-```
-
-Dashed boxes are planned and not built yet (see [Status](#status-and-roadmap)).
-
-1. **Research.** `trend-researcher` finds real-world examples and trusted sources for the current module's field
-   and concept, plus new papers or releases for Lab notes. Once a week,
-   `competitor-gap-analyst` studies other AI-education channels to find what nobody explains well, and
-   `timing-strategist` sets the posting times.
-2. **Plan.** `curriculum-architect` plans the missions and formats into a 14-day calendar
-   (`state/content_calendar.json`). It rotates format and hook so no two Shorts in a row look alike.
-3. **Script.** `scriptwriter` writes one Short (45–90 s) around one idea and one concrete example, with an engine
-   storyboard. `tools/phrase_check.py` blocks stock AI phrasing.
-4. **Fact-check.** `fact-checker` opens every source and blocks any claim it can't support. Unsupported claims get
-   cut, not softened.
-5. **Visuals and packaging.** `visual-designer` designs the diagram that builds itself on screen as I say each part.
-   `title-thumbnail` writes the titles, description, hashtags and cover, and these get fact-checked too.
-6. **Voice and render.** `producer` runs the engine: my cloned voice, a Whisper re-listen that compares what was said
-   with the script, the Remotion animation, an ffmpeg encode that plays on phones, and the QC checks (timing, cuts,
-   pronunciation, text size, overlaps, still shots, format). A video that fails QC isn't handed over.
-7. **Approval and posting** (planned). The finished Short goes to me on Telegram. Nothing posts without my approval,
-   and no reply means no post. Approved Shorts go out through the official YouTube and Instagram APIs at the
-   scheduled time, labelled as AI-generated because the voice is cloned.
-
-## Tech stack
-
-| Part | What I use |
+| layer | tools |
 |---|---|
-| Agents | [Claude Code](https://claude.com/claude-code) subagents and slash commands (`.claude/`), running on my Claude Pro plan |
-| Research sources | alphaXiv (papers) and vidIQ (YouTube/Instagram research) through their Claude connectors; official docs, changelogs and release notes |
-| Voice | [Chatterbox](https://github.com/resemble-ai/chatterbox) (cloned from my own recording, runs locally on the CPU); [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) as the fallback |
-| Speech check | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (Whisper) |
-| Animation | [Remotion](https://www.remotion.dev/) 4, React 18, TypeScript, lucide-react icons; my own `lore-map` style |
-| Encoding | ffmpeg (H.264 High, yuv420p, BT.709) |
-| QC | numpy, scipy, librosa, PyTorch + transformers, RapidOCR (on-screen text) |
-| Diagram previews | Mermaid CLI (`tools/mermaid`) |
-| Runtime | Windows 11, Python 3.12, Node.js LTS, all local except Claude |
+| agents | [Claude Code](https://claude.com/claude-code) subagents (`.claude/agents/`) and slash commands (`.claude/commands/`) |
+| research | alphaXiv and vidIQ (connectors), official docs, changelogs, release notes |
+| TTS | [Chatterbox](https://github.com/resemble-ai/chatterbox) (voice clone, CPU), [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) as fallback |
+| ASR check | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| render | [Remotion](https://www.remotion.dev/) 4, React 18, TypeScript, lucide-react |
+| encode | ffmpeg, H.264 High, yuv420p, BT.709 |
+| QC | numpy, scipy, librosa, torch + transformers, RapidOCR, spaCy |
+| diagrams | Mermaid CLI (`tools/mermaid`) |
+| runtime | Windows 11, Python 3.12, Node LTS. Only Claude and the research connectors are remote |
 
-## Setup and run (Windows)
-
-1. Install the tools once, in PowerShell, then reopen PowerShell:
-   ```
-   winget install --id Git.Git -e
-   winget install --id Python.Python.3.12 -e
-   winget install --id OpenJS.NodeJS.LTS -e
-   winget install --id Gyan.FFmpeg -e
-   winget install --id Microsoft.VCRedist.2015+.x64 -e
-   ```
-2. Install the engine (Python environments, Remotion, speech models) and check it:
-   ```
-   cd engine
-   setup.cmd
-   py install.py --chatterbox     # the voice-cloning environment (about 2.5 GB)
-   py video.py doctor             # every required item should say OK
-   py video.py selftest           # offline end-to-end check
-   ```
-3. Put a clean 15–30 s recording of your voice at `my_voice.wav` in the repo root. It's git-ignored and never leaves
-   the PC.
-4. Create `engine/.env` (git-ignored) from `engine/.env.example`. The variables it reads:
-
-   | Variable | What it does |
-   |---|---|
-   | `TTS_BACKEND` | `chatterbox` (cloned voice), `kokoro` (default) or `elevenlabs` |
-   | `CHATTERBOX_EXAGGERATION`, `CHATTERBOX_CFG_WEIGHT` | optional voice expressiveness; I leave them unset |
-   | `CHATTERBOX_MAX_MIN` | time limit for one voice job, in minutes |
-   | `WHISPER_MODEL` | speech-check model; `small` fits in 7–8 GB of RAM |
-   | `ASR_BACKEND` | optional override for the Whisper backend |
-   | `REMOTION_CONCURRENCY`, `REMOTION_CHUNK` | render parallelism; `1` on a low-memory PC |
-   | `ELEVENLABS_API_KEY` | only needed for the `elevenlabs` backend (I don't use it) |
-
-5. Turn on the pre-commit hook that blocks keys, `.env` files, audio and large files:
-   `git config core.hooksPath .githooks`
-
-**Daily run.** I open Claude Code in the repo folder each morning and run:
+## Layout
 
 ```
-/research-daily              # what's new in the last 48 h; tops up the 14-day calendar
-/draft 2026-12-14            # script → fact-check → visuals → titles, into drafts/<date>/
+.claude/agents/        one file per agent
+.claude/commands/      /research-daily, /research-weekly, /draft
+config/brand.yaml      names, handles, colours, fonts, end card, caption templates
+engine/                render engine (fork, see engine/LICENSE)
+  pipeline/            tts, asr, end card, checks, qc
+  styles/remotion/     video styles, including lore-map
+state/                 calendar, series map, posted log, budgets, research dumps
+drafts/<date>/         script, storyboard, sources, fact-check
+review/<date>/         rendered mp4, cover, QC report (git-ignored)
+examples/              example code, copied to the public repo
+docs/                  curriculum, visual style, plan
+tools/                 phrase_check.py, variety_check.py, sync_examples.py, mermaid
 ```
 
-Then I ask the `producer` agent to make the video for that date. It renders into `review/<date>/` with a short report,
-and I watch it there. On Mondays, `/research-weekly` runs the deep research (competitors, curriculum, posting times).
-To render a storyboard directly:
+## Setup (Windows)
 
-```
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Gyan.FFmpeg
+winget install -e --id Microsoft.VCRedist.2015+.x64
+# reopen PowerShell
 cd engine
-py video.py make output/<name>/storyboard.json --style lore-map --lang en --mode fast --name <name>
+.\setup.cmd
+py install.py --chatterbox    # voice-clone env, ~2.5 GB
+py video.py doctor
+py video.py selftest          # offline end-to-end check
 ```
 
-The PC has 7 GB of RAM, so only one heavy job (voice, Whisper or render) runs at a time.
+Then:
 
-## Status and roadmap
+1. Put a clean 15-30 s voice sample at `./my_voice.wav`. It's git-ignored and stays on the PC.
+2. `copy engine\.env.example engine\.env` and edit.
+3. `git config core.hooksPath .githooks`. The hook blocks keys, `.env`, audio and big files.
 
-**Works now**
-- Research agents, the weekly deep research and a 14-day calendar of builder-level topics with sources
-- `/draft`: script, fact-check, diagram and packaging, with the phrase and variety checks
-- The engine renders a Short in my cloned voice with the `lore-map` style, QC checks and phone-safe encoding
-- Secrets and recordings stay out of git (`.gitignore` and the pre-commit hook)
+### `engine/.env`
 
-**Next**
-- Publishing through the YouTube Data API v3 and Instagram Graph API, with the AI-generated label on both
-- Telegram approval from my phone, and `/daily`, `/approve`, `/reject` to run the whole day in one go
-- The weekly long-form video workflow (brief, my recording, edit, 9:16 cut-downs)
-- Analytics feeding back into topics and posting times
-- Light sound design on diagram reveals
+| var | default | notes |
+|---|---|---|
+| `TTS_BACKEND` | `kokoro` | `chatterbox` for the cloned voice, or `elevenlabs` |
+| `CHATTERBOX_EXAGGERATION`, `CHATTERBOX_CFG_WEIGHT` | unset (Chatterbox uses 0.5 / 0.5) | leave unset |
+| `CHATTERBOX_MAX_MIN` | `30` | time limit per voice job, minutes |
+| `WHISPER_MODEL` | `large-v3-turbo` | use `small` on 7-8 GB RAM |
+| `ASR_BACKEND` | `faster-whisper` | `mlx` on Apple Silicon |
+| `REMOTION_CONCURRENCY` | from cores and RAM | use `1` on low RAM |
+| `REMOTION_CHUNK` | `900` (`1800` with 16 GB+) | frames per render chunk |
+| `ELEVENLABS_API_KEY` | unset | only for `TTS_BACKEND=elevenlabs` |
 
-## Built with
+## Usage
 
-- The video engine in `engine/` is adapted from an open-source, MIT-licensed project; its original licence is kept
-  in [engine/LICENSE](engine/LICENSE), and its third-party credits are in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md).
-- **Chatterbox** by Resemble AI (MIT); its outputs carry Resemble's PerTh watermark. **Kokoro-82M** by hexgrad
-  (Apache-2.0). **Whisper** by OpenAI (MIT) via faster-whisper by SYSTRAN (MIT).
-- **Remotion** is free for individuals and companies with up to 3 employees; larger companies need a company licence.
-  **ffmpeg** (LGPL/GPL).
-- My own code (everything outside `engine/` plus my changes inside it) is MIT, see [LICENSE](LICENSE).
+In Claude Code:
 
-## Contact
+```
+/research-daily        # last 48 h, tops up the 14-day calendar
+/draft 2026-12-22      # script, fact-check, visuals, packaging -> drafts/2026-12-22/
+/research-weekly       # Mondays: competitors, curriculum, posting times
+```
 
-[LinkedIn: linkedin.com/in/prithikakumarasamy](https://www.linkedin.com/in/prithikakumarasamy) ·
-[GitHub: Prithika-97](https://github.com/Prithika-97)
+Then ask the `producer` agent for that date's video. It lands in `review/<date>/`.
+
+Render a storyboard directly:
+
+```powershell
+cd engine
+py video.py make output\<name>\storyboard.json --style lore-map --lang en --mode fast --name <name>
+```
+
+One heavy job at a time (TTS, Whisper or render). Close Chrome first; a render needs about 2.5 GB free.
+
+## QC checks
+
+`engine/pipeline/qc.py` writes every result to `report.json`. A failed check gets fixed or goes to the owner by name.
+
+| check | fails when |
+|---|---|
+| `timing` | captions drift from the spoken words |
+| `pace` | never, reported only |
+| `word-pace` | too many dragged or rushed words |
+| `blips` | short bursts of noise in the narration |
+| `music` | music too loud under the voice, or flat in the pauses |
+| `cuts` | a scene cut lands inside a word |
+| `pronounce` | Whisper hears something other than the script |
+| `teaching` | a sentence has no verb, or an announced list isn't walked through |
+| `format` | not yuv420p, TV range, BT.709, H.264 High |
+| `motion` | wrong fps or duration, frozen footage |
+| `relevance` | the picture doesn't match the line (CLIP) |
+| `balance` | part of the frame stays empty |
+| `sync` | a list or headline appears off its cue word, or the stage goes blank |
+| `text-layout` | text overlaps text or touches the frame edge |
+| `burned-text` | licence, debug or placeholder text in frame |
+| `static-shot` | nothing moves for over 4 s |
+| `empty-frame` | over 65% of the usable area is flat background |
+| `top-bar` | text above y 250 |
+| `text-size` | text too small for a phone |
+| `captions` | captions leave the safe zone or lose contrast |
+| `end-card` | end card missing, or text in the top 250 / bottom 350 px |
+
+Run on drafts, before any voice: `tools/phrase_check.py`, `tools/variety_check.py`, `engine/pipeline/teaching_check.py`.
+
+Known issue: `balance` fails on `lore-map` (v1) videos, which leave the caption gap empty.
+
+## Status
+
+- [x] research agents, 14-day calendar
+- [x] `/draft` with fact-check, phrase and variety checks
+- [x] voice clone, render, QC
+- [x] brand config, end card, Instagram caption template
+- [ ] Telegram approval, `/daily`, `/approve`, `/reject`
+- [ ] publish through YouTube Data API v3 and Instagram Graph API, AI label on
+- [ ] weekly long-form workflow
+- [ ] analytics back into topics and posting times
+
+## Licences
+
+- `engine/` is adapted from an MIT project. Licence in [engine/LICENSE](engine/LICENSE), credits in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md).
+- Chatterbox (MIT, outputs carry Resemble's PerTh watermark), Kokoro-82M (Apache-2.0), Whisper (MIT), faster-whisper (MIT), ffmpeg (LGPL/GPL).
+- Remotion is free for individuals and companies up to 3 people. Bigger companies need a licence.
+- Everything else, including my changes in `engine/`: MIT, see [LICENSE](LICENSE).
+
+[LinkedIn](https://www.linkedin.com/in/prithikakumarasamy) · [GitHub](https://github.com/Prithika-97)
