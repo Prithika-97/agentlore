@@ -1,0 +1,12 @@
+[["g1","g","Our farmer asks about watering, but tonight the soil sensor does not answer."],
+["m1","m","Hello? Anybody down there?"],
+["g2","g","When a tool fails like this, it is called a tool error. The agent has two choices."],
+["g3","g","Here is the common mistake. It hides the error and makes up a number."],
+["m2","m","Uhh, the soil is, forty percent wet?"],
+["g4","g","That sounds confident, but nobody measured it. So here is the better way."],
+["g5","g","Step one, try again. Many failures last only a moment, so a second try often works."],
+["g6","g","Step two, set a limit. Our code tries three times, and then it stops."],
+["g7","g","Step three, tell the model what went wrong, so it can be honest with the farmer."],
+["m3","m","I could not read the soil sensor. Please check the soil yourself."],
+["g8","g","Remember, try again, set a limit, and never hide the error."],
+["g9","g","Follow for episode five, where the whole village loses its network."]]
