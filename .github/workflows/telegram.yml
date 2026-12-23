@@ -3,7 +3,7 @@ on:
   push:
     branches: [outbox]
   schedule:
-    - cron: "*/15 0-14 * * *"   # 05:30 to 20:15 IST
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
