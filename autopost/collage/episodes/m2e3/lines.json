@@ -1,0 +1,12 @@
+[["f1","f","Should I water my field tomorrow?"],
+["g1","g","Our farmer asks in Tamil. He does not type, he talks. So does he need a new agent?"],
+["m1","m","Nope! Same old me!"],
+["g2","g","The agent stays the same. We only add an ear and a mouth."],
+["g3","g","Step one, speech to text. His voice note becomes written words."],
+["g4","g","Step two, the same agent. It reads the question, and picks the rain forecast tool."],
+["g5","g","Step three, reply in his language. First as text, and then text to speech reads it aloud."],
+["a1","t","Don't water tomorrow. Rain is likely."],
+["g6","g","Here is the common mistake. If the word for rain is heard as the word for price, the agent answers the wrong question."],
+["g7","g","So show him the text, and let him confirm it before the agent acts."],
+["g8","g","Remember, the agent stays the same. Voice is just a way in, and a way out."],
+["g9","g","Follow for episode four, where the soil sensor stops answering."]]

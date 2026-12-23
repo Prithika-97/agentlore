@@ -1,0 +1,11 @@
+[["g1","g","A farmer asks his AI agent: should I water my field tomorrow?"],
+["g2","g","The agent has three tools: a rain forecast, a soil sensor, and a market price checker."],
+["g3","g","But here is the surprise. The model never sees the code inside these tools."],
+["m1","m","I can only read the labels!"],
+["g4","g","That label is called a tool schema, and it tells the model three things. One, the name of the tool. Two, what it does and when to use it. Three, the inputs it needs."],
+["g5","g","Here is the common mistake. If every label only says, gets data, the model has to guess."],
+["m2","m","Umm, is it the paddy price?"],
+["g6","g","So write a clear label. Tomorrow's rain at the farm. Use it for any question about watering or rain."],
+["m3","m","Got it! Eighty-five percent chance of rain. Don't water tomorrow!"],
+["g7","g","The code inside never changed. Only the label did. So remember, the model only knows what you describe."],
+["g8","g","Follow for episode three, where our farmer asks in Tamil."]]

@@ -39,3 +39,5 @@ Update `state/posting_slots.json`:
 ```
 and a short `state/research/<date>/timing.md` in plain words. Be honest when evidence is weak: say "starting guess,
 to be tested" rather than inventing precision.
+
+The daily slot is fixed by the owner since 2026-12-23 (`"daily": ["19:00"]`). Suggest changes, don't write them.

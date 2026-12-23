@@ -1,4 +1,41 @@
 {
  "_about": "Every published item, newest last. Fields: date, platform_links {youtube, instagram}, topic, series, episode, format, style, hook_pattern, opening_line, voice, sources. Never repeat a posted topic.",
- "items": []
+ "items": [
+  {
+   "marker": "M1·E1",
+   "topic": "chatbot vs workflow vs agent",
+   "format": "module",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  },
+  {
+   "marker": "M1·E2",
+   "topic": "when a fixed workflow beats an agent",
+   "format": "module",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  },
+  {
+   "marker": "M1·E3",
+   "topic": "the predictable-steps test, applied to 5 jobs",
+   "format": "agent-or-not",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  },
+  {
+   "marker": "M2·E1",
+   "topic": "tool calling: the model asks, your code acts",
+   "format": "module",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  },
+  {
+   "marker": "M2·E2",
+   "topic": "tool schemas: the model only sees what you describe",
+   "format": "module",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  },
+  {
+   "marker": "M2·E3",
+   "topic": "voice and regional-language input and output",
+   "format": "module",
+   "note": "posted by the owner by 2026-12-23, exact date and links not recorded"
+  }
+ ]
 }

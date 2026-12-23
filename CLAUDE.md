@@ -1,11 +1,12 @@
 # CLAUDE.md
 
-Daily short-video pipeline for agentic AI. One 9:16 video a day (45-90 s, the owner's cloned voice) to Instagram
+Daily short-video pipeline for agentic AI. One 9:16 video a day (19:00 IST) to Instagram
 @agentic.bytes and YouTube "Tech with Prithi", plus one long video a week that the owner records.
 
 - plan: `docs/PLAN.md`
 - curriculum: `docs/CURRICULUM-v4.md` (v3 is superseded)
-- engine: `engine/` (has its own `engine/CLAUDE.md`)
+- daily videos: `autopost/` (collage format, approval on Telegram)
+- old engine: `engine/` (has its own `engine/CLAUDE.md`)
 - brand: `config/brand.yaml`
 
 The owner is learning to code. Explain each step in plain words before running it.
@@ -90,7 +91,8 @@ Narration sounds like a teacher, not a headline reel.
   current module's.
 - Agent or Not? may ask viewers for their score. "Comment X to get Y", like-begging and withheld answers stay banned.
 - Never invent a personal story. Use only what the owner told us (series map notes).
-- Every video: cloned voice, dark background, no `sketch` scenes.
+- Every video: the paper-collage format in `autopost/collage/SKILL.md` (owner, 2026-12-23). Drawn girl without earrings,
+  `af_heart` voice, purple mascot. No photos of the owner.
 - Public code (`agentlore-examples`): a mission folder appears when its code does. Free or mock data, no paid keys.
 - Nothing the channel runs may depend on Open-Meteo (non-commercial licence). Use NASA POWER and cite it. It has past
   weather only, no forecast. Example code that viewers run themselves may use Open-Meteo.

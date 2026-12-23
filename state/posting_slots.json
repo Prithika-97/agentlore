@@ -1,15 +1,17 @@
 {
  "_about": "Posting times (IST) set by the Timing Strategist. Starts from cited research; retuned weekly from the channel's own analytics, every change explained in 'changes'.",
- "updated": "2026-12-12",
+ "updated": "2026-12-23",
  "timezone": "Asia/Kolkata",
  "slots": {
   "youtube_shorts": {
-   "weekday": "18:30",
-   "weekend": "17:00"
+   "daily": [
+    "19:00"
+   ]
   },
   "instagram_reels": {
-   "weekday": "19:30",
-   "weekend": "18:00"
+   "daily": [
+    "19:00"
+   ]
   },
   "weekly_longform": {
    "day": "Sunday",
@@ -17,7 +19,7 @@
   }
  },
  "confidence": "low",
- "reasoning": "Starting guess, to be tested. No channel data exists yet. YouTube says publish time is not known to affect long-term performance, only early viewership, so the exact minute matters less than being consistent. Published studies point to late afternoon/evening local time (YouTube Shorts: Thursday-Saturday 4-7 p.m.; Instagram: evenings 6-11 p.m. on Wed/Thu, though Reels were not analysed separately). These studies are generic and mostly US/global, not India-specific, so they transfer only loosely. An India evening (18:30-19:30 IST) fits learners after work/college, and also reaches Europe in the afternoon. Shorts and Reels are staggered by about an hour so each can be compared on its own. Weekend slots are a bit earlier because weekend viewers are free earlier. Long-form goes on Saturday afternoon when viewers have time for longer videos (no source tested long-form for India; pure judgement). Everything sits inside 12:00-21:00 IST so the PC is on. YouTube can be uploaded private and scheduled; Instagram publishes at the API call.",
+ "reasoning": "Owner's choice, 2026-12-23: 19:00 every day on both platforms. Earlier reasoning is in git history.",
  "sources": [
   {
    "title": "YouTube performance FAQ & Troubleshooting (YouTube Help)",
@@ -80,6 +82,12 @@
    "what": "Weekly long-form moved from Saturday 17:00 to Sunday 11:00 IST",
    "why": "Saturday 17:00 clashed with the weekend Short slot; owner decided.",
    "evidence": "Owner decision; a starting guess to be tested like the other slots."
+  },
+  {
+   "date": "2026-12-23",
+   "what": "one post a day at 19:00 IST on both platforms, no AI label",
+   "why": "owner's decision"
   }
- ]
+ ],
+ "ai_label": false
 }
