@@ -152,6 +152,8 @@ Run on drafts, before any voice: `tools/phrase_check.py`, `tools/variety_check.p
 
 Known issue: `balance` fails on `lore-map` (v1) videos, which leave the caption gap empty.
 
+LICENSE
+
 - `engine/` is adapted from an MIT project. Licence in [engine/LICENSE](engine/LICENSE), credits in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md).
 - Chatterbox (MIT, outputs carry Resemble's PerTh watermark), Kokoro-82M (Apache-2.0), Whisper (MIT), faster-whisper (MIT), ffmpeg (LGPL/GPL).
 - Remotion is free for individuals and companies up to 3 people. Bigger companies need a licence.
