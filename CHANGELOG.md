@@ -2,6 +2,11 @@
 
 Newest first.
 
+## Weekly video visuals (2026-12-24)
+
+- `weekly/visuals/`: skill and drawing kit for the weekly long video. Handwritten notebook style, presenter in the bottom right corner.
+- `handwritten/sample.py` renders the arrow and 100 qubits example. `collage/` is the 16:9 version of the Shorts style.
+
 ## Repo style pass (2026-12-20)
 
 - README, CLAUDE.md, agents, docs and our docstrings rewritten as developer docs. Style rules in CLAUDE.md.
