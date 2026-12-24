@@ -1,18 +1,15 @@
 # agentlore
 
 Pipeline that researches, scripts, fact-checks, voices and renders one short video a day about agentic AI.
-Claude Code subagents plus a Remotion/ffmpeg engine, running locally on a 7 GB Windows laptop.
+Claude Code subagents plus a Remotion/ffmpeg engine, running locally.
 
 Output: [@agentic.bytes](https://instagram.com/agentic.bytes) (Reels) and Tech with Prithi (YouTube Shorts).
-Example code: [agentlore-examples](https://github.com/Prithika-97/agentlore-examples).
 
 ```
 research -> calendar -> script -> fact-check -> visuals -> voice -> render + QC -> review/ -> (approve) -> post
                           ^            |                                 |
                           +-- blocked -+                                 +-- report.json
 ```
-
-Posting and phone approval aren't built yet. Everything up to `review/<date>/` works.
 
 ## Content
 
@@ -154,19 +151,6 @@ One heavy job at a time (TTS, Whisper or render). Close Chrome first; a render n
 Run on drafts, before any voice: `tools/phrase_check.py`, `tools/variety_check.py`, `engine/pipeline/teaching_check.py`.
 
 Known issue: `balance` fails on `lore-map` (v1) videos, which leave the caption gap empty.
-
-## Status
-
-- [x] research agents, 14-day calendar
-- [x] `/draft` with fact-check, phrase and variety checks
-- [x] voice clone, render, QC
-- [x] brand config, end card, Instagram caption template
-- [ ] Telegram approval, `/daily`, `/approve`, `/reject`
-- [ ] publish through YouTube Data API v3 and Instagram Graph API, AI label on
-- [ ] weekly long-form workflow
-- [ ] analytics back into topics and posting times
-
-## Licences
 
 - `engine/` is adapted from an MIT project. Licence in [engine/LICENSE](engine/LICENSE), credits in [engine/THIRD_PARTY.md](engine/THIRD_PARTY.md).
 - Chatterbox (MIT, outputs carry Resemble's PerTh watermark), Kokoro-82M (Apache-2.0), Whisper (MIT), faster-whisper (MIT), ffmpeg (LGPL/GPL).
