@@ -2,7 +2,7 @@
 
 Read `CLAUDE.md` and `autopost/collage/SKILL.md` first. This run never posts anything.
 
-1. `python autopost/outbox.py pull`. The slot is today's `1900` (IST date).
+1. `python autopost/outbox.py pull`. The slot is `1900` on the date of the next 19:00 IST.
    Stop if the folder already exists, unless it has status `changes`.
 2. Choose what to make, in this order:
    - a post with status `changes` in `decisions.json`: fix what `notes` asks for, raise `version`, use the next free slot
