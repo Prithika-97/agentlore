@@ -1,0 +1,12 @@
+[["g1","g","Zero bars of network. That is what our farmer sees when he asks about tomorrow's rain."],
+["g2","g","His agent runs on the phone, so it still works. But the rain forecast comes from the internet, so that tool fails."],
+["m1","m","I tried three times. Still nothing!"],
+["g3","g","Here is the common mistake. The agent finds an old forecast, and reads it out as if it were new."],
+["m2","m","Sunshine tomorrow! Says, uh, last Monday."],
+["g4","g","That forecast was for a different day. So here is the better way."],
+["g5","g","Step one, save a copy. Whenever the network works, keep the newest forecast on the phone."],
+["g6","g","Step two, write the day on it, so the agent knows which day the forecast is for."],
+["g7","g","Step three, check that day. If it matches tomorrow, use it. If it does not, say you are not sure."],
+["m3","m","My saved forecast is for tomorrow. Rain is likely, so don't water."],
+["g8","g","Remember, save a copy, write the day on it, and check it before you trust it."],
+["g9","g","Follow for episode six, where the agent uses rain and soil to give one honest answer."]]
