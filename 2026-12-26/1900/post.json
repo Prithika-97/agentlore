@@ -1,0 +1,18 @@
+{
+ "marker": "M2·E6",
+ "topic": "combining tool results into one honest answer",
+ "version": 1,
+ "instagram_caption": "The soil is dry. So the farmer should water his field tomorrow, right? Not so fast.\n\nThe mistake: the agent checks one tool and answers straight away.\n\nThe better way:\n1. Check the rain. If enough rain is likely, don't water.\n2. If not, check the soil. Dry soil means water, moist soil means no need.\n3. Never guess. If a result it needs is missing, say so.\n\nWhat would you want an agent to check before it answers you?\n\nCode for this episode → link in bio\nNext: an agent runs a repair desk for a landlord. Follow @agentic.bytes for one agent idea a day.\n\n(Made-up farm and numbers, not farm advice.)\n\n#AIAgents #AgenticAI #LearnAI #Python #AIForBeginners",
+ "youtube_title": "One tool is not an answer | More daily on IG: @agentic.bytes #Shorts",
+ "youtube_description": "The soil is dry, so should the farmer water his field? In this example, the agent checks the rain first, then the soil, and says so when a result it needs is missing.\n\nMission 2, episode 6: combining tool results into one honest answer. The farm and its numbers are made up and are not farm advice.\n\nMore daily on Instagram: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "agentlore-examples: m2-monsoon-farmer/farmer_agent.py, MockModel.next_step(), and test_farmer.py (run on 26 Dec)",
+  "https://www.fao.org/4/s2022e/s2022e08.htm",
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "The mistake (answering from the soil sensor alone) is acted out. The example code always checks the rain first",
+  "The moist soil card says 45% wet. That number is made up for the picture; the 24%, 18 mm and 85% come from the example data"
+ ]
+}

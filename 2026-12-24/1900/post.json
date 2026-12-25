@@ -1,0 +1,16 @@
+{
+ "marker": "M2·E4",
+ "topic": "tool errors and retries",
+ "version": 2,
+ "instagram_caption": "The farmer needs an answer, and the soil sensor goes silent. What should the agent do?\n\nThe mistake: hide the error and make up a number.\n\nThe better way:\n1. Try again. Many failures last only a moment.\n2. Set a limit. Our code tries three times, then stops.\n3. Tell the model what went wrong, so it can be honest.\n\nWould you trust an agent that says \"I'm not sure\"?\n\nCode for this episode → link in bio\nNext: the whole village loses its network. Follow @agentic.bytes for one agent idea a day.\n\n#AIAgents #AgenticAI #LearnAI #Python #AIForBeginners",
+ "youtube_title": "When an agent's tool fails | More daily on IG: @agentic.bytes #Shorts",
+ "youtube_description": "The soil sensor stops answering, and the farmer is waiting. In this example, the agent tries again, stops after three tries, and says honestly what it could not read.\n\nMission 2, episode 4: tool errors and retries.\n\nMore daily on Instagram: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "agentlore-examples: m2-monsoon-farmer/farmer_agent.py, call_tool()",
+  "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops04-bp03.html"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "Your Instagram bio should link to the example code, because the caption mentions it"
+ ]
+}

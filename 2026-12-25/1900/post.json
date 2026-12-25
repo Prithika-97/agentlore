@@ -1,0 +1,19 @@
+{
+ "marker": "M2·E5",
+ "topic": "working offline with a saved forecast",
+ "version": 1,
+ "instagram_caption": "Zero bars of network, and the farmer still needs an answer about tomorrow's rain. What should the agent do?\n\nThe mistake: find an old forecast and read it out as if it were new.\n\nThe better way:\n1. Save a copy of the forecast whenever the network works.\n2. Write on it which day it is for.\n3. Check that day before using it. If it's the wrong day, say \"I'm not sure\".\n\nWhich app on your phone should work better without a network?\n\nCode for this episode → link in bio\nNext: one honest answer from rain and soil together. Follow @agentic.bytes for one agent idea a day.\n\n#AIAgents #AgenticAI #LearnAI #Python #AIForBeginners",
+ "youtube_title": "Can an AI agent work offline? | More daily on IG: @agentic.bytes #Shorts",
+ "youtube_description": "The network is gone, and the farmer asks about tomorrow's rain. In this example, the agent uses a saved forecast, but only after checking which day it is for.\n\nMission 2, episode 5: working offline.\n\nMore daily on Instagram: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "agentlore-examples: m2-monsoon-farmer/tools.py, get_rain_forecast(), and test_farmer.py (run on 25 Dec)",
+  "https://developer.android.com/topic/architecture/data-layer/offline-first",
+  "https://developers.google.com/edge/mediapipe/solutions/genai/function_calling",
+  "https://developers.googleblog.com/en/google-ai-edge-small-language-models-multimodality-rag-function-calling/"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "The video shows the agent running on the phone. The example code runs on a computer with a stand-in model",
+  "In the video the agent says its forecast is a saved one. The example code uses the saved one too, but its printed answer doesn't mention that"
+ ]
+}
