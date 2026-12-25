@@ -1,0 +1,13 @@
+[["g1","g","The soil is dry. So our farmer should water his field tomorrow, right? Not so fast."],
+["g2","g","Here is the common mistake. The agent checks one tool, the soil sensor, and answers straight away."],
+["m1","m","Dry soil! Water everything!"],
+["g3","g","But it never checked the rain. If enough rain is coming, he does not need to water at all."],
+["g4","g","So here is the better way. The agent puts its tool results together, in three steps."],
+["g5","g","Step one, check the rain. If enough rain is likely, the answer is, don't water."],
+["g6","g","Step two, if not, check the soil. Dry soil means water. Moist soil means there is no need."],
+["g7","g","Step three, never guess. If a result it needs is missing, the agent says so."],
+["m2","m","I'm not sure. I couldn't get the forecast!"],
+["g8","g","Tonight the forecast works, so our farmer gets one clear answer."],
+["m3","m","Don't water tomorrow. Rain is likely."],
+["g9","g","Remember, one tool gives you a fact. A good answer joins the facts, and admits what is missing."],
+["g10","g","Follow for the next one, where an agent runs a repair desk for a landlord."]]
