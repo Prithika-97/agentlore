@@ -14,6 +14,13 @@
    "sha": "e8aec6bc1ac406305ae2e507f44d886a6603cfc8280850099183d09b779d3eae",
    "message_id": 17,
    "notes": []
+  },
+  "2026-12-26/1900": {
+   "status": "sent",
+   "version": 1,
+   "sha": "d29cf8c9852f69ef204a88f6eebdad1dce7913d2789ef335e8c661c5ac05c95e",
+   "message_id": 25,
+   "notes": []
   }
  },
  "notices": [
