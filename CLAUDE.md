@@ -6,6 +6,7 @@ Daily short-video pipeline for agentic AI. One 9:16 video a day (19:00 IST) to I
 - plan: `docs/PLAN.md`
 - curriculum: `docs/CURRICULUM-v4.md` (v3 is superseded)
 - daily videos: `autopost/` (collage format, approval on Telegram)
+- weekly long video visuals: `weekly/visuals/SKILL.md` (handwritten notebook, presenter in the corner)
 - old engine: `engine/` (has its own `engine/CLAUDE.md`)
 - brand: `config/brand.yaml`
 

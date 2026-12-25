@@ -1,0 +1,9 @@
+[["g1","g","I start at zero. I press a button called the Hadamard gate."],
+["g2","g","It takes the arrow pointing right, and leaves it pointing diagonally. Exactly halfway between zero and one."],
+["g3","g","So if I looked now, I'd get zero or one, fifty-fifty. Exactly like the coin."],
+["g4","g","But I don't look. I press the same button again."],
+["g5","g","And now I get zero. Every single time."],
+["g6","g","So it isn't a turn. It's a flip, like a mirror."],
+["g7","g","Flip it once, and it changes. Flip it again, and you're back where you started."],
+["g8","g","For one: plus a half, minus a half. Nothing left. They cancelled out."],
+["g9","g","For zero: plus a half, plus a half. That's one whole. A hundred percent."]]
