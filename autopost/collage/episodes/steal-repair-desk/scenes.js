@@ -44,41 +44,40 @@ t=>{const w=Math.sin(t*9),rk=t>=tRk-.35;let g=BG('url(#strt)')+ground('#23a094',
  if(t<tPi+.05)g+=S(540,1040,-2,pop(t,tU),tag(620,150,tx(0,28,78,'How urgent?')));
  g+=S(280,1330,-3,pop(t,tDo+.35),tag(290,110,tx(0,24,64,'now',{c:'#fff'}),'#e4412b'))+S(800,1330,3,pop(t,tDo+.55),tag(290,110,tx(0,24,64,'later',{c:'#fff'}),'#5b6478'));
  return g+GG(235,1810,.6,t,{tl:-3,arm:-8})+M(800,1830,.8,t,{lx:t>tDo?6:-12,ly:-14,ra:-35+w*4})},
-t=>{const w=Math.sin(t*9),mm=t>=L.m1.t-.08,x=t>=tNo;let g=BG('url(#chkb)')+ground('#ffc21a',1660)+badge(2,'routing',t,b2,'#2f7fd1');
+t=>{const w=Math.sin(t*9),mm=t>=L.m1.t-.08,x=t>=tNo;let g=BG('url(#chkb)')+ground('#ffc21a',1660)+zap(t,tPl,200,1010,'#e4412b',240)+badge(2,'routing',t,b2,'#2f7fd1');
  const hit=t>=tPl;
  g+=S(200,1010,-2+(hit&&t<tPl+.4?w*4:0),(hit&&!mm?1.12:1)*pop(t,tPe-.1),who(icWr,'plumber','#2f7fd1'))+S(540,1010,(mm&&!x)?w*2:0,(mm?1.1:1)*pop(t,tPe),who(icRo,'painter','#ffc21a'))+S(880,1010,2,pop(t,tPe+.12),who(icBo,'electrician','#e4412b',46));
- g+=zap(t,tPl,200,1010,'#e4412b',240);
  const q=out((t-tPl+.25)/.35);if(t>tLe)g+=S(560-q*360,1400-q*120,-3,pop(t,tLe)*(1-q*.15),tag(300,220,`<g transform="translate(0 -20) scale(.95)">${pipe(t)}</g>`));
  if(x)g+=S(540,960,0,pop(t,tNo),no);
  g+=M(790,1810,1.0,t,{lx:mm?-10:-12,ly:-14,ra:mm?-50:-10,la:mm?-15:34});if(!mm)g+=GG(270,1830,.55,t);else g+=GG(270,1830,.55,t,{m:'side',brow:12});return g},
 t=>{const w=Math.sin(t*9);let g=BG('url(#str)')+badge(3,'the price',t,b3,'#16776d')+ground('#e4412b',1640);
- g+=S(250,1080,-3,1.1*pop(t,L.g5.t+.2),who(icWr,'plumber','#2f7fd1'));
+ g+=S(250,1030,-3,1.1*pop(t,L.g5.t+.2),who(icWr,'plumber','#2f7fd1'));
  g+=S(730,1060,3+w*.5,pop(t,tFo),bub(500,300,tx(0,-50,48,'fix the pipe',{c:'#5b6478'})+tx(0,72,112,'₹4,000',{f:'B,DejaVu Sans'})))+zap(t,tFo,730,1060,'#e4412b',300);
  g+=S(740,1320,-3,pop(t,tHa),tag(480,110,tx(0,22,62,'the hard part',{c:'#fff'}),'#e4412b'));
- return g+GG(270,1600,.74,t,{brow:t>tHa?14:0,arm:-8})+M(800,1810,.9,t,{ly:-14,lx:-8,ra:-30})},
+ return g+GG(270,1640,.74,t,{brow:t>tHa?14:0,arm:-8})+M(800,1810,.9,t,{ly:-14,lx:-8,ra:-30})},
 t=>{const w=Math.sin(t*9),a=t>=tAp-.08;let g=BG('url(#strr)')+ground('#e4412b',1640);
  for(let i=0;i<5;i++){const p=a?((t-tAp)*.8+i*.2)%1:0;if(t>tSp)g+=S(a?760-p*560:640+i*26,a?1130-Math.sin(p*3.1)*260:1120-i*16,-12+i*7+(a?w*8:0),pop(t,tSp)*(a?.9:1),`<rect x="-115" y="-62" width="230" height="124" rx="12" fill="#4fae62"/><rect x="-97" y="-45" width="194" height="90" rx="8" fill="none" stroke="#fffdf6" stroke-width="6"/>`+tx(0,28,78,'₹',{c:'#fffdf6',f:'B,DejaVu Sans'}))}
- g+=M(720,1760,1.2,t,{ra:a?-55+w*10:-30,la:a?-30:20,ly:-10,lx:a?0:-8});
+ g+=M(770,1760,1.12,t,{ra:a?-55+w*10:-30,la:a?-30:20,ly:-10,lx:a?0:-8});
  if(t>tGo-.05)g+=S(800,800,6+w*2,1.35*pop(t,tGo),tap('#ffc21a'))+zap(t,tGo,800,800,'#14213d',190);
  return g+GG(235,1500,.8,t,{m:a?'wow':undefined,brow:14,tl:-4,arm:a?-10:30})},
 t=>{const w=Math.sin(t*9),l=t>=tLa-.1;let g=BG('url(#chk)')+ground('#23a094',1640);
  if(!l){g+=burst(t,540,1060,470,'#fff3c4')+S(540,1010,w,1.5*pop(t,tSt),`<polygon points="-62,-150 62,-150 150,-62 150,62 62,150 -62,150 -150,62 -150,-62" fill="#e4412b"/>`+tx(0,28,84,'WAIT',{c:'#fff'}))+zap(t,tSt,540,1010,'#14213d',280);
-  return g+GG(230,1640,.7,t,{arm:-14})+M(800,1790,1.0,t,{ra:t>tWa?10:-35,la:t>tWa?40:20,lx:-8,ly:t>tWa?2:-12})}
+  return g+GG(230,1640,.7,t,{arm:-14})+M(780,1790,.92,t,{ra:t>tWa?10:-35,la:t>tWa?40:20,lx:-8,ly:t>tWa?2:-12})}
  const c=tag(620,840,`<path d="M-310-394q0-26 26-26H284q26 0 26 26V-300H-310Z" fill="#14213d"/>`+tx(0,-340,54,"landlord's phone",{c:'#fff'})
   +(t>r1?`<g transform="translate(-190 -190) scale(.8)">${pipe(t)}</g>`+tx(-60,-196,46,'Burst pipe',{a:'start'})+tx(-60,-142,40,'sent 11:00 pm',{a:'start',c:'#5b6478'}):'')
   +(t>r2?`<path d="M-260-80H260" stroke="#e6dfcb" stroke-width="6"/>`+tx(0,60,120,'₹4,000',{f:'B,DejaVu Sans'})+tx(0,118,42,'plumber can come tonight',{c:'#5b6478'}):'')
   +(t>r3-.05?`<g transform="translate(0 270) scale(${pop(t,r3)})"><rect x="-240" y="-76" width="480" height="152" rx="40" fill="#23a094"/>${tx(0,26,76,'Approve',{c:'#fff'})}</g>`:''));
  g+=S(400,1110,-1.5,pop(t,tLa),c);
- return g+M(860,1780,.92,t,{lx:-14,ly:-8,ra:12,la:36})},
+ return g+M(845,1790,.76,t,{lx:-14,ly:-8,ra:12,la:36})},
 t=>{const w=Math.sin(t*9),p=t>=tPp;let g=BG('url(#chkb)')+burst(t,540,1160,560,'#fff3c4')+ground('#2f7fd1',1620);
  g+=GG(300,1230,.9,t,{arm:p?-22+w*4:10,m:p&&t>D('g8')-.2?'happy':undefined})+M(790,1700,1.1,t,{ra:-20,la:t>tSo&&!p?-20+w*8:24,lx:-6});
  g+=S(790,1180,3,pop(t,tSo),tag(400,120,tx(0,22,56,'agent sorts',{c:'#fff'}),'#16776d'));
  return g+S(330,1640,-3,1.05*pop(t,tPp),tag(500,120,tx(0,22,56,'person approves',{c:'#fff'}),'#e4412b'))+zap(t,tPp,330,1640,'#14213d',290)},
 t=>{const w=Math.sin(t*9),n=t>=tTw-.2;let g=BG('url(#str)')+ground('#4fae62',1560);
  if(!n)g+=burst(t,540,1120,540,'#fff3c4')+GG(540,1180,.98,t,{arm:-16+w*4,m:t>tFl?'happy':undefined});
- else{g+=M(220,1590,.86,t,{lx:14,ra:-35+w*10,la:20})+S(860,1590,0,1,`<g transform="scale(-1 1)" style="filter:hue-rotate(215deg)">${masc(0,0,.86,{v:0,r:-w*2,ra:-35-w*10,la:20,lx:14,ly:4}).replaceAll('url(#st)','none')}</g>`);
-  g+=S(540,1440,0,1.08*pop(t,tBk-.35),bike)+S(230,1090,-4,pop(t,tTw+.1),bub(300,150,tx(0,24,70,'₹3,000?',{f:'B,DejaVu Sans'})))+S(840,1090,4,pop(t,tTw+.5),bub(300,150,tx(0,24,70,'₹5,000!',{f:'B,DejaVu Sans'}),'#fffdf6',1))}
+ else{g+=M(250,1590,.8,t,{lx:14,ra:-35+w*10,la:20})+S(830,1590,0,1,`<g transform="scale(-1 1)" style="filter:hue-rotate(215deg)">${masc(0,0,.8,{v:0,r:-w*2,ra:-35-w*10,la:20,lx:14,ly:4}).replaceAll('url(#st)','none')}</g>`);
+  g+=S(540,1440,0,pop(t,tBk-.35),bike)+S(230,1090,-4,pop(t,tTw+.1),bub(300,150,tx(0,24,70,'₹3,000?',{f:'B,DejaVu Sans'})))+S(840,1090,4,pop(t,tTw+.5),bub(300,150,tx(0,24,70,'₹5,000!',{f:'B,DejaVu Sans'}),'#fffdf6',1))}
  return g+S(540,1610,-2,pop(t,tFl),tag(600,120,tx(0,24,66,'@agentic.bytes',{c:'#fff'}),'#14213d'))}];
 const KEY={g1:['eleven','water','ceiling'],g2:['message','three','jobs'],g3:['triage','urgent','burst','squeaky'],g4:['routing','right','leak','plumber'],m1:['painter','paint'],g5:['price','four','thousand','hard'],g6:['mistake','spend'],m2:['approved','golden'],g7:['stop','waits','problem','price','button'],g8:['agent','person','approve'],g9:['steal','two','bike']};
-const PH={g1:[3,2,3,5],g2:[4,5,3],g3:[4,3,5,4,4],g4:[4,3,5,3,4],m1:[3,4],g5:[4,2,5,4,4],g6:[4,3,2,3],m2:[1,3,3],g7:[4,4,4,4,2,4],g8:[1,5,4,4],g9:[3,4,3,3,3]};
+const PH={g1:[3,2,3,5],g2:[4,5,3],g3:[4,3,5,4,4],g4:[4,3,3,3,3,3],m1:[3,4],g5:[4,2,4,3,2,4],g6:[3,4,3,2],m2:[1,3,3],g7:[4,4,4,3,2,2,3],g8:[1,6,3,4],g9:[3,3,3,3,4]};
 play(SC,cut,captions(PH,KEY));
