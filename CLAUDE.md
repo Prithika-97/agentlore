@@ -57,6 +57,8 @@ English for now. Dates in IST.
 Narration sounds like a teacher, not a headline reel.
 
 - Full sentences. No fragments like "The mistake? Calling everything an agent."
+- First line: max 12 words, surprising, true, and clear to someone who never saw the channel. No "our farmer", no recap, no
+  greeting. Something moves and the key words are on screen in the first second (owner, 2026-12-27).
 - Announce lists, then walk them: "You have three options. Option one is...". One sentence per item: what it is and what it does.
 - Name a thing fully before using it.
 - Order: what it is, how it works, example from the scenario.
@@ -73,7 +75,8 @@ Narration sounds like a teacher, not a headline reel.
 - 2 s end card after the last spoken word (`engine/pipeline/end_card.py`). Top 250 px and bottom 350 px stay clear.
 - Instagram caption: hook, 2-3 lines on what it teaches, follow line, 5-8 relevant hashtags. No "code: link in bio" line
   (owner, 2026-12-27: the link is no longer in the bio).
-- YouTube caption, max 100 characters: hook, `More daily on IG: @agentic.bytes`, `#Shorts`. The description points to
+- YouTube title: one short clean hook, max 60 characters, then `#shorts`. No Instagram text in it (owner, 2026-12-27).
+  The description points to
   instagram.com/agentic.bytes. No GitHub link in YouTube text.
 
 ## Content (strategy v4, 2026-12-20)
@@ -82,6 +85,8 @@ Narration sounds like a teacher, not a headline reel.
   well, change the scenario.
 - Open on a concrete problem, never on news or a paper. Flow: problem, why the naive fix breaks, one concept as an animated
   architecture, trade-off, recap with `M<x>·E<y>` and what's next.
+- About one video in three has a Tamil speaker's problem at its centre, with Tamil on screen and in the title's idea. These are
+  marked `"tamil": true` in the calendar. Tamil is spoken only from a recording. The owner checks the wording.
 - One concept per video. Explain every technical or field term in plain words the first time.
 - Scenarios are fictional and labelled "example". No real farmer, artist, court, family or company shown doing something.
 - No medical, legal or financial advice to viewers. Teach how the system is built. Module 7 is home help, not health care.

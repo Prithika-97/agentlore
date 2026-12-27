@@ -370,7 +370,8 @@
    "standalone": true,
    "illustrative_scenario": true,
    "sources": [],
-   "note": "A2A spec to be re-checked before scripting."
+   "note": "A2A spec to be re-checked before scripting.",
+   "tamil": true
   },
   {
    "date": "2026-12-29",
@@ -445,7 +446,8 @@
    "standalone": true,
    "illustrative_scenario": true,
    "sources": [],
-   "note": "Sources for RAG to be chosen when scripting."
+   "note": "Sources for RAG to be chosen when scripting.",
+   "tamil": true
   },
   {
    "date": "2027-01-01",
@@ -527,7 +529,8 @@
    "standalone": true,
    "illustrative_scenario": true,
    "sources": [],
-   "note": "Added from the series map. Sources to be chosen when scripting."
+   "note": "Added from the series map. Sources to be chosen when scripting.",
+   "tamil": true
   },
   {
    "date": "2027-01-04",
