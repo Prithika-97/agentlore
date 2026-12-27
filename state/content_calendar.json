@@ -353,7 +353,7 @@
    "date": "2026-12-28",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "planned",
+   "status": "rendered",
    "kind": "agent-vs-agent",
    "module": null,
    "episode": null,
@@ -369,8 +369,17 @@
    "style_hint": "lore-map",
    "standalone": true,
    "illustrative_scenario": true,
-   "sources": [],
-   "note": "A2A spec to be re-checked before scripting."
+   "sources": [
+    {
+     "title": "The Automated but Risky Game (arXiv 2506.00073)",
+     "url": "https://arxiv.org/abs/2506.00073"
+    },
+    {
+     "title": "OWASP LLM07:2025 System Prompt Leakage",
+     "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+    }
+   ],
+   "note": "Episode folder: autopost/collage/episodes/avsa-used-bike. A2A itself is not mentioned in the video."
   },
   {
    "date": "2026-12-29",
