@@ -17,6 +17,7 @@ def problems(folder, posted=()):
     if len(ig) > 2200: out.append("Instagram caption is over 2200 characters")
     tags = len(re.findall(r"#\w+", ig))
     if not 5 <= tags <= 8: out.append(f"Instagram caption has {tags} hashtags, use 5 to 8")
+    if re.search(r"link in (my |the )?bio|github\.com", ig, re.I): out.append("Instagram caption points to a code link, it is no longer in the bio")
     if re.search(r"github|free code", yt, re.I): out.append("YouTube text mentions GitHub or free code")
     if "@agentic.bytes" not in yt: out.append("YouTube text doesn't point to @agentic.bytes")
     if re.search(r"comment\s+[\"'A-Z]+\s+(to|for|and)\b", ig): out.append("engagement bait in the caption")

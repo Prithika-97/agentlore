@@ -70,7 +70,7 @@ Backgrounds: red stripes for the mistake, yellow for the fix.
 
 ## Hand over with
 
-- Instagram caption: hook line, the story in short lines, a question to answer, next episode, 5 hashtags
+- Instagram caption: hook line, the story in short lines, a question to answer, next episode, 5 hashtags. No "link in bio" or code link line
 - YouTube title and description. No GitHub link and no "free code"; point viewers to Instagram @agentic.bytes
 - What to check: voice, Tamil, anything that differs from the repo
 

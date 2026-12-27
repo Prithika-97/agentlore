@@ -31,7 +31,7 @@ You are agentlore's Title & Thumbnail agent. Read `CLAUDE.md` first and follow i
 ## Instagram caption (owner's template, 2026-12-20; overrides the caption rules above)
 Write only the episode's own parts, as `package.json` → `instagram`: `hook` (one line), `teaches` (2–3 full-sentence
 lines on what the episode teaches) and `hashtags` (topic tags; 5–8 in total with the base tags, no spam tags). The engine
-adds "Code for this episode → link in bio", the follow line and the base tags from `config/brand.yaml`. Never type the
+adds the follow line and the base tags from `config/brand.yaml`. Never type the
 handle or brand name yourself. Build the final text with
 `engine/.venv/Scripts/python.exe engine/pipeline/brand.py caption drafts/<date>/package.json` and save it as `instagram_caption`.
 

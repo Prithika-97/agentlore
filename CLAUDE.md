@@ -71,7 +71,8 @@ Narration sounds like a teacher, not a headline reel.
 - Names, handles, colours, fonts, asset paths, end-card and caption wording come from `config/brand.yaml` through
   `engine/pipeline/brand.py`. Don't hard-code them.
 - 2 s end card after the last spoken word (`engine/pipeline/end_card.py`). Top 250 px and bottom 350 px stay clear.
-- Instagram caption: hook, 2-3 lines on what it teaches, code line, follow line, 5-8 relevant hashtags.
+- Instagram caption: hook, 2-3 lines on what it teaches, follow line, 5-8 relevant hashtags. No "code: link in bio" line
+  (owner, 2026-12-27: the link is no longer in the bio).
 - YouTube caption, max 100 characters: hook, `More daily on IG: @agentic.bytes`, `#Shorts`. The description points to
   instagram.com/agentic.bytes. No GitHub link in YouTube text.
 

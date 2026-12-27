@@ -42,11 +42,11 @@ def hashtags(b: dict, extra: list[str]) -> list[str]:
 
 
 def instagram_caption(b: dict, hook: str, teaches: list[str], extra_tags: list[str]) -> dict:
-    """Hook line, 2-3 lines on what the episode teaches, code line, follow line, then 5-8 hashtags."""
+    """Hook line, 2-3 lines on what the episode teaches, follow line, then 5-8 hashtags."""
     if not 2 <= len(teaches) <= 3:
         raise ValueError(f"the caption needs 2-3 'teaches' lines, got {len(teaches)}")
     c = b["instagram_caption"]
-    body = "\n\n".join([hook.strip(), "\n".join(t.strip() for t in teaches), _fill(c["code"], b) + "\n" + _fill(c["follow"], b)])
+    body = "\n\n".join([hook.strip(), "\n".join(t.strip() for t in teaches), _fill(c["follow"], b)])
     return {"caption": body, "hashtags": hashtags(b, extra_tags)}
 
 
