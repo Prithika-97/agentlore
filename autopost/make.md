@@ -20,9 +20,7 @@ Read `CLAUDE.md` and `autopost/collage/SKILL.md` first. This run never posts any
    Look at `sheet.jpg` after it.
 5. Copy to `.outbox/<date>/<slot>/video.mp4` and write `post.json` beside it:
    `marker, topic, version, instagram_caption, youtube_title, youtube_description, sources, please_check`.
-   If the calendar item has `"tamil": true`, follow the Tamil rule in `CLAUDE.md` and put every Tamil phrase with its English
-   meaning in `please_check`.
-   `please_check` lists what a person should verify, like Tamil wording. The title and description follow `CLAUDE.md`.
+   `please_check` lists what a person should verify. The title and description follow `CLAUDE.md`.
 6. `python autopost/check.py .outbox/<date>/<slot>` must print `ok`. If it can't be fixed, leave the slot empty and write a
    short reason in `.outbox/notices/<date>-make.txt`. No video beats a weak one.
 7. `python autopost/outbox.py push "video for <date>"`.

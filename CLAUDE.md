@@ -85,8 +85,7 @@ Narration sounds like a teacher, not a headline reel.
   well, change the scenario.
 - Open on a concrete problem, never on news or a paper. Flow: problem, why the naive fix breaks, one concept as an animated
   architecture, trade-off, recap with `M<x>·E<y>` and what's next.
-- About one video in three has a Tamil speaker's problem at its centre, with Tamil on screen and in the title's idea. These are
-  marked `"tamil": true` in the calendar. Tamil is spoken only from a recording. The owner checks the wording.
+- No Tamil voices or Tamil episodes for now. The accent isn't clear (owner, 2026-12-27).
 - One concept per video. Explain every technical or field term in plain words the first time.
 - Scenarios are fictional and labelled "example". No real farmer, artist, court, family or company shown doing something.
 - No medical, legal or financial advice to viewers. Teach how the system is built. Module 7 is home help, not health care.
