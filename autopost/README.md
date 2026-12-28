@@ -8,6 +8,9 @@ One video a day. Nothing is posted without a tap on Approve.
 | on push | send it to Telegram with Approve and Skip | GitHub Actions, `telegram.yml` |
 | 18:40 | post the approved video at 19:00 | Claude scheduled task, `publish.md` |
 
+Approve and Skip are keyboard buttons that send a message. Telegram keeps a message for 24 hours, but drops an inline button
+tap after 150 seconds. The bot can take hours to answer.
+
 No answer means no post. Replying to a video with text puts it on hold and asks for a new version.
 
 ## Setup

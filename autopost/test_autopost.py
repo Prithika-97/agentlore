@@ -51,6 +51,9 @@ class Bridge(unittest.TestCase):
     def tap(self, act, mid, who=ME, n=1):
         Fake.updates.append({"update_id": n, "callback_query": {"id": "1", "from": {"id": who}, "data": f"{act}:{self.key}", "message": {"message_id": mid, "chat": {"id": who}}}})
 
+    def press(self, word, v=1, who=ME, n=1):
+        Fake.updates.append({"update_id": n, "message": {"from": {"id": who}, "chat": {"id": who}, "text": f"{word} {self.day} 9 AM v{v}"}})
+
     def videos(self):
         return [f for m, f in Fake.sent if m == "sendVideo"]
 
@@ -66,6 +69,24 @@ class Bridge(unittest.TestCase):
     def test_stranger_cannot_approve(self):
         mid = self.run_bridge()["posts"][self.key]["message_id"]
         self.tap("ok", mid, who=STRANGER); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "sent")
+
+    def test_keyboard_button_approves_and_skips(self):
+        self.run_bridge()
+        keys = [b["text"] for b in json.loads(self.videos()[0]["reply_markup"])["keyboard"][0]]
+        self.assertEqual(keys, [f"✅ Approve {self.day} 9 AM v1", f"❌ Skip {self.day} 9 AM v1"])
+        self.press("✅ Approve", n=1); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "approved")
+        self.press("❌ Skip", n=2); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "skipped")
+
+    def test_keyboard_ignores_strangers_and_old_versions(self):
+        self.run_bridge()
+        self.press("✅ Approve", who=STRANGER, n=1); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "sent")
+        self.write(2); self.run_bridge()
+        self.press("✅ Approve", v=1, n=2); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "sent")
+        self.press("✅ Approve", v=2, n=3); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "approved")
+
+    def test_only_the_whole_button_text_counts(self):
+        self.run_bridge()
+        self.press("do not Approve", n=1); self.assertEqual(self.run_bridge()["posts"][self.key]["status"], "sent")
 
     def test_reply_asks_for_changes_then_new_version_needs_new_approval(self):
         mid = self.run_bridge()["posts"][self.key]["message_id"]

@@ -11,13 +11,15 @@ Reads TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from the environment. The outbox f
     notices/*.txt             plain messages to send once
 """
 import hashlib, json, os, re, sys, time, urllib.error, urllib.request, uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 OWNER = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 SLOT = {"0900": "9 AM", "1900": "7 PM"}
+IST = timezone(timedelta(hours=5, minutes=30))
+ANSWER = re.compile(r"(?:\W*\s)?(Approve|Skip) (\d{4}-\d\d-\d\d) (9 AM|7 PM) v(\d+)", re.I)
 
 
 class TelegramError(Exception):
@@ -60,8 +62,34 @@ def fingerprint(folder):
     return h.hexdigest()
 
 
-def buttons(key):
-    return {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": f"ok:{key}"}, {"text": "❌ Skip", "callback_data": f"no:{key}"}]]}
+def buttons(key, version):
+    """Keyboard buttons, which send a normal message. Telegram drops an inline button tap after 150 seconds
+    but keeps a message for 24 hours, and this job often runs hours apart."""
+    day, slot = key.split("/")
+    name = f"{day} {SLOT[slot]} v{version}"
+    return {"keyboard": [[{"text": f"✅ Approve {name}"}, {"text": f"❌ Skip {name}"}]], "resize_keyboard": True, "is_persistent": True}
+
+
+def too_late(key):
+    """The posting run looks once, about 15 minutes before the slot."""
+    return datetime.now(IST) > datetime.strptime(key, "%Y-%m-%d/%H%M").replace(tzinfo=IST) - timedelta(minutes=15)
+
+
+def decide(box, dec, key, ok):
+    p = dec["posts"][key]
+    if locked(box, key):
+        say(f"{key} has already gone out, so I can't change it.")
+        return
+    p["status"] = "approved" if ok else "skipped"
+    day, slot = key.split("/")
+    if not ok:
+        text = "Skipped. It won't be posted. Tap Approve if you change your mind."
+    elif too_late(key):
+        text = f"Approved, but this came after the check for {day}, {SLOT[slot]}. If it isn't live, ask Claude in the chat to post it."
+    else:
+        text = f"Approved. It goes out {day}, {SLOT[slot]}."
+    say(text, reply_to_message_id=p["message_id"], allow_sending_without_reply="true")
+    print(p["status"], key)
 
 
 def send_new(box, dec):
@@ -74,8 +102,8 @@ def send_new(box, dec):
         if f.parent.parent.name < today or (old and old["version"] >= version):
             continue
         when = f"{f.parent.parent.name}, {SLOT[f.parent.name]}"
-        msg = call("sendVideo", {"chat_id": OWNER, "supports_streaming": "true", "width": 1080, "height": 1920, "reply_markup": buttons(key),
-                                 "caption": f"{post['marker']}: {post['topic']}\nGoes out {when} if you approve."}, f.parent / "video.mp4")
+        msg = call("sendVideo", {"chat_id": OWNER, "supports_streaming": "true", "width": 1080, "height": 1920, "reply_markup": buttons(key, version),
+                                 "caption": f"{post['marker']}: {post['topic']}\nGoes out {when} if you approve.\nUse the Approve button below the chat. I may take a few hours to answer, your tap is kept."}, f.parent / "video.mp4")
         say(f"INSTAGRAM\n{post['instagram_caption']}")
         text = f"YOUTUBE\n{post['youtube_title']}\n\n{post['youtube_description']}"
         if post.get("please_check"):
@@ -109,14 +137,15 @@ def collect(box, dec):
             if not p or q["message"]["message_id"] != p["message_id"]:
                 say("That was an older version. Please use the buttons on the newest one.")
                 continue
-            if locked(box, key):
-                say(f"{key} has already gone out, so I can't change it.")
+            decide(box, dec, key, act == "ok")
+        elif hit := ANSWER.fullmatch(m.get("text", "").strip()):
+            word, day, at, version = hit.groups()
+            key = f"{day}/{next(k for k, v in SLOT.items() if v == at.upper())}"
+            p = dec["posts"].get(key)
+            if not p or p["version"] != int(version):
+                say("That was an older version. Please use the buttons under the newest one.")
                 continue
-            p["status"] = "approved" if act == "ok" else "skipped"
-            day, slot = key.split("/")
-            say(f"Approved. It goes out {day}, {SLOT[slot]}." if act == "ok" else "Skipped. It won't be posted. Tap Approve if you change your mind.",
-                reply_to_message_id=p["message_id"], allow_sending_without_reply="true")
-            print(p["status"], key)
+            decide(box, dec, key, word.lower() == "approve")
         elif m.get("reply_to_message") and m.get("text"):
             for key, p in dec["posts"].items():
                 if p["message_id"] == m["reply_to_message"]["message_id"] and not locked(box, key):
