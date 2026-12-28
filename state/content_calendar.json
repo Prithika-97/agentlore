@@ -385,7 +385,7 @@
    "date": "2026-12-29",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
-   "status": "planned",
+   "status": "rendered",
    "kind": "module",
    "module": 3,
    "episode": 1,
@@ -404,8 +404,25 @@
    "style_hint": "lore-map",
    "standalone": true,
    "illustrative_scenario": true,
-   "sources": [],
-   "note": "Docs for context limits to be checked when scripting."
+   "sources": [
+    {
+     "title": "Context windows (Claude docs)",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "title": "What are tokens and how to count them (OpenAI help)",
+     "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+    },
+    {
+     "title": "Lost in the Middle (arXiv 2307.03172)",
+     "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+     "title": "Single context recording (BAJR)",
+     "url": "https://www.bajr.org/single-context-recording/"
+    }
+   ],
+   "note": "Episode folder: autopost/collage/episodes/m3e1. No example code for module 3 yet."
   },
   {
    "date": "2026-12-30",
@@ -557,6 +574,32 @@
    "learning_objective": "After this, you can explain how links between facts help an agent connect them.",
    "presentation": "build-up",
    "hook_pattern": "question",
+   "level": "beginner→builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "illustrative_scenario": true,
+   "sources": [],
+   "note": "Added from the series map. Sources to be chosen when scripting."
+  },
+  {
+   "date": "2027-01-05",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
+   "status": "planned",
+   "kind": "module",
+   "module": 3,
+   "episode": 5,
+   "marker": "M3·E5",
+   "format": "module",
+   "field": "History and archaeology",
+   "mission": "The Archaeologist's Notebook",
+   "constraint": "No context window holds the whole archive",
+   "adds_to_diagram": "every answer points at its note",
+   "scenario": "the agent says where a coin was found, and the team asks which note says so",
+   "concept": "always cite the source note",
+   "learning_objective": "After this, you can make an agent point every answer at the note it came from.",
+   "presentation": "failure-fix",
+   "hook_pattern": "mistake",
    "level": "beginner→builder",
    "style_hint": "lore-map",
    "standalone": true,

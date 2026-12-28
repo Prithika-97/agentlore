@@ -1,0 +1,13 @@
+[["g1","g","The more an AI reads at once, the more it can miss."],
+["g2","g","On a dig, every layer of soil gets its own written record. In this example, an archaeologist has twenty thousand notes."],
+["g3","g","She asks one question. Where did we find the blue pot?"],
+["m1","m","Easy! I will read everything!"],
+["g4","g","But a model has a context window. That is all the text it can see at one time. Think of it as a desk."],
+["g5","g","Many big models have room for about one million tokens, which are small pieces of text. These notes need about four million."],
+["g6","g","So the pile does not fit. Here is the common mistake. People just wait for a bigger desk."],
+["g7","g","A bigger desk holds more paper, but the right note gets harder to find."],
+["m2","m","It is in here somewhere!"],
+["g8","g","So how do you fix it? Choose first. Put only the few notes that matter on the desk, and then ask."],
+["m3","m","I found it! It was by the old wall!"],
+["g9","g","Remember, do not give a model everything. Give it the right few pages."],
+["g10","g","Follow for the next one, where one retry switches on the same water pump twice."]]
