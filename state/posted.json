@@ -70,6 +70,15 @@
    "instagram": "https://www.instagram.com/reel/DhdFvrbhFI5/",
    "youtube": "https://www.youtube.com/watch?v=zlYBstNa0hI",
    "note": "approved by the owner in the Claude chat, not by the Telegram button"
+  },
+  {
+   "marker": "Agent vs Agent",
+   "topic": "two agents bargain over a used bike: keep the price limit in code, not in the instructions",
+   "format": "agent-vs-agent",
+   "date": "2026-12-28",
+   "instagram": "https://www.instagram.com/reel/DhfpiDXBZSH/",
+   "youtube": "https://www.youtube.com/watch?v=r9oEDhedohs",
+   "note": "approved by the owner in the Claude chat, not by the Telegram button"
   }
  ]
 }
