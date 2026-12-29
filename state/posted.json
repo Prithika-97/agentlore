@@ -79,6 +79,14 @@
    "instagram": "https://www.instagram.com/reel/DhfpiDXBZSH/",
    "youtube": "https://www.youtube.com/watch?v=r9oEDhedohs",
    "note": "approved by the owner in the Claude chat, not by the Telegram button"
+  },
+  {
+   "marker": "M3·E1",
+   "topic": "context window limits: why a model can't read the whole archive at once",
+   "format": "module",
+   "date": "2026-12-29",
+   "instagram": "https://www.instagram.com/reel/DhiMTTwSzNG/",
+   "youtube": "https://www.youtube.com/watch?v=fGljiJZIKV4"
   }
  ]
 }
