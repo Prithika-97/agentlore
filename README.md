@@ -1,15 +1,35 @@
 # agentlore
 
-Pipeline that researches, scripts, fact-checks, voices and renders one short video a day about agentic AI.
-Claude Code subagents plus a Remotion/ffmpeg engine, running locally.
+Makes one short video a day about agentic AI, waits for my approval on Telegram, then posts it.
 
 Output: [@agentic.bytes](https://instagram.com/agentic.bytes) (Reels) and Tech with Prithi (YouTube Shorts).
 
-```
-research -> calendar -> script -> fact-check -> visuals -> voice -> render + QC -> review/ -> (approve) -> post
-                          ^            |                                 |
-                          +-- blocked -+                                 +-- report.json
-```
+## How it works
+
+![Daily workflow: make, approve on Telegram, post](assets/workflow.svg)
+
+Times are IST.
+
+| step | runs on | instructions |
+|---|---|---|
+| make | Claude scheduled task | [`autopost/make.md`](autopost/make.md) |
+| approve | GitHub Actions and a Telegram bot | [`autopost/bridge.py`](autopost/bridge.py) |
+| post | Claude scheduled task, vidIQ | [`autopost/publish.md`](autopost/publish.md) |
+
+`autopost/post.py` compares the video and text with what was approved. If either changed, nothing is posted.
+
+### Subagents
+
+Nine Claude Code subagents in `.claude/agents/`, started by hand from slash commands. The daily run above doesn't call them.
+
+| started by | agents, in order |
+|---|---|
+| `/research-daily` | trend-researcher, curriculum-architect |
+| `/research-weekly` | trend-researcher and competitor-gap-analyst, timing-strategist, curriculum-architect |
+| `/draft <date>` | scriptwriter, fact-checker, visual-designer, title-thumbnail, fact-checker again |
+| asking for it | producer, renders the draft with `engine/` |
+
+A draft that fails the fact-check goes back to the scriptwriter, at most twice.
 
 ## Content
 
@@ -35,6 +55,9 @@ Scenarios are fictional. Technical and field claims are sourced.
 
 ## Stack
 
+Stack, setup, usage and QC below are for the local pipeline (`engine/` and the subagents). The daily run has its own notes in
+[`autopost/README.md`](autopost/README.md).
+
 | layer | tools |
 |---|---|
 | agents | [Claude Code](https://claude.com/claude-code) subagents (`.claude/agents/`) and slash commands (`.claude/commands/`) |
@@ -50,6 +73,8 @@ Scenarios are fictional. Technical and field claims are sourced.
 ## Layout
 
 ```
+autopost/              daily run: make, approve, post
+  collage/             paper-collage video engine and episodes
 .claude/agents/        one file per agent
 .claude/commands/      /research-daily, /research-weekly, /draft
 config/brand.yaml      names, handles, colours, fonts, end card, caption templates
