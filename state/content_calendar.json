@@ -428,7 +428,7 @@
    "date": "2026-12-30",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
-   "status": "planned",
+   "status": "rendered",
    "kind": "agent-clinic",
    "module": null,
    "episode": null,
@@ -444,8 +444,21 @@
    "style_hint": "lore-map",
    "standalone": true,
    "illustrative_scenario": true,
-   "sources": [],
-   "note": "Follows M2·E4 on purpose: retries cause this bug."
+   "sources": [
+    {
+     "title": "Making retries safe with idempotent APIs (Amazon Builders' Library)",
+     "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+    },
+    {
+     "title": "Idempotent requests (Stripe API docs)",
+     "url": "https://docs.stripe.com/api/idempotent_requests"
+    },
+    {
+     "title": "Tool annotations (Model Context Protocol blog)",
+     "url": "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/"
+    }
+   ],
+   "note": "Follows M2·E4 on purpose: retries cause this bug. Episode folder: autopost/collage/episodes/clinic-pump-twice. The example repo has no pump tool."
   },
   {
    "date": "2026-12-31",
@@ -606,6 +619,32 @@
    "illustrative_scenario": true,
    "sources": [],
    "note": "Added from the series map. Sources to be chosen when scripting."
+  },
+  {
+   "date": "2027-01-06",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
+   "status": "planned",
+   "kind": "module",
+   "module": 3,
+   "episode": 6,
+   "marker": "M3·E6",
+   "format": "module",
+   "field": "History and archaeology",
+   "mission": "The Archaeologist's Notebook",
+   "constraint": "No context window holds the whole archive",
+   "adds_to_diagram": "old and wrong notes retired",
+   "scenario": "an old note says one thing, a newer dig proves it wrong, and the agent still trusts the old one",
+   "concept": "deciding what to forget",
+   "learning_objective": "After this, you can explain why an agent should retire old and wrong notes.",
+   "presentation": "before-after",
+   "hook_pattern": "contrarian",
+   "level": "beginner→builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "illustrative_scenario": true,
+   "sources": [],
+   "note": "Added from the series map. Closes Module 3. Sources to be chosen when scripting."
   }
  ]
 }
