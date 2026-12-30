@@ -87,6 +87,14 @@
    "date": "2026-12-29",
    "instagram": "https://www.instagram.com/reel/DhiMTTwSzNG/",
    "youtube": "https://www.youtube.com/watch?v=fGljiJZIKV4"
+  },
+  {
+   "marker": "Agent Clinic",
+   "topic": "idempotency: a retry must not run the same water pump twice",
+   "format": "agent-clinic",
+   "date": "2026-12-30",
+   "instagram": "https://www.instagram.com/reel/Dhkw8M0BZh_/",
+   "youtube": "https://www.youtube.com/watch?v=UN5d8liHUaA"
   }
  ]
 }
