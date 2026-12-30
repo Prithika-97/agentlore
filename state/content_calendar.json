@@ -464,7 +464,7 @@
    "date": "2026-12-31",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "planned",
+   "status": "rendered",
    "kind": "module",
    "module": 3,
    "episode": 2,
@@ -483,14 +483,27 @@
    "style_hint": "lore-map",
    "standalone": true,
    "illustrative_scenario": true,
-   "sources": [],
-   "note": "Sources for RAG to be chosen when scripting."
+   "sources": [
+    {
+     "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., arXiv 2005.11401)",
+     "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "title": "Contextual retrieval (Anthropic Engineering)",
+     "url": "https://www.anthropic.com/engineering/contextual-retrieval"
+    },
+    {
+     "title": "Why language models hallucinate (OpenAI)",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ],
+   "note": "Episode folder: autopost/collage/episodes/m3e2. No example code for Module 3 yet. Its last line promises the Lab notes email episode."
   },
   {
    "date": "2027-01-01",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
-   "status": "rendered",
+   "status": "planned",
    "kind": "lab-notes",
    "module": null,
    "episode": null,
@@ -512,7 +525,7 @@
      "url": "https://www.alphaxiv.org/abs/2612.15274"
     }
    ],
-   "note": "Rendered 13 Dec (drafts/2026-12-14/). Before posting: re-check the preprint, cut its old last line, add the end card, rewrite the package, owner's approval.",
+   "note": "Promised by M3·E2. The 13 Dec render (drafts/2026-12-14/) is in the old style: remake it in the collage format and re-check the preprint first.",
    "draft": "drafts/2026-12-14/"
   },
   {
