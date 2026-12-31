@@ -464,7 +464,7 @@
    "date": "2026-12-31",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "rendered",
+   "status": "skipped",
    "kind": "module",
    "module": 3,
    "episode": 2,
@@ -497,13 +497,13 @@
      "url": "https://openai.com/index/why-language-models-hallucinate/"
     }
    ],
-   "note": "Episode folder: autopost/collage/episodes/m3e2. No example code for Module 3 yet. Its last line promises the Lab notes email episode."
+   "note": "Episode folder: autopost/collage/episodes/m3e2. No example code for Module 3 yet. Its last line promises the Lab notes email episode. Owner tapped Skip on 31 Dec."
   },
   {
    "date": "2027-01-01",
    "slot_ist": "18:30",
    "slot_instagram_ist": "19:30",
-   "status": "planned",
+   "status": "rendered",
    "kind": "lab-notes",
    "module": null,
    "episode": null,
@@ -523,9 +523,13 @@
     {
      "title": "Authorizing Agent Tool Calls on Clean Model State (Escrow), arXiv 2612.15274 (preprint)",
      "url": "https://www.alphaxiv.org/abs/2612.15274"
+    },
+    {
+     "title": "LLM01:2026 Prompt Injection (OWASP)",
+     "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
     }
    ],
-   "note": "Promised by M3·E2. The 13 Dec render (drafts/2026-12-14/) is in the old style: remake it in the collage format and re-check the preprint first.",
+   "note": "Episode folder: autopost/collage/episodes/lab-hidden-email. Preprint re-checked 1 Jan (v1, Table 3). Its last line promises Agent or Not? with the sick teacher.",
    "draft": "drafts/2026-12-14/"
   },
   {
@@ -658,6 +662,32 @@
    "illustrative_scenario": true,
    "sources": [],
    "note": "Added from the series map. Closes Module 3. Sources to be chosen when scripting."
+  },
+  {
+   "date": "2027-01-07",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
+   "status": "planned",
+   "kind": "module",
+   "module": 4,
+   "episode": 1,
+   "marker": "M4·E1",
+   "format": "module",
+   "field": "Space and Earth observation",
+   "mission": "Mission Control",
+   "constraint": "Limited passes, clouds, and a flood that starts mid-plan",
+   "adds_to_diagram": "targets, passes, a plan",
+   "scenario": "one satellite, a list of places to photograph, and only a few passes a day",
+   "concept": "plan-and-execute",
+   "learning_objective": "After this, you can explain why an agent writes a plan first and then carries it out step by step.",
+   "presentation": "build-up",
+   "hook_pattern": "problem",
+   "level": "beginner→builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "illustrative_scenario": true,
+   "sources": [],
+   "note": "Added from the series map. Opens Module 4. Sources to be chosen when scripting."
   }
  ]
 }
