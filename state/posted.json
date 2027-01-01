@@ -95,6 +95,14 @@
    "date": "2026-12-30",
    "instagram": "https://www.instagram.com/reel/Dhkw8M0BZh_/",
    "youtube": "https://www.youtube.com/watch?v=UN5d8liHUaA"
+  },
+  {
+   "marker": "Lab notes",
+   "topic": "prompt injection: check every send against what you asked, not what the agent just read",
+   "format": "lab-notes",
+   "date": "2027-01-01",
+   "instagram": "https://www.instagram.com/reel/Dhp6iEki4a5/",
+   "youtube": "https://www.youtube.com/watch?v=ZD5RWyhPyVM"
   }
  ]
 }
