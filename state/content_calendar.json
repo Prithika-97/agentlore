@@ -536,7 +536,7 @@
    "date": "2027-01-02",
    "slot_ist": "17:00",
    "slot_instagram_ist": "18:00",
-   "status": "planned",
+   "status": "rendered",
    "kind": "agent-or-not",
    "module": null,
    "episode": null,
@@ -554,10 +554,15 @@
    "illustrative_scenario": true,
    "sources": [
     {
-     "title": "Building effective agents (Anthropic Engineering, 19 Dec 2024)",
-     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+     "title": "Building effective agents (Anthropic, 19 Dec 2024)",
+     "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+     "title": "How to assign cover (Arbor help centre)",
+     "url": "https://support.arbor-education.com/hc/en-us/articles/115004465089"
     }
-   ]
+   ],
+   "note": "Episode folder: autopost/collage/episodes/aon-sick-teacher. No example code for it. Its last line promises M3·E3, the agent that forgets last year's dig."
   },
   {
    "date": "2027-01-03",
@@ -688,6 +693,32 @@
    "illustrative_scenario": true,
    "sources": [],
    "note": "Added from the series map. Opens Module 4. Sources to be chosen when scripting."
+  },
+  {
+   "date": "2027-01-08",
+   "slot_ist": "17:00",
+   "slot_instagram_ist": "18:00",
+   "status": "planned",
+   "kind": "module",
+   "module": 4,
+   "episode": 2,
+   "marker": "M4·E2",
+   "format": "module",
+   "field": "Space and Earth observation",
+   "mission": "Mission Control",
+   "constraint": "Limited passes, clouds, and a flood that starts mid-plan",
+   "adds_to_diagram": "cloud cover and pass limits",
+   "scenario": "clouds cover half the list, and the satellite still has only a few passes",
+   "concept": "planning inside constraints",
+   "learning_objective": "After this, you can explain how an agent plans around limits it cannot change.",
+   "presentation": "failure-fix",
+   "hook_pattern": "question",
+   "level": "beginner→builder",
+   "style_hint": "lore-map",
+   "standalone": true,
+   "illustrative_scenario": true,
+   "sources": [],
+   "note": "Added from the series map. Sources to be chosen when scripting."
   }
  ]
 }
