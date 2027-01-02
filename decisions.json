@@ -1,0 +1,93 @@
+{
+ "offset": 492402166,
+ "posts": {
+  "2026-12-24/1900": {
+   "status": "approved",
+   "version": 2,
+   "sha": "79ed5523aea975357afcf612c5ad44ddef12e320e0cdf43fbe2f0a78d90b131d",
+   "message_id": 8,
+   "notes": []
+  },
+  "2026-12-25/1900": {
+   "status": "sent",
+   "version": 1,
+   "sha": "e8aec6bc1ac406305ae2e507f44d886a6603cfc8280850099183d09b779d3eae",
+   "message_id": 17,
+   "notes": []
+  },
+  "2026-12-26/1900": {
+   "status": "approved",
+   "version": 1,
+   "sha": "d29cf8c9852f69ef204a88f6eebdad1dce7913d2789ef335e8c661c5ac05c95e",
+   "message_id": 25,
+   "notes": []
+  },
+  "2026-12-27/1900": {
+   "status": "sent",
+   "version": 1,
+   "sha": "4bb28e310e8d456251438a871bd2dfc357aadc33bb64570eb097bad6fdb2b711",
+   "message_id": 33,
+   "notes": []
+  },
+  "2026-12-28/1900": {
+   "status": "sent",
+   "version": 1,
+   "sha": "51744568c11d92fe3fa5ada14ee6b5b876c51a8125a1a6518524819010bb8e89",
+   "message_id": 38,
+   "notes": []
+  },
+  "2026-12-29/1900": {
+   "status": "approved",
+   "version": 1,
+   "sha": "1dffb2289ac7180e966326f0eb04be69c75d97e9f3b49fbd8f5e5f57739f381c",
+   "message_id": 45,
+   "notes": []
+  },
+  "2026-12-30/1900": {
+   "status": "approved",
+   "version": 1,
+   "sha": "1573059890dffa197e022ce9bbb7bff1324ed469dbee5e6a35943514a7c173d9",
+   "message_id": 51,
+   "notes": []
+  },
+  "2026-12-31/1900": {
+   "status": "skipped",
+   "version": 1,
+   "sha": "43c2d6af25097996b55cd81624f3055daa6eb0c24fece0745dc4552ec08c190f",
+   "message_id": 57,
+   "notes": []
+  },
+  "2027-01-01/1900": {
+   "status": "approved",
+   "version": 1,
+   "sha": "3ad626cd53342b23e4f13ac4e7efcba68ed386190f21403456b863d9ac51de41",
+   "message_id": 64,
+   "notes": []
+  },
+  "2027-01-02/1900": {
+   "status": "approved",
+   "version": 1,
+   "sha": "c8aca414e42aaa45bde29906a398d579d02460bd34fe166ef58b91c130823a78",
+   "message_id": 70,
+   "notes": []
+  }
+ },
+ "notices": [
+  "2026-12-23-order.txt",
+  "2026-12-24-youtube.txt",
+  "2026-12-24-live.txt",
+  "2026-12-24-youtube-live.txt",
+  "2026-12-25-1900.txt",
+  "2026-12-25-live.txt",
+  "2026-12-26-1900.txt",
+  "2026-12-26-live.txt",
+  "2026-12-27-1900.txt",
+  "2026-12-27-live.txt",
+  "2026-12-28-1900.txt",
+  "2026-12-28-live.txt",
+  "2026-12-29-live.txt",
+  "2026-12-30-live.txt",
+  "2026-12-31-1900.txt",
+  "2027-01-01-live.txt"
+ ]
+}

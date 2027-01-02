@@ -1,0 +1,22 @@
+{
+ "marker": "Agent Clinic",
+ "topic": "idempotency: a retry must not run the same water pump twice",
+ "version": 1,
+ "instagram_caption": "This pump watered the field twice, because one message got lost.\n\nIn this made-up example, a farm agent sends one order: run the pump for 20 minutes. The pump starts, but its reply gets lost. So the agent thinks the order failed.\n\nThe mistake: sending the order again as if it were new. Now the field gets 40 minutes of water.\nThe fix: give every order its own number, use the same number when you try again, and let the pump check its list.\n\nThis is called idempotency. The same order can arrive twice, but it acts only once.\n\nWhich action in your app should never happen twice?\n\nNext: an agent searches thousands of notes for blue pottery. Follow @agentic.bytes for daily agentic AI.\n\n#AIAgents #AgenticAI #Idempotency #LLM #LearnAI #AIForBeginners",
+ "youtube_title": "One lost message made this pump run twice #shorts",
+ "youtube_description": "A farm agent orders 20 minutes of water, and the field gets 40. What went wrong?\n\nThe pump did its job, but its reply got lost, so the agent sent the same order again. This video shows how one number on every order makes trying again safe. Engineers call this idempotency.\n\nThe farm, the pump and the numbers are made up. This is not farm advice. The voices are AI-generated.\n\nSources: Amazon Builders' Library on making retries safe, Stripe API docs on idempotent requests, and the Model Context Protocol blog on tool annotations.\n\nMore on Instagram @agentic.bytes: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ (a caller that gets no response can't tell if the operation happened; an idempotent operation can be retried with no additional side effects; requests with the same client request ID count as duplicates; a duplicate gets an answer with the same meaning as the first)",
+  "https://docs.stripe.com/api/idempotent_requests (the client makes a unique key, the server uses it to recognise retries, and in API v1 retries with the same key return the saved response)",
+  "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/ (idempotentHint asks if a tool can safely be called again with the same arguments; the default is false)",
+  "agentlore-examples m2-monsoon-farmer/farmer_agent.py, call_tool(): \"Retrying is safe because these tools only read.\" A pump tool does more than read"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "This is the first Agent Clinic video. Tell me if you like the clinic sign, the clipboard and the plaster on the mascot",
+  "The word \"idempotency\" at about 0:43: listen to how the computer voice says it",
+  "The 20 and 40 minutes are made up. I tested the idea with a small script: 40 minutes without the number check, 20 with it",
+  "The example code has no pump tool, and the video and captions don't say it does",
+  "The next video is announced as an agent searching thousands of notes for blue pottery (M3·E2)"
+ ]
+}

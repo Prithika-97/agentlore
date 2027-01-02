@@ -1,0 +1,21 @@
+{
+ "marker": "Agent or Not?",
+ "topic": "a teacher is sick and four classes need cover: a workflow with one AI step, not an agent",
+ "version": 1,
+ "instagram_caption": "One sick teacher just left four classes with nobody in charge.\n\nIn this made-up school, the office must fix it before the first bell. Is this a job for an AI agent, or not?\n\nThe test: can you write down every step before you start?\n1. Read the teacher's message\n2. Find her classes\n3. Find who is free\n4. Pick someone who teaches the same subject\n5. A person in the office says yes\n\nYou can write down all five, so it is not an agent. It is a workflow: your code follows the same steps every time. AI does only step one, because people write messages in many ways.\n\nUse an agent when nobody can know the steps before starting.\n\nDid you say agent or not?\n\nNext: an agent forgets everything from last year's dig. Follow @agentic.bytes for daily agentic AI.\n\n#AIAgents #AgenticAI #AIWorkflow #Automation #LLM #LearnAI",
+ "youtube_title": "One sick teacher, four empty classes: AI agent or not? #shorts",
+ "youtube_description": "A teacher is sick, and four classes need someone before the first bell. Should an AI agent do this job?\n\nThe test is simple: can you write down every step before you start? Here you can, so this is a workflow. Your code follows the same five steps every time. AI does only the first one, which is reading the teacher's message. A person in the office says yes at the end.\n\nAn agent fits jobs where nobody can know the steps before starting.\n\nThe school, Ms. Lee and the other teachers are made up. The voices are AI-generated.\n\nSources: Anthropic, Building effective agents. Arbor help centre, how to assign cover.\n\nMore on Instagram @agentic.bytes: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "https://www.anthropic.com/research/building-effective-agents (workflows run models and tools through predefined code paths; agents direct their own steps; agents fit open-ended problems where the number of steps can't be predicted; agentic systems often trade latency and cost for better results; start with the simplest solution)",
+  "https://support.arbor-education.com/hc/en-us/articles/115004465089 (school software for cover: suggests staff who are available, with same-subject teachers near the top; staff who are teaching or away are listed as unavailable)",
+  "agentlore-examples m1-agent-or-not/compare.py, run on 2 January (same refund, same reply: workflow 1 model call, agent 4). Background only, not shown in the video"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "The school, Ms. Lee and the five steps are made up. Real schools have more rules. There is no example code for this video yet, and the video doesn't say there is",
+  "\"Common mistake\" is my wording. The source says agents often cost more time and money, and to start simple",
+  "There are two new drawn people: the sick teacher with a yellow scarf, and a man from the school office",
+  "M1·E3 used the same test on five other jobs. New here: a workflow can still have one AI step",
+  "The next video is announced as M3·E3, about an agent that forgets last year's dig (3 January)"
+ ]
+}

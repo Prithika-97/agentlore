@@ -1,0 +1,50 @@
+name: telegram
+on:
+  push:
+    branches: [outbox]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram      # one reader at a time, Telegram hands each tap out once
+  cancel-in-progress: false
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: box
+        run: git ls-remote --exit-code --heads origin outbox > /dev/null && echo "there=1" >> "$GITHUB_OUTPUT" || echo "no outbox branch yet"
+      - if: steps.box.outputs.there
+        uses: actions/checkout@v4
+        with:
+          ref: outbox
+          path: outbox
+      - run: mkdir -p outbox && python autopost/bridge.py outbox
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always() && steps.box.outputs.there
+        working-directory: outbox
+        run: |
+          git config user.name "agentlore-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decisions.json
+          git diff --cached --quiet && exit 0
+          cp decisions.json /tmp/decisions.json
+          git commit -qm "telegram: update decisions"
+          for i in 1 2 3; do
+            git push -q origin HEAD:outbox && exit 0
+            # the nightly run replaced the branch meanwhile. Only this job writes decisions.json, so put ours on top
+            git fetch -q origin outbox && git reset -q --hard origin/outbox
+            cp /tmp/decisions.json . && git add decisions.json && git commit -qm "telegram: update decisions"
+          done
+          exit 1

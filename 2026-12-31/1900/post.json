@@ -1,0 +1,22 @@
+{
+ "marker": "M3·E2",
+ "topic": "RAG: search first, then answer from the few notes that matter",
+ "version": 1,
+ "instagram_caption": "This AI searched 20,000 notes, but it read only three.\n\nIn this made-up example, an archaeologist asks: where did we find the blue pottery?\n\nThe mistake: asking the model directly. It has never seen her notes, so it may just guess.\nThe fix: put a search between the question and the model. Search all the notes, give the best three to the model, and let it answer from those.\n\nA good search looks for close meaning. That is how a note about a turquoise bowl can match \"blue pottery\".\n\nThis is called RAG, retrieval augmented generation. One warning: if the search brings the wrong notes, the answer can be wrong too.\n\nWhich notes of yours would you search this way?\n\nNext: an agent opens an email with hidden orders inside. Follow @agentic.bytes for daily agentic AI.\n\n#AIAgents #AgenticAI #RAG #LLM #LearnAI #AIForBeginners",
+ "youtube_title": "This AI searched 20,000 notes but read only three #shorts",
+ "youtube_description": "An archaeologist has 20,000 notes and one question. How does the AI answer after reading only three?\n\nA search step sits between the question and the model. It finds the notes with the closest meaning, and the model answers from those. This is called RAG, retrieval augmented generation. The video also shows what goes wrong when the search brings the wrong notes.\n\nThe dig, the notes and the finds are made up. The voices are AI-generated.\n\nSources: Lewis et al. on retrieval-augmented generation (arXiv 2005.11401), Anthropic Engineering on contextual retrieval, and OpenAI on why language models hallucinate.\n\nMore on Instagram @agentic.bytes: https://instagram.com/agentic.bytes\n\n#AIAgents #AgenticAI #Shorts",
+ "sources": [
+  "https://arxiv.org/abs/2005.11401 (Lewis et al.: the paper that introduces retrieval-augmented generation; only the abstract page was read)",
+  "https://www.anthropic.com/engineering/contextual-retrieval (RAG retrieves relevant information from a knowledge base and adds it to the prompt; embeddings capture semantic relationships but can miss exact matches; only the top chunks go to the model)",
+  "https://openai.com/index/why-language-models-hallucinate/ (standard training and evaluation reward guessing over admitting uncertainty)",
+  "https://www.metmuseum.org/art/collection/search/449453 (a real turquoise-glazed earthenware bowl excavated at Nishapur, so a note like the one in the video is plausible)"
+ ],
+ "please_check": [
+  "The voices are computer voices, not yours",
+  "The 20,000 notes, trench 4 and the finds are made up. I tested the idea with a small script on 20,000 mock notes: \"blue pottery\" shares no word with the turquoise bowl note, but a meaning-based search still scored it as very close",
+  "Three notes is this example's choice. Anthropic's tests worked best with 20 pieces of text",
+  "\"If the search brings the wrong notes, the answer can be wrong too\" is my own plain reasoning from how RAG works, not a quote from a source",
+  "The next video is announced as an agent opening an email with hidden orders (Lab notes, 1 January). It was rendered in the old style on 13 December, so I set it back to planned to be remade in the collage format",
+  "There is no example code for Module 3 yet, and the video and captions don't say there is"
+ ]
+}
